@@ -1,0 +1,101 @@
+// core.mjs: shared look and helpers for physics explainer clips (dependency-free ES module).
+// A topic module imports this and exports CLIPS, duration(o) and frame(o) -> { svg, counts, box, dur }.
+// Every value is computed from opts.t alone (deterministic: same opts, same SVG string).
+
+export const r1 = (v) => Math.round(v * 10) / 10;
+export const clamp01 = (x) => Math.max(0, Math.min(1, x));
+export const seg = (t, a, b) => clamp01((t - a) / (b - a));         // 0..1 across a..b
+export const lerp = (a, b, x) => a + (b - a) * x;
+export const eio = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+export const eo = (x) => 1 - Math.pow(1 - x, 3);
+// The kit fonts have no arrows or superscript digits; draw them as ASCII instead of an empty box. (Proper fix: add
+// the glyphs to the fonts in graphics-styles.)
+const KIT_SAFE = { '\u2192': '->', '\u2190': '<-', '\u2079': '^9' };
+export const kitSafe = (s) => String(s).replace(/[\u2192\u2190\u2079]/g, (c) => KIT_SAFE[c]);
+export const esc = (s) => kitSafe(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Seeded PRNG (mulberry32): use for particles, photons, noise. Never Math.random.
+export function rng(seed) {
+  let a = typeof seed === 'number' ? seed >>> 0 : [...String(seed)].reduce((h, c) => (Math.imul(h ^ c.charCodeAt(0), 2654435761) >>> 0), 1);
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+// Palettes are roles: ground (background), main (the glowing subject), ink (text, outlines),
+// accent (nodes, markers, the one thing to look at), extra (a second subject colour).
+export const PALETTES = {
+  nightlab:   { ground: '#0F1420', main: '#F2B84B', ink: '#E8ECF2', accent: '#5CC8D7', extra: '#E86A5C' },
+  chalkboard: { ground: '#1F3B33', main: '#F4F1E6', ink: '#CFE3D6', accent: '#F2C14E', extra: '#F28B6E' },
+  paper:      { ground: '#F6F2E8', main: '#1E4E8C', ink: '#1B1B1F', accent: '#D9573B', extra: '#2E8B57' },
+  slide:      { ground: '#FFFFFF', main: '#12355B', ink: '#333333', accent: '#C0392B', extra: '#2E7D9A' },
+};
+export function palette(p) {
+  return typeof p === 'string' ? (PALETTES[p] || PALETTES.nightlab) : { ...PALETTES.nightlab, ...(p || {}) };
+}
+
+// Drawing styles = which layers a glowing line gets. Topic code calls glowPath() for its subjects.
+export const STYLES = {
+  glow:   { glow: true,  trails: 3, envelope: false, markers: true, strobe: 0, chalk: false },
+  chalk:  { glow: false, trails: 0, envelope: true,  markers: true, strobe: 0, chalk: true },
+  strobe: { glow: false, trails: 0, envelope: false, markers: true, strobe: 7, chalk: false },
+  plain:  { glow: false, trails: 0, envelope: false, markers: false, strobe: 0, chalk: false },
+};
+export function style(o) { return { ...(STYLES[o.style] || STYLES.glow), ...(o.layers || {}) }; }
+
+// A glowing line: d(tt) returns SVG path data at time tt. Trails are copies at earlier times.
+// envelope: optional array of path data drawn dashed (extreme shapes); strobeD(k, K): k-th snapshot.
+export function glowPath(st, P, d, t, w = 1, opts = {}) {
+  const col = opts.color || P.main, out = [], sw = (v) => r1(v * w);
+  if (st.envelope && opts.envelope) for (const e of opts.envelope) out.push('<path d="' + e + '" fill="none" stroke="' + P.ink + '" stroke-opacity=".45" stroke-width="' + sw(3) + '" stroke-dasharray="' + sw(12) + ' ' + sw(10) + '" stroke-linecap="round"/>');
+  if (st.strobe && opts.strobeD) for (let k = 0; k < st.strobe; k++) out.push('<path d="' + opts.strobeD(k, st.strobe) + '" fill="none" stroke="' + col + '" stroke-opacity=".16" stroke-width="' + sw(2.2) + '"/>');
+  for (let k = st.trails; k >= 1; k--) out.push('<path d="' + d(t - 0.07 * k) + '" fill="none" stroke="' + col + '" stroke-opacity="' + r1(0.26 / k) + '" stroke-width="' + sw(3) + '" stroke-linecap="round"/>');
+  const now = d(t);
+  if (st.glow) {
+    out.push('<path d="' + now + '" fill="none" stroke="' + col + '" stroke-opacity=".09" stroke-width="' + sw(30) + '" stroke-linecap="round"/>');
+    out.push('<path d="' + now + '" fill="none" stroke="' + col + '" stroke-opacity=".26" stroke-width="' + sw(12) + '" stroke-linecap="round"/>');
+  }
+  if (st.chalk) out.push('<path d="' + now + '" fill="none" stroke="' + col + '" stroke-opacity=".35" stroke-width="' + sw(7) + '" stroke-linecap="round" transform="translate(0 ' + [0.8, -0.6, 0.2][Math.floor(t * 12) % 3] + ')"/>');
+  out.push('<path d="' + now + '" fill="none" stroke="' + col + '" stroke-width="' + sw(st.glow ? 4.5 : 4) + '" stroke-linecap="round"/>');
+  return out.join('');
+}
+
+// A glowing dot (photon, particle): radius r, with halo when the style glows.
+export function glowDot(st, P, x, y, r, color, op = 1) {
+  const c = color || P.main;
+  return (st.glow ? '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(r * 3) + '" fill="' + c + '" fill-opacity="' + r1(0.12 * op) + '"/>' : '') +
+    '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(r) + '" fill="' + c + '" fill-opacity="' + r1(op) + '"/>';
+}
+
+// Polyline path data from points.
+export function poly(pts) { return pts.map((p, i) => (i ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1])).join(''); }
+
+// Text uses a kit font by name (default Openhand). engine/render.sh exposes only kit/fonts to rsvg-convert, so a
+// name that is not in the kit falls back to the generic family, never to a system font.
+export function fontFamily(o) { return esc(String((o && o.font) || 'Openhand').replace(/[^A-Za-z0-9 _-]/g, '')) + ', cursive'; }
+
+// Title + subtitle, top-left; dropped when o.text is false (put words in LaTeX or OBS instead).
+export function words(P, o, lines, op = 1) {
+  if (!o.text || !lines) return '';
+  const k = o.width / 1920, fam = fontFamily(o), [a, b] = lines;
+  return '<g opacity="' + r1(op) + '" font-family="' + fam + '">' +
+    (a ? '<text x="' + r1(120 * k) + '" y="' + r1(130 * k) + '" font-size="' + r1(62 * k) + '" font-weight="700" fill="' + P.ink + '">' + esc(a) + '</text>' : '') +
+    (b ? '<text x="' + r1(120 * k) + '" y="' + r1(190 * k) + '" font-size="' + r1(36 * k) + '" fill="' + P.ink + '" fill-opacity=".78">' + esc(b) + '</text>' : '') + '</g>';
+}
+
+// Small label anywhere (e.g. "2f", "gain"), also dropped when text is off.
+export function label(P, o, x, y, s, size = 34, color) {
+  if (!o.text) return '';
+  return '<text x="' + r1(x) + '" y="' + r1(y) + '" font-family="' + fontFamily(o) + '" font-size="' + r1(size * o.width / 1920) + '" font-weight="700" fill="' + (color || P.accent) + '">' + esc(s) + '</text>';
+}
+
+// Wrap the body into a complete SVG (ground unless transparent; ids scoped by o.uid).
+export function svgDoc(P, o, body, title) {
+  const W = o.width, H = o.height;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img"' + (o.text ? ' lang="' + (o.lang === 'fi' ? 'fi' : 'en') + '"' : '') + '><title>' + esc(title || '') + '</title>' +
+    (o.transparent ? '' : '<rect width="' + W + '" height="' + H + '" fill="' + P.ground + '"/>') + body + '</svg>';
+}
+
+// Loop helper: the shortest whole number of periods lasting at least minSeconds.
+export function loopLength(period, minSeconds = 2, minCycles = 2) {
+  return Math.max(minCycles, Math.ceil(minSeconds / period)) * period;
+}
+
+export const BASE = { t: 0, style: 'glow', palette: 'nightlab', font: 'Openhand', text: true, lang: 'en', labels: null, transparent: false, width: 1920, height: 1080, uid: 'a' };

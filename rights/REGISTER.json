@@ -69,14 +69,15 @@
         "animations/scenes/**/*.mjs",
         "animations/scenes/**/*.sh",
         "animations/scenes/**/*.tex",
-        "animations/scenes/**/.gitignore"
+        "animations/scenes/**/.gitignore",
+        "animations/scenes/**/*.js"
       ],
       "origin": "original",
       "rightsStatus": "cleared",
       "license": "MIT",
       "attribution": "good-stuff project (mikkojhuttunen), MIT",
       "decisionDate": "2026-12-11",
-      "note": "Animation engine, line styles and the string-modes scene. Original code written for the project owner (by Claude), imported from patches the owner supplied; the owner declares it original. Contains no third-party code."
+      "note": "Animation engine, line styles and the string-modes, laser-threshold and laser-modes scenes. Original code written for the project owner (by Claude), imported from patches the owner supplied; the owner declares it original. Contains no third-party code."
     },
     {
       "id": "kit",

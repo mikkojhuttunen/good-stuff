@@ -4,4 +4,5 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 
 | Idea | Course section it would sit in | Existing coverage | Status |
 |---|---|---|---|
-| [How lasing starts: threshold](laser-threshold.md) | threshold and rate equations (section to be named) | to be checked | seed |
+| [How lasing starts: threshold](laser-threshold.md) | threshold and rate equations (section to be named) | to be checked | drafted |
+| [Laser modes](laser-modes.md) | longitudinal modes, hole burning, mode locking (sections to be named) | to be checked | drafted |

@@ -1,7 +1,7 @@
 # How lasing starts: threshold
 
 - **Course:** FYS-501 Laser physics
-- **Status:** seed (code written elsewhere, not yet imported into this repository)
+- **Status:** drafted (scene `animations/scenes/laser-threshold`: 7 clips and a live applet)
 - **Date:** 2026-12-11
 
 ## Concept

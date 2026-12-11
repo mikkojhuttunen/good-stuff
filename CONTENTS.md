@@ -20,8 +20,10 @@ courses/
   FYS-501-Laser-physics/ideas/
 animations/
   DECISIONS.md         open design decisions and options
-  scenes/string-modes/ first scene: engine, exporter, beamer demo, tests
-  engine/              line styles, render.sh
+  scenes/string-modes/ vibrating string
+  scenes/laser-threshold/ how lasing starts (clips, live applet)
+  scenes/laser-modes/  modes, hole burning, mode locking
+  engine/              core.mjs, export-frames, build-player, line styles, render.sh
   instructables/       making-an-animation, slides-and-obs, 3d-models-from-photos
   catalog/             records of published renders (spec hash, versions, URL)
 .github/               CI that runs the checks; pull request checklist
@@ -37,7 +39,7 @@ FYS_1400_Optics.pdf    2021 upload, rights unrecorded (awaiting owner decision)
 | `kit/` | Hand-drawn fonts synced (14 files: Openhand, Openhand Deco, Doodle Hand R and O, with their OFL texts). Cleared by graphics-styles record `docs:doodle-style-fonts` (2026-12-11, OFL-1.1). AAAS Teen tokens synced (3 files in `kit/tokens/`: `aaas-teen.style.json`, `aaas-teen.css`, `aaas-teen-ui.css`), cleared by `aaas-teen:tokens` (2026-12-11, CC BY 4.0). `kit/aaas-teen/aaas-teen.js` (drawing helpers, MIT), `kit/primitives/shapes.mjs` (shape geometry, MIT), `kit/styles/nursery.style.json` (nursery picture-book style tokens, CC BY 4.0). No palettes yet. |
 | `FYS_1400_Optics.pdf` | Left in place by owner decision (old version, to be deleted later). Stays `review-required`; `check-public --strict` fails on it until it is removed. |
 | Course idea notes | Folders and template ready; no ideas yet. |
-| Animation engine and first scene | `animations/engine/` (line styles, render script with kit-fonts-only fontconfig) and `animations/scenes/string-modes/` (6 tests). Provisional (`animations/DECISIONS.md`). Needs Node 22, rsvg-convert and ffmpeg. Laser-threshold and laser-modes topics exist elsewhere and are not imported. |
+| Animation engine and first scene | `animations/engine/` (line styles, render script with kit-fonts-only fontconfig) and `animations/scenes/` with three scenes: string-modes, laser-threshold, laser-modes (18 tests). Provisional (`animations/DECISIONS.md`). Needs Node 22, rsvg-convert and ffmpeg. Known gap: the kit fonts have no arrow or superscript glyphs, so the scenes print `->` and `^9`. |
 | Instructables | Three guides written (making an animation, slides and OBS, 3D models from photos). Videos go to GitHub Releases with a catalog entry. |
 
 ## Extending the kit

@@ -1,0 +1,27 @@
+% Laser-modes clips on beamer slides. Build the clips first (from the laser-modes folder):
+%   node ../../engine/export-frames.mjs laser-modes.mjs --style chalk --palette slide --text 0 --fps 20
+%   for d in frames/*-chalk-slide-notext; do ../../engine/render.sh "$d" pdf; done
+% then run pdflatex twice from this folder.
+\documentclass[aspectratio=169]{beamer}
+\usepackage{animate}
+\newcommand{\animclippath}{../frames/}
+\input{../frames/clips.tex}
+\begin{document}
+\begin{frame}{Standing wave vs.\ travelling wave}
+  \centering\animclip[width=.85\linewidth,autoplay,loop]{standing-vs-travelling-chalk-slide-notext}\par
+  {\small Linear cavity: $E\propto\sin kz\cos\omega t$, fixed nodes. Ring with an optical diode: uniform intensity.}
+\end{frame}
+\begin{frame}{Spatial hole burning}
+  \centering
+  \only<1>{\animclip[width=.85\linewidth,autoplay]{hole-burning-chalk-slide-notext}}%
+  \only<2>{\animclip[width=.85\linewidth,autoplay]{ring-no-holes-chalk-slide-notext}}\par
+  {\small\only<1>{Standing wave: gain stays high at the nodes $\Rightarrow$ neighbouring modes lase.}%
+  \only<2>{Ring: gain saturates evenly $\Rightarrow$ single longitudinal mode.}}
+\end{frame}
+\begin{frame}{Several longitudinal modes}
+  \centering
+  \only<1>{\animclip[width=.85\linewidth,autoplay,loop]{several-modes-chalk-slide-notext}}%
+  \only<2>{\animclip[width=.85\linewidth,autoplay,loop]{mode-locked-chalk-slide-notext}}\par
+  {\small Mode spacing $\Delta\nu=c/2L$: the output beats with period $2L/c$.\only<2>{ Locked phases: one pulse per round trip.}}
+\end{frame}
+\end{document}

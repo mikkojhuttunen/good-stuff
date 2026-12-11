@@ -1,0 +1,52 @@
+% Laser threshold clips on beamer slides. Build the clips first (from the laser-threshold folder):
+%   node ../../engine/export-frames.mjs laser-threshold.mjs --style chalk --palette slide --text 0 --fps 20
+%   for d in frames/*-chalk-slide-notext; do ../../engine/render.sh "$d" pdf; done
+% then run pdflatex twice from this folder (animate needs the second run).
+\documentclass[aspectratio=169]{beamer}
+\usepackage{animate}
+\usepackage{hyperref}
+\newcommand{\animclippath}{../frames/}
+\input{../frames/clips.tex}
+\title{How lasing starts}
+\begin{document}
+
+\begin{frame}{A laser cavity}
+  \centering
+  \animclip[width=.85\linewidth,autoplay,loop]{cavity-chalk-slide-notext}\par
+  {\small Two mirrors, a pumped gain medium; the output mirror lets a little light out.}
+\end{frame}
+
+% One clip per click: the words stay in LaTeX, the clips carry no text.
+\begin{frame}{Gain against loss}
+  \centering
+  \only<1>{\animclip[width=.85\linewidth,autoplay,loop]{below-threshold-chalk-slide-notext}}%
+  \only<2>{\animclip[width=.85\linewidth,autoplay]{at-threshold-chalk-slide-notext}}%
+  \only<3>{\animclip[width=.85\linewidth,autoplay]{above-threshold-chalk-slide-notext}}\par
+  {\small\only<1>{$g_0<\kappa$: spontaneous photons die out.}\only<2>{$g_0=\kappa$: threshold.}%
+  \only<3>{$g_0>\kappa$: light grows, gain clamps at $g=\kappa$.}}
+\end{frame}
+
+\begin{frame}{More pump: more light, not more gain}
+  \centering
+  \animclip[width=.85\linewidth,autoplay,controls=play]{curve-chalk-slide-notext}\par
+  {\small $P_\mathrm{out}\propto g_0/\kappa-1$ above threshold, while $g=\kappa$.}
+\end{frame}
+
+\begin{frame}{Photons: reflected or transmitted, one by one}
+  \centering
+  \animclip[width=.85\linewidth,autoplay]{above-threshold-photons-chalk-slide-notext}\par
+  {\small At the output mirror each photon is reflected ($R$) or transmitted ($1-R$).}
+\end{frame}
+
+% Live applet: the still frame shows in the PDF; a click opens the applet page in the browser.
+% Build the page with node ../build-applet.mjs and keep it next to the PDF.
+\begin{frame}{Try it: pump the laser}
+  \centering
+  \href{laser-threshold-applet.html?mode=pulse&pump=0.6&palette=slide}{\includegraphics[width=.9\linewidth]{../frames/at-threshold-chalk-slide-notext/pdf/f_0159.pdf}}
+\end{frame}
+
+\begin{frame}{Summary}
+  \centering
+  \animclip[width=.9\linewidth,autoplay,loop]{summary-chalk-slide-notext}
+\end{frame}
+\end{document}

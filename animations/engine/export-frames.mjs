@@ -1,0 +1,37 @@
+// Export SVG frames of a topic's clips (+ frames.json, + clips.tex for beamer).
+//   node export-frames.mjs <topic.mjs> [--clips a,b] [--style glow] [--palette nightlab] [--text 0|1] [--font Openhand]
+//        [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames] [--set key=value,...]
+// Then: render.sh frames/<dir> pdf png webm mp4
+import { mkdirSync, writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const topic = process.argv[2]; if (!topic || topic.startsWith('--')) { console.error('usage: node export-frames.mjs <topic.mjs> [options]'); process.exit(1); }
+const M = await import(pathToFileURL(resolve(topic)).href);
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
+const clips = arg('clips', Object.keys(M.CLIPS).join(',')).split(',');
+const fps = +arg('fps', 25), style = arg('style', 'glow'), palette = arg('palette', 'nightlab');
+const text = arg('text', '1') !== '0', transparent = arg('transparent', '0') !== '0', lang = arg('lang', 'en'), font = arg('font', 'Openhand');
+const width = +arg('w', 1920), height = +arg('h', 1080), out = arg('out', 'frames');
+const set = Object.fromEntries(arg('set', '').split(',').filter(Boolean).map((kv) => { const [k, v] = kv.split('='); return [k, isNaN(+v) ? v : +v]; }));
+for (const name of clips) {
+  const c = M.CLIPS[name]; if (!c) { console.error('unknown clip', name); continue; }
+  const o = { ...c, ...set, style, palette, text, transparent, lang, font, width, height, uid: name.replace(/[^a-z0-9]/gi, '') };
+  const dur = M.duration(o), count = Math.max(1, Math.round(dur * fps));
+  const dir = out + '/' + [name, style, palette].join('-') + (text ? '' : '-notext') + (transparent ? '-alpha' : '');
+  mkdirSync(dir, { recursive: true });
+  for (let i = 0; i < count; i++) {
+    const { svg } = M.frame({ ...o, t: i * dur / count });          // t in [0, dur): loops close exactly
+    if (/NaN|undefined|Infinity/.test(svg)) throw new Error(name + ': bad number in frame ' + i);
+    writeFileSync(dir + '/f_' + String(i).padStart(4, '0') + '.svg', svg);
+  }
+  writeFileSync(dir + '/frames.json', JSON.stringify({ clip: name, fps, count, duration: dur, style, palette, text, transparent, lang, font, set }, null, 1));
+  console.log(dir, count, 'frames,', dur.toFixed(2), 's');
+}
+const lines = ['% written by export-frames.mjs; needs \\usepackage{animate}', '\\providecommand{\\animclippath}{frames/}',
+  '\\providecommand{\\animclip}[2][]{\\animategraphics[#1]{\\csname acfps@#2\\endcsname}{\\animclippath#2/pdf/f_}{0000}{\\csname aclast@#2\\endcsname}}'];
+for (const d of readdirSync(out).sort()) {
+  const j = out + '/' + d + '/frames.json'; if (!existsSync(j)) continue;
+  const m = JSON.parse(readFileSync(j, 'utf8'));
+  lines.push('\\expandafter\\def\\csname acfps@' + d + '\\endcsname{' + m.fps + '}\\expandafter\\def\\csname aclast@' + d + '\\endcsname{' + String(m.count - 1).padStart(4, '0') + '}');
+}
+writeFileSync(out + '/clips.tex', lines.join('\n') + '\n');
