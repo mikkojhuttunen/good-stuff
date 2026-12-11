@@ -8,10 +8,10 @@ export const seg = (t, a, b) => clamp01((t - a) / (b - a));         // 0..1 acro
 export const lerp = (a, b, x) => a + (b - a) * x;
 export const eio = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 export const eo = (x) => 1 - Math.pow(1 - x, 3);
-// The kit fonts have no arrows or superscript digits; draw them as ASCII instead of an empty box. (Proper fix: add
-// the glyphs to the fonts in graphics-styles.)
-const KIT_SAFE = { '\u2192': '->', '\u2190': '<-', '\u2079': '^9' };
-export const kitSafe = (s) => String(s).replace(/[\u2192\u2190\u2079]/g, (c) => KIT_SAFE[c]);
+// None of the kit fonts has superscript digits (U+2079); write them as ^9 instead of an empty box. (Proper fix: add
+// the glyph to the fonts in graphics-styles.) Arrows exist in Kolumbus and are used as they are.
+const KIT_SAFE = { '\u2079': '^9' };
+export const kitSafe = (s) => String(s).replace(/[\u2079]/g, (c) => KIT_SAFE[c]);
 export const esc = (s) => kitSafe(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Seeded PRNG (mulberry32): use for particles, photons, noise. Never Math.random.
 export function rng(seed) {
@@ -67,9 +67,10 @@ export function glowDot(st, P, x, y, r, color, op = 1) {
 // Polyline path data from points.
 export function poly(pts) { return pts.map((p, i) => (i ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1])).join(''); }
 
-// Text uses a kit font by name (default Openhand). engine/render.sh exposes only kit/fonts to rsvg-convert, so a
+// Text uses a kit font by name (default Kolumbus). engine/render.sh exposes only kit/fonts to rsvg-convert, so a
 // name that is not in the kit falls back to the generic family, never to a system font.
-export function fontFamily(o) { return esc(String((o && o.font) || 'Openhand').replace(/[^A-Za-z0-9 _-]/g, '')) + ', cursive'; }
+const FONT_FAMILIES = { Kolumbus: 'Kolumbus_variable' };   // name used in options -> family name in the font file; bold is mapped by render.sh
+export function fontFamily(o) { const n = String((o && o.font) || 'Kolumbus').replace(/[^A-Za-z0-9 _-]/g, ''); return esc(FONT_FAMILIES[n] || n) + ', cursive'; }
 
 // Title + subtitle, top-left; dropped when o.text is false (put words in LaTeX or OBS instead).
 export function words(P, o, lines, op = 1) {
@@ -98,4 +99,4 @@ export function loopLength(period, minSeconds = 2, minCycles = 2) {
   return Math.max(minCycles, Math.ceil(minSeconds / period)) * period;
 }
 
-export const BASE = { t: 0, style: 'glow', palette: 'nightlab', font: 'Openhand', text: true, lang: 'en', labels: null, transparent: false, width: 1920, height: 1080, uid: 'a' };
+export const BASE = { t: 0, style: 'glow', palette: 'nightlab', font: 'Kolumbus', text: true, lang: 'en', labels: null, transparent: false, width: 1920, height: 1080, uid: 'a' };

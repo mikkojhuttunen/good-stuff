@@ -1,5 +1,5 @@
 // Export SVG frames of a topic's clips (+ frames.json, + clips.tex for beamer).
-//   node export-frames.mjs <topic.mjs> [--clips a,b] [--style glow] [--palette nightlab] [--text 0|1] [--font Openhand]
+//   node export-frames.mjs <topic.mjs> [--clips a,b] [--style glow] [--palette nightlab] [--text 0|1] [--font Kolumbus]
 //        [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames] [--set key=value,...]
 // Then: render.sh frames/<dir> pdf png webm mp4
 import { mkdirSync, writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs';
@@ -10,7 +10,7 @@ const M = await import(pathToFileURL(resolve(topic)).href);
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const clips = arg('clips', Object.keys(M.CLIPS).join(',')).split(',');
 const fps = +arg('fps', 25), style = arg('style', 'glow'), palette = arg('palette', 'nightlab');
-const text = arg('text', '1') !== '0', transparent = arg('transparent', '0') !== '0', lang = arg('lang', 'en'), font = arg('font', 'Openhand');
+const text = arg('text', '1') !== '0', transparent = arg('transparent', '0') !== '0', lang = arg('lang', 'en'), font = arg('font', 'Kolumbus');
 const width = +arg('w', 1920), height = +arg('h', 1080), out = arg('out', 'frames');
 const set = Object.fromEntries(arg('set', '').split(',').filter(Boolean).map((kv) => { const [k, v] = kv.split('='); return [k, isNaN(+v) ? v : +v]; }));
 for (const name of clips) {

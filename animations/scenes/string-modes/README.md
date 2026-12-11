@@ -27,7 +27,7 @@ exaggerated (20 % of the length by default) and time is slowed (1000× by defaul
 | `style` | `glow`, `chalk` (dashed envelope, boiling line), `strobe` (snapshots), `plain`, and the line styles `pencil`, `nib`, `beads`, `grain` (`../../engine/line-styles.mjs`); `layers: {glow, trails, envelope, nodes, strobe, chalk}` overrides single layers | `glow` |
 | `line`, `line.<option>` | the main line in any line style (`style=chalk&line=nib&line.angle=60`) | – |
 | `palette` | `nightlab`, `chalkboard`, `paper`, `slide` (white), or `{ground, string, ink, accent}` (player: `colors=0F1420,F2B84B,E8ECF2,5CC8D7`) | `nightlab` |
-| `font` | family name from `kit/fonts` (`Openhand`, `Doodle Hand R`, `Doodle Hand O`, ...); only kit fonts are visible to the renderer | `Openhand` |
+| `font` | family name from `kit/fonts` (`Kolumbus`, `Openhand`, `Doodle Hand R`, `Doodle Hand O`, ...); only kit fonts are visible to the renderer | `Kolumbus` |
 | `text` | words on or off (off = put your own words in LaTeX or OBS) | on |
 | `lang` | `en`, `fi` | `en` |
 | `labels` | `[title, sub]` to replace the built-in words | – |

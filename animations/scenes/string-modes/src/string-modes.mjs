@@ -60,7 +60,7 @@ const TXT = {
 };
 
 export const DEFAULTS = {
-  font: 'Openhand',   // family name from kit/fonts (Openhand, Doodle Hand R, Doodle Hand O, ...)
+  font: 'Kolumbus',   // font from kit/fonts: Kolumbus, Openhand, Doodle Hand R, Doodle Hand O, ...
   clip: 'mode',          // mode | shorten | sequence | summary
   n: 1,                  // harmonic (mode), or highest harmonic (sequence, summary)
   len: 1,                // vibrating fraction of the string (mode); shorten goes from lenFrom to lenTo
@@ -152,9 +152,10 @@ function stopSvg(P, x, y, w) {
   return '<g><circle cx="' + r1(x) + '" cy="' + y + '" r="' + r1(30 * w) + '" fill="' + P.accent + '" fill-opacity=".12"/><circle cx="' + r1(x) + '" cy="' + y + '" r="' + r1(15 * w) + '" fill="none" stroke="' + P.accent + '" stroke-width="' + r1(5 * w) + '"/><circle cx="' + r1(x) + '" cy="' + y + '" r="' + r1(5 * w) + '" fill="' + P.accent + '"/></g>';
 }
 
-// Text uses a kit font by name (default Openhand). The renderer (engine/render.sh) exposes only kit/fonts to
+// Text uses a kit font by name (default Kolumbus). The renderer (engine/render.sh) exposes only kit/fonts to
 // rsvg-convert, so a name that is not in the kit falls back to the generic family, never to a system font.
-function fontFamily(o) { return esc(String(o.font || 'Openhand').replace(/[^A-Za-z0-9 _-]/g, '')) + ', cursive'; }
+const FONT_FAMILIES = { Kolumbus: 'Kolumbus_variable' };   // name used in options -> family name in the font file; bold is mapped by render.sh
+function fontFamily(o) { const n = String(o.font || 'Kolumbus').replace(/[^A-Za-z0-9 _-]/g, ''); return esc(FONT_FAMILIES[n] || n) + ', cursive'; }
 
 function textSvg(P, o, lines, op = 1) {
   if (!o.text || !lines) return '';

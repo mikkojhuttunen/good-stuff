@@ -33,7 +33,7 @@ node tools/export-frames.mjs --clips harmonics --style chalk --palette slide --t
 
 ## 6. Checks before you publish
 - `node --test "animations/**/*.test.mjs"` passes (determinism, loop seam, font option).
-- `pdffonts` on one PDF frame lists only kit fonts (Openhand, Doodle Hand).
+- `pdffonts` on one PDF frame lists only kit fonts (Kolumbus by default; Openhand, Doodle Hand if chosen).
 - Look at a contact sheet of the frames; check Finnish and English text, the text-free variant, and a transparent render over a dark and a light ground.
 - Fastest travelling thing is under the speed limit.
 - The README states what is exaggerated or left out.

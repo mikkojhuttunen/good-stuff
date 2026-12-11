@@ -18,7 +18,7 @@ Proposed by the earlier animation work, where these choices were tried in practi
 - The engine is Node and dependency-free (no npm packages).
 - Look: "glowing wire" line style, with text that can be removed (a text-free variant for overlays).
 - Speed rule: nothing moves faster than about 650 px/s on a 1920 px wide frame.
-- Fonts come from `kit/fonts` only. librsvg ignores `@font-face`, so the renderer must point fontconfig at `kit/fonts` alone (a `font=` option plus a private fontconfig file); system fonts such as Inter or Helvetica are not allowed. Implemented in `engine/render.sh` (private fontconfig) and the scenes' `font` option (default Openhand).
+- Fonts come from `kit/fonts` only. librsvg ignores `@font-face`, so the renderer must point fontconfig at `kit/fonts` alone (a `font=` option plus a private fontconfig file); system fonts such as Inter or Helvetica are not allowed. Implemented in `engine/render.sh` (private fontconfig) and the scenes' `font` option (default Kolumbus).
 - Provenance: engine code and first scenes are original work written for the owner; they were added here with a register entry (MIT for code, CC BY 4.0 for text), not synced from graphics-styles.
 - Out of scope for this repository for now: the browser presenter (bundles pdf.js, Apache-2.0, and a demo MP4) and any film or artifact links that cannot be rebuilt from the repository.
 - Guides (written, in `instructables/`): making an animation (model first, speed rule, checks), using clips in talks (beamer `animate`, pdfpc, OBS overlay), and 3D models from photos. The photo guide must contain no reference photos and nothing traced from other people's images.

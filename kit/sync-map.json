@@ -3,9 +3,19 @@
   "sourceRepo": "graphics-styles",
   "entries": [
     {
+      "rightsId": "fonts:kolumbus",
+      "license": "CC-BY-4.0",
+      "dest": "kit/fonts/kolumbus",
+      "from": "fonts/kolumbus",
+      "include": [
+        "*.otf"
+      ],
+      "note": "Kolumbus text and math fonts (main font). Regular and bold are separate families: Kolumbus_variable and Kolumbus_bold_variable."
+    },
+    {
       "rightsId": "docs:doodle-style-fonts",
       "license": "OFL-1.1",
-      "dest": "kit/fonts",
+      "dest": "kit/fonts/doodle",
       "from": "docs/doodle-style/fonts",
       "include": [
         "*.ttf",

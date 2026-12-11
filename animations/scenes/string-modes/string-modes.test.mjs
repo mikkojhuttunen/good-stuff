@@ -9,7 +9,7 @@ test('deterministic: same options give the same SVG', () => {
 });
 test('text uses the kit font, never a system font', () => {
   const svg = frame({ ...base, t: 1, text: true }).svg;
-  assert.match(svg, /font-family="Openhand, cursive"/);
+  assert.match(svg, /font-family="Kolumbus_variable, cursive"/);
   assert.doesNotMatch(svg, /Inter|Helvetica|Arial/);
   assert.match(frame({ ...base, t: 1, text: true, font: 'Doodle Hand R' }).svg, /font-family="Doodle Hand R, cursive"/);
 });

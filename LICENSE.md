@@ -17,6 +17,6 @@ The AAAS Teen tokens in `kit/tokens/` are CC BY 4.0; their palette values follow
 
 Code in `kit/aaas-teen/` and `kit/primitives/` is MIT; `kit/styles/` is CC BY 4.0.
 
-Fonts in `kit/fonts/` are licensed under the SIL OFL 1.1; the OFL texts are in that folder.
+Kolumbus fonts in `kit/fonts/kolumbus/` are CC BY 4.0. Fonts in `kit/fonts/doodle/` are licensed under the SIL OFL 1.1; the OFL texts are in that folder.
 
 Full texts: [MIT](LICENSES/MIT.txt), [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (official legal code, as published by Creative Commons). The OFL texts are in `kit/fonts/`.

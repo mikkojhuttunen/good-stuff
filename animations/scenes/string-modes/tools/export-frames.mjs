@@ -1,7 +1,7 @@
 // Export SVG frames of clips, for beamer (animate package), video editors and OBS.
 //
 //   node tools/export-frames.mjs [--clips fundamental,harmonics] [--style glow] [--palette nightlab]
-//        [--text 0|1] [--font Openhand] [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames]
+//        [--text 0|1] [--font Kolumbus] [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames]
 //
 // Writes  out/<clip>-<style>-<palette>[-notext][-alpha]/f_0000.svg ...  and a frames.json
 // (fps, count, duration). Convert with ../../engine/render.sh (rsvg-convert + ffmpeg).
@@ -12,7 +12,7 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ?
 const clips = arg('clips', Object.keys(CLIPS).join(',')).split(',');
 const fps = +arg('fps', 25), style = arg('style', 'glow'), palette = arg('palette', 'nightlab');
 const text = arg('text', '1') !== '0', transparent = arg('transparent', '0') !== '0', lang = arg('lang', 'en');
-const font = arg('font', 'Openhand'), width = +arg('w', 1920), height = +arg('h', 1080), out = arg('out', 'frames');
+const font = arg('font', 'Kolumbus'), width = +arg('w', 1920), height = +arg('h', 1080), out = arg('out', 'frames');
 
 for (const name of clips) {
   const c = CLIPS[name]; if (!c) { console.error('unknown clip', name); continue; }

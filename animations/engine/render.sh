@@ -18,7 +18,11 @@ if [ "${ALLOW_SYSTEM_FONTS:-0}" != 1 ]; then
   tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
   cat > "$tmp/fonts.conf" <<EOF
 <?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd">
-<fontconfig><dir>$(cd "$kitfonts" && pwd)</dir><cachedir>$tmp/cache</cachedir></fontconfig>
+<fontconfig><dir>$(cd "$kitfonts" && pwd)</dir><cachedir>$tmp/cache</cachedir>
+<!-- Kolumbus regular and bold are separate families: bold text asks for Kolumbus_variable at weight bold -->
+<match target="pattern"><test name="family"><string>Kolumbus_variable</string></test><test name="weight" compare="more_eq"><const>bold</const></test>
+<edit name="family" mode="assign" binding="same"><string>Kolumbus_bold_variable</string></edit></match>
+</fontconfig>
 EOF
   export FONTCONFIG_FILE="$tmp/fonts.conf"
 fi
