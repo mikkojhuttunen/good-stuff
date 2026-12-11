@@ -7,30 +7,30 @@
       "gate": "passed",
       "rightsLicense": "CC-BY-4.0",
       "sourceRepo": "graphics-styles",
-      "sourceRevision": "393ef9926f83c87bbff24ea9f5adb3b04287ed00",
-      "reviewedRevision": "393ef9926f83c87bbff24ea9f5adb3b04287ed00",
+      "sourceRevision": "ce648e55a629906e40f48c33b87b62ed73919d33",
+      "reviewedRevision": "ce648e55a629906e40f48c33b87b62ed73919d33",
       "files": [
         {
           "path": "fonts/kolumbus/Kolumbus_bold_variable-Regular.otf",
           "repoPath": "kit/fonts/kolumbus/Kolumbus_bold_variable-Regular.otf",
-          "sha256": "e61e22a8c05e348aec931df419cd4b075b66187504e1c1cd80b261195ae88f91",
-          "bytes": 99016,
+          "sha256": "9493ea89e9af0067964dd92d04986c8ef922f746119c961a93b1a2b092bcb116",
+          "bytes": 101196,
           "license": "CC-BY-4.0",
           "source": "fonts/kolumbus/Kolumbus_bold_variable-Regular.otf"
         },
         {
           "path": "fonts/kolumbus/Kolumbus_bold_vec-Regular.otf",
           "repoPath": "kit/fonts/kolumbus/Kolumbus_bold_vec-Regular.otf",
-          "sha256": "ade0cbeb0db8d94c4a99b02d328a88b2f4fcca9a838816d8a116c1c889f41a3c",
-          "bytes": 39904,
+          "sha256": "44c15fdccca319a69c97a229cf814cb77e478ebbb07fbe3ca614c95b47c7df50",
+          "bytes": 42056,
           "license": "CC-BY-4.0",
           "source": "fonts/kolumbus/Kolumbus_bold_vec-Regular.otf"
         },
         {
           "path": "fonts/kolumbus/Kolumbus_variable-Regular.otf",
           "repoPath": "kit/fonts/kolumbus/Kolumbus_variable-Regular.otf",
-          "sha256": "23c8a12e18951364544b3e4692828197902d2be3a683610cf2af9ee5ffd5d2eb",
-          "bytes": 298032,
+          "sha256": "135f0ae21e6a598178c6878dcb7017a4dbbec87b1f91eb11484cf5cc289ec632",
+          "bytes": 300092,
           "license": "CC-BY-4.0",
           "source": "fonts/kolumbus/Kolumbus_variable-Regular.otf"
         },
@@ -45,8 +45,8 @@
         {
           "path": "fonts/kolumbus/Kolumbus_variable_bold-Regular.otf",
           "repoPath": "kit/fonts/kolumbus/Kolumbus_variable_bold-Regular.otf",
-          "sha256": "cfe57f751127b6def64e9ab076e54841af94b79e4044be991175691c09853db0",
-          "bytes": 38192,
+          "sha256": "0e4950ee4c75760e5da25a5e8ead88609316cd7232a75805bfbc39911fe76f23",
+          "bytes": 40344,
           "license": "CC-BY-4.0",
           "source": "fonts/kolumbus/Kolumbus_variable_bold-Regular.otf"
         }
@@ -57,38 +57,38 @@
       "gate": "passed",
       "rightsLicense": "OFL-1.1",
       "sourceRepo": "graphics-styles",
-      "sourceRevision": "c939513cdcc2090aa9feab0608731e1743ea4013",
-      "reviewedRevision": "c939513cdcc2090aa9feab0608731e1743ea4013",
+      "sourceRevision": "ce648e55a629906e40f48c33b87b62ed73919d33",
+      "reviewedRevision": "ce648e55a629906e40f48c33b87b62ed73919d33",
       "files": [
         {
           "path": "fonts/doodle/DoodleHandO-Bold.ttf",
           "repoPath": "kit/fonts/doodle/DoodleHandO-Bold.ttf",
-          "sha256": "8eea9a9d26a8f485729090cb31048199936bc3a3a2198029a2851809e0e54594",
-          "bytes": 390384,
+          "sha256": "0d1d97bdde23ccb8539e5e36ebfa134e0accbc8e231cdddad38f89dbceaf8ebf",
+          "bytes": 398268,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/DoodleHandO-Bold.ttf"
         },
         {
           "path": "fonts/doodle/DoodleHandO-Regular.ttf",
           "repoPath": "kit/fonts/doodle/DoodleHandO-Regular.ttf",
-          "sha256": "d3d81804ff019d6b42e8a35798c6123ef4157471388bb6799f17219a21be8163",
-          "bytes": 390048,
+          "sha256": "e2da3ec75b7cd153d9f4398e23333c7920aeff1b9eed7805c97e5ffa41e2557f",
+          "bytes": 398204,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/DoodleHandO-Regular.ttf"
         },
         {
           "path": "fonts/doodle/DoodleHandR-Bold.ttf",
           "repoPath": "kit/fonts/doodle/DoodleHandR-Bold.ttf",
-          "sha256": "c1c2cfe9927a1621b4f5b981c79e7d418016ca5d71a0459a20e1ba619c1089ff",
-          "bytes": 398656,
+          "sha256": "781434f69c6955d08b8a413c039d268af0ccbcb1df3bc62a2050bcdfe09982b9",
+          "bytes": 406680,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/DoodleHandR-Bold.ttf"
         },
         {
           "path": "fonts/doodle/DoodleHandR-Regular.ttf",
           "repoPath": "kit/fonts/doodle/DoodleHandR-Regular.ttf",
-          "sha256": "c968cc870011586285cfcf19d200212f5adb08ecce75568baaffe6927c8a3c7d",
-          "bytes": 403976,
+          "sha256": "779619f4dd58b1580dc9c5ac9180231a715bff5c34abe36c4d141ca4830dcd57",
+          "bytes": 412020,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/DoodleHandR-Regular.ttf"
         },
@@ -119,56 +119,56 @@
         {
           "path": "fonts/doodle/Openhand-Bold.ttf",
           "repoPath": "kit/fonts/doodle/Openhand-Bold.ttf",
-          "sha256": "f12752d4682b8c6420d71a810a933dd4d612493955b792e99363f84456558550",
-          "bytes": 100468,
+          "sha256": "871cbad53b0473a5dff059ee0d488ad90979a423bfc1677a6917242677025ad0",
+          "bytes": 103932,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/Openhand-Bold.ttf"
         },
         {
           "path": "fonts/doodle/Openhand-Regular.ttf",
           "repoPath": "kit/fonts/doodle/Openhand-Regular.ttf",
-          "sha256": "ccd73b695bfdb62a268af163dbd49e77c68cdf4611c447b0010d66b8203c776b",
-          "bytes": 102824,
+          "sha256": "35f06a610ada3229aeb844cac8ce9806dc2326d333ae6343b468b8a8b8902424",
+          "bytes": 106120,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/Openhand-Regular.ttf"
         },
         {
           "path": "fonts/doodle/OpenhandHollow-Regular.ttf",
           "repoPath": "kit/fonts/doodle/OpenhandHollow-Regular.ttf",
-          "sha256": "93ffab3d6a62ae5e48e8f04816524de85921764c40180095a5005e4182919f73",
-          "bytes": 101652,
+          "sha256": "d05fb04baf2258f863850bba1426eb4c64899e389d453c410cbc769a4a035056",
+          "bytes": 104944,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/OpenhandHollow-Regular.ttf"
         },
         {
           "path": "fonts/doodle/OpenhandSolid-Regular.ttf",
           "repoPath": "kit/fonts/doodle/OpenhandSolid-Regular.ttf",
-          "sha256": "9fda71617b1597903e7f4c824ea240b5938ba7b74177f0bcfee0c0e07314fa8a",
-          "bytes": 97848,
+          "sha256": "f1559921945f7ca232e363cb368113a3d80697f5b6078fff2d81341c5b47be1b",
+          "bytes": 101148,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/OpenhandSolid-Regular.ttf"
         },
         {
           "path": "fonts/doodle/openhand-deco-filled.ttf",
           "repoPath": "kit/fonts/doodle/openhand-deco-filled.ttf",
-          "sha256": "748f20f3b928b850ebb96e8e2f0eb870cd56de459c59d1ff7f1dc2220f32c022",
-          "bytes": 97908,
+          "sha256": "3edb272f2c5e78adef19352d0ea5c08b9764d1a52e0cda8adcf55baf33e5e37f",
+          "bytes": 101208,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/openhand-deco-filled.ttf"
         },
         {
           "path": "fonts/doodle/openhand-deco-normal.ttf",
           "repoPath": "kit/fonts/doodle/openhand-deco-normal.ttf",
-          "sha256": "c952b1921197d513f4729bc5dcb37aaa3d7d06da3527229e2010916035f091c9",
-          "bytes": 107912,
+          "sha256": "3676ec32940d3721cfcb3145e3da3fe87c35ab9751c43736fb72efc540bf5486",
+          "bytes": 111204,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/openhand-deco-normal.ttf"
         },
         {
           "path": "fonts/doodle/openhand-deco-thin.ttf",
           "repoPath": "kit/fonts/doodle/openhand-deco-thin.ttf",
-          "sha256": "fa53090a8c793f428dcee2b34408b20b1fa44eca946a6585c4a5d31f3a8bb161",
-          "bytes": 101676,
+          "sha256": "faa9edc753694d957f389b9106e5dc0424132b75a00d1c557de0a9d66270f19b",
+          "bytes": 104968,
           "license": "OFL-1.1",
           "source": "docs/doodle-style/fonts/openhand-deco-thin.ttf"
         }

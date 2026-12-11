@@ -8,11 +8,7 @@ export const seg = (t, a, b) => clamp01((t - a) / (b - a));         // 0..1 acro
 export const lerp = (a, b, x) => a + (b - a) * x;
 export const eio = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 export const eo = (x) => 1 - Math.pow(1 - x, 3);
-// None of the kit fonts has superscript digits (U+2079); write them as ^9 instead of an empty box. (Proper fix: add
-// the glyph to the fonts in graphics-styles.) Arrows exist in Kolumbus and are used as they are.
-const KIT_SAFE = { '\u2079': '^9' };
-export const kitSafe = (s) => String(s).replace(/[\u2079]/g, (c) => KIT_SAFE[c]);
-export const esc = (s) => kitSafe(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Seeded PRNG (mulberry32): use for particles, photons, noise. Never Math.random.
 export function rng(seed) {
   let a = typeof seed === 'number' ? seed >>> 0 : [...String(seed)].reduce((h, c) => (Math.imul(h ^ c.charCodeAt(0), 2654435761) >>> 0), 1);

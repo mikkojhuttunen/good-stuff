@@ -33,9 +33,7 @@ test('text uses the kit font and never a system font', () => {
   assert.doesNotMatch(svg, /Inter|Helvetica|Arial/);
 });
 test('text off removes all text', () => assert.doesNotMatch(frame(mk('standing-vs-travelling', { t: 1, text: false })).svg, /<text/));
-test('text has no glyphs the kit fonts lack (superscript digits)', () => {
-  for (const name of Object.keys(CLIPS)) for (const lang of ['en', 'fi']) {
-    const o = mk(name, { lang, text: true }), d = duration(o);
-    assert.doesNotMatch(frame({ ...o, t: 0.5 * d }).svg, /[\u2079]/, name + ' ' + lang);
-  }
+test('no ASCII stand-ins for symbols the kit fonts have', () => {
+  const svg = frame(mk('standing-vs-travelling', { t: 0.5, text: true, lang: 'en' })).svg;
+  assert.doesNotMatch(svg, /\^9/);
 });
