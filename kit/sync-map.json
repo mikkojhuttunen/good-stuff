@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceRepo": "graphics-styles",
+  "entries": [
+    {
+      "rightsId": "docs:doodle-style",
+      "license": "OFL-1.1",
+      "dest": "kit/fonts",
+      "from": "docs/doodle-style/fonts",
+      "include": ["*.ttf", "OFL-*.txt"],
+      "note": "Hand-drawn fonts (Openhand, Openhand Deco, Doodle Hand R and O). Derived from OFL fonts, so the OFL texts travel with them."
+    }
+  ]
+}

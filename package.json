@@ -1,0 +1,13 @@
+{
+  "name": "good-stuff",
+  "private": true,
+  "type": "module",
+  "description": "Public starting point for animations: course idea notes, a vendored style kit and publishing guards.",
+  "scripts": {
+    "check": "node tools/check-public.mjs",
+    "check:strict": "node tools/check-public.mjs --strict",
+    "test": "node --test \"tools/*.test.mjs\"",
+    "sync-kit": "node tools/sync-kit.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

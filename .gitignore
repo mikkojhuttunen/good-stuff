@@ -1,0 +1,14 @@
+renders/
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.avi
+*.zip
+*.7z
+.env
+.env.*
+node_modules/
+_local/
+_private/
+.DS_Store

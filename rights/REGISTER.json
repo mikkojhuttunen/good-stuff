@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "defaultPolicy": "blocked",
+  "entries": [
+    {
+      "id": "repo-docs",
+      "paths": ["README.md", "CONTENTS.md", "LICENSE.md", "PUBLISHING-RULES.md", "LICENSES/**", "rights/README.md", ".gitignore", ".github/**", "courses/README.md", "courses/_idea-template.md", "courses/*/README.md", "courses/*/ideas/README.md", "animations/**/README.md", "animations/DECISIONS.md", "kit/README.md", "kit/sync-map.json"],
+      "origin": "original",
+      "rightsStatus": "cleared",
+      "license": "CC-BY-4.0",
+      "attribution": "good-stuff project (mikkojhuttunen), CC BY 4.0",
+      "decisionDate": "2026-12-11",
+      "note": "Project documentation. LICENSES/** carry their own upstream terms."
+    },
+    {
+      "id": "idea-notes",
+      "paths": ["courses/*/ideas/*.md", "animations/instructables/**/*.md", "animations/catalog/*.json", "animations/scenes/**/*.json", "animations/scenes/**/*.yaml", "animations/scenes/.gitkeep", "animations/engine/.gitkeep"],
+      "origin": "original",
+      "rightsStatus": "cleared",
+      "license": "CC-BY-4.0",
+      "attribution": "good-stuff project (mikkojhuttunen), CC BY 4.0",
+      "decisionDate": "2026-12-11",
+      "note": "Original notes and specs only. They must not quote third-party or course material; reviewed when added."
+    },
+    {
+      "id": "tools",
+      "paths": ["tools/**", "rights/REGISTER.json", "package.json"],
+      "origin": "original",
+      "rightsStatus": "cleared",
+      "license": "MIT",
+      "attribution": "good-stuff project (mikkojhuttunen), MIT",
+      "decisionDate": "2026-12-11",
+      "note": "Checker, sync tool and tests."
+    },
+    {
+      "id": "kit",
+      "paths": ["kit/MANIFEST.json", "kit/fonts/**", "kit/tokens/**", "kit/palettes/**"],
+      "origin": "cleared-import",
+      "rightsStatus": "cleared",
+      "license": "per-manifest",
+      "attribution": "See kit/MANIFEST.json",
+      "decisionDate": "2026-12-11",
+      "note": "Written only by tools/sync-kit.mjs after graphics-styles' reuse gate passes. Empty until a source record is current."
+    },
+    {
+      "id": "legacy:FYS_1400_Optics.pdf",
+      "paths": ["FYS_1400_Optics.pdf"],
+      "origin": "unknown",
+      "rightsStatus": "review-required",
+      "license": null,
+      "attribution": null,
+      "decisionDate": "2026-12-11",
+      "note": "2021 upload from before this register. Owner to record rights or remove."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Animation ideas: Optics
+
+One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), named `short-kebab-title.md`. Keep this table current: it is how you see what overlaps and what is missing.
+
+| Idea | Course section it would sit in | Existing coverage | Status |
+|---|---|---|---|
+| _none yet_ | | | |
