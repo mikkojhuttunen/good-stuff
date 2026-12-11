@@ -13,6 +13,8 @@ Attribution line for original content: *good-stuff project (mikkojhuttunen), CC 
 
 Rules for what may enter the repository: [`PUBLISHING-RULES.md`](PUBLISHING-RULES.md).
 
+The AAAS Teen tokens in `kit/tokens/` are CC BY 4.0; their palette values follow the Science (AAAS) journal palette (colour values only).
+
 Fonts in `kit/fonts/` are licensed under the SIL OFL 1.1; the OFL texts are in that folder.
 
 Status of the full legal texts: MIT is included; the CC BY 4.0 file is currently a pointer (see `LICENSES/CC-BY-4.0.md`).

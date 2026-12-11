@@ -34,7 +34,7 @@ FYS_1400_Optics.pdf    2021 upload, rights unrecorded (awaiting owner decision)
 |---|---|
 | Publishing guard (`check-public`) | Working, tested. CI runs it on every push and pull request. |
 | Gated sync (`sync-kit`) | Working, tested. **Currently blocks everything**: see below. |
-| `kit/` | Hand-drawn fonts synced (14 files: Openhand, Openhand Deco, Doodle Hand R and O, with their OFL texts). Cleared by graphics-styles record `docs:doodle-style-fonts` (2026-12-11, OFL-1.1). No tokens or palettes yet. |
+| `kit/` | Hand-drawn fonts synced (14 files: Openhand, Openhand Deco, Doodle Hand R and O, with their OFL texts). Cleared by graphics-styles record `docs:doodle-style-fonts` (2026-12-11, OFL-1.1). AAAS Teen tokens synced (3 files in `kit/tokens/`: `aaas-teen.style.json`, `aaas-teen.css`, `aaas-teen-ui.css`), cleared by `aaas-teen:tokens` (2026-12-11, CC BY 4.0). No palettes yet. |
 | `FYS_1400_Optics.pdf` | Left in place by owner decision (old version, to be deleted later). Stays `review-required`; `check-public --strict` fails on it until it is removed. |
 | Course idea notes | Folders and template ready; no ideas yet. |
 | Animation engine | Not started. The rendering approach is an open decision (`animations/DECISIONS.md`). |
@@ -47,4 +47,4 @@ FYS_1400_Optics.pdf    2021 upload, rights unrecorded (awaiting owner decision)
 2. Add an entry to `kit/sync-map.json`.
 3. Run `node tools/sync-kit.mjs --source ../graphics-styles`.
 
-Not yet in the map, because graphics-styles has no rights record for them: `aaas-teen/` (tokens, CSS, JS helpers), `palettes/`, `primitives/`. Whenever a cleared source changes in graphics-styles, its record must be renewed before the next sync, otherwise the sync blocks and removes it from `kit/`.
+Not yet in the map, because graphics-styles has no rights record for them: `aaas-teen/` style guide, JS helpers and preview, `palettes/`, `primitives/`. Whenever a cleared source changes in graphics-styles, its record must be renewed before the next sync, otherwise the sync blocks and removes it from `kit/`.

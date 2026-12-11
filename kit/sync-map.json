@@ -7,8 +7,23 @@
       "license": "OFL-1.1",
       "dest": "kit/fonts",
       "from": "docs/doodle-style/fonts",
-      "include": ["*.ttf", "OFL-*.txt"],
+      "include": [
+        "*.ttf",
+        "OFL-*.txt"
+      ],
       "note": "Hand-drawn fonts (Openhand, Openhand Deco, Doodle Hand R and O). Derived from OFL fonts, so the OFL texts travel with them."
+    },
+    {
+      "rightsId": "aaas-teen:tokens",
+      "license": "CC-BY-4.0",
+      "dest": "kit/tokens",
+      "from": "aaas-teen",
+      "include": [
+        "aaas-teen.style.json",
+        "aaas-teen.css",
+        "aaas-teen-ui.css"
+      ],
+      "note": "AAAS Teen colour, line-weight and UI tokens. Not the style guide, JS helpers or preview."
     }
   ]
 }

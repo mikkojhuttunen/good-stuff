@@ -123,6 +123,40 @@
           "source": "docs/doodle-style/fonts/openhand-deco-thin.ttf"
         }
       ]
+    },
+    {
+      "rightsId": "aaas-teen:tokens",
+      "gate": "passed",
+      "rightsLicense": "CC-BY-4.0",
+      "sourceRepo": "graphics-styles",
+      "sourceRevision": "81823b7d2856c464aae59ebfdfe865bbca882ec0",
+      "reviewedRevision": "81823b7d2856c464aae59ebfdfe865bbca882ec0",
+      "files": [
+        {
+          "path": "tokens/aaas-teen-ui.css",
+          "repoPath": "kit/tokens/aaas-teen-ui.css",
+          "sha256": "9dc9df0542aa2be6ecf4fdeeed8ec56e2a29807a9ed0e7305679bd53e647e7fd",
+          "bytes": 4582,
+          "license": "CC-BY-4.0",
+          "source": "aaas-teen/aaas-teen-ui.css"
+        },
+        {
+          "path": "tokens/aaas-teen.css",
+          "repoPath": "kit/tokens/aaas-teen.css",
+          "sha256": "0e1ff29c31d26eb0804072e4562272855c6d6b2692c185010b5f7e760c96d37e",
+          "bytes": 7295,
+          "license": "CC-BY-4.0",
+          "source": "aaas-teen/aaas-teen.css"
+        },
+        {
+          "path": "tokens/aaas-teen.style.json",
+          "repoPath": "kit/tokens/aaas-teen.style.json",
+          "sha256": "1b2d0260ee331f608339ecf21cd23097faafcdb1c7cf55b79b3fb3e08b271fb5",
+          "bytes": 8918,
+          "license": "CC-BY-4.0",
+          "source": "aaas-teen/aaas-teen.style.json"
+        }
+      ]
     }
   ]
 }

@@ -10,4 +10,4 @@ The tool runs graphics-styles' own `rights/reuse-gate.mjs`. A source is copied o
 
 `sync-map.json` lists what is wanted. To add a source: first get it cleared in graphics-styles, then add an entry to the map.
 
-Current state: see `MANIFEST.json`. `fonts/` holds the hand-drawn fonts under the SIL OFL 1.1; keep the `OFL-*.txt` files next to them. Load them from here with `@font-face` (or `fontspec` in XeLaTeX/LuaLaTeX); never rely on system-installed copies.
+Current state: see `MANIFEST.json`. `fonts/` holds the hand-drawn fonts under the SIL OFL 1.1; keep the `OFL-*.txt` files next to them. The AAAS Teen tokens are in `tokens/` (CC BY 4.0): `aaas-teen.style.json` holds all values, `aaas-teen.css` the figure variables (`--at-*`), `aaas-teen-ui.css` the light and dark chrome. Load the fonts from here with `@font-face` (or `fontspec` in XeLaTeX/LuaLaTeX); never rely on system-installed copies.

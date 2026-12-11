@@ -1,0 +1,290 @@
+{
+  "name": "AAAS Teen",
+  "version": "1.0",
+  "summary": "Science (AAAS) palette, greyscale first, drawn in the teen cartoon line style (ages 12-16, level 3): bold outlines, banded flat tints, thick rays, bold rounded labels.",
+  "derivedFrom": {
+    "palette": "Science (AAAS) journal palette, same hex values as the picker",
+    "drawing": "Figure system style D (teen cartoon), geometry and rules unchanged; colours replaced by AAAS roles",
+    "scheme": {
+      "age": "teen (13-15)",
+      "level": 3,
+      "context": [
+        "interactive applet",
+        "lecture",
+        "textbook"
+      ]
+    }
+  },
+  "units": "Stroke widths and sizes are in units of a 520-wide viewBox. Scale the figure through the viewBox, never by editing stroke widths.",
+  "colors": {
+    "paper": "#FFFFFF",
+    "ink": "#333333",
+    "outline": "#1B1919",
+    "grey-dark": "#4D4D4D",
+    "grey-mid": "#666666",
+    "grey-light": "#999999",
+    "grey-pale": "#CCCCCC",
+    "construct": "#808180",
+    "navy": "#3B4992",
+    "red": "#EE0000",
+    "green": "#008B45",
+    "teal": "#008280",
+    "purple": "#631879",
+    "violet": "#5F559B",
+    "magenta": "#A20056",
+    "crimson": "#BB0021",
+    "marker": "#E8C547"
+  },
+  "contrastOnPaper": {
+    "ink": 12.6,
+    "outline": 17.5,
+    "navy": 8.2,
+    "red": 4.5,
+    "green": 4.4,
+    "teal": 4.7,
+    "purple": 10.8,
+    "construct": 3.9,
+    "grey-light": 2.9,
+    "marker": 1.7,
+    "note": "Marks need 3:1, text 4.5:1. grey-light is context only. marker is always outlined. Never set small text in red, green or marker."
+  },
+  "roles": {
+    "text-and-axes": "ink",
+    "drawing-outline": "outline",
+    "construction-lines": "construct",
+    "context-marks": "grey-light",
+    "gridlines-and-bands": "grey-pale (60% opacity)",
+    "lead": "navy",
+    "key": "red",
+    "second": "green",
+    "third": "purple",
+    "fourth": "teal",
+    "background": "paper"
+  },
+  "spectrum": {
+    "long": "#EE0000",
+    "mid": "#008B45",
+    "short": "#3B4992"
+  },
+  "tints": {
+    "glass": [
+      "#B5BAD6",
+      "#CACEE2",
+      "#E0E2EE"
+    ],
+    "lens": [
+      "#D4D7E7",
+      "#E4E6F0",
+      "#EFF0F6"
+    ],
+    "wash": "#EBEDF4",
+    "bandOrder": "dark, mid, light, mid, dark (hard edges, no smooth gradient)"
+  },
+  "materials": {
+    "glass": "banded navy tint, outlined",
+    "lens": "banded navy tint at about 60% of glass strength (mostly transparent), outlined",
+    "metal-mirror": "marker yellow fill, outlined",
+    "absorber-block": "grey-pale fill, outlined",
+    "air-vacuum": "no fill",
+    "source-or-point-object": "marker yellow dot, outlined"
+  },
+  "usage": {
+    "figures": {
+      "style": "Guided",
+      "ratio": "75 : 20 : 5",
+      "share": {
+        "grey-and-ink": 75,
+        "navy": 20,
+        "red": 5
+      }
+    },
+    "plots-spotlight": {
+      "ratio": "90 : 10",
+      "share": {
+        "grey": 90,
+        "red": 10
+      }
+    },
+    "plots-guided": {
+      "ratio": "75 : 20 : 5",
+      "share": {
+        "grey": 75,
+        "navy": 20,
+        "red": 5
+      }
+    },
+    "hero-or-overview": {
+      "ratio": "60 : 30 : 10",
+      "share": {
+        "grey": 60,
+        "navy": 30,
+        "red": 10
+      }
+    },
+    "categorical": {
+      "colors": [
+        "#3B4992",
+        "#EE0000",
+        "#008B45",
+        "#631879",
+        "#008280",
+        "#BB0021",
+        "#5F559B",
+        "#A20056",
+        "#808180",
+        "#1B1919"
+      ],
+      "max": 8,
+      "rule": "grey means other; a category keeps its colour in every applet"
+    }
+  },
+  "plotStyle": {
+    "name": "AAAS Teen",
+    "theme": {
+      "paper": "#FFFFFF",
+      "ink": "#333333",
+      "grey-dark": "#4D4D4D",
+      "grey-mid": "#666666",
+      "grey-light": "#999999",
+      "grey-pale": "#CCCCCC",
+      "accent-1": "#3B4992",
+      "accent-2": "#EE0000",
+      "accent-3": "#008B45"
+    },
+    "roles": {
+      "text-and-axes": "ink",
+      "labels": "grey-dark",
+      "secondary-text": "grey-mid",
+      "context-marks": "grey-light",
+      "gridlines-and-bands": "grey-pale (about 60% opacity)",
+      "background": "paper"
+    }
+  },
+  "drawing": {
+    "lineWeights": {
+      "outline": 2.0,
+      "edge": 2.6,
+      "ray": 3.6,
+      "wave": 2.2,
+      "dimension": 1.6,
+      "construction": 1.6
+    },
+    "hierarchy": "ray 3.6 > edge 2.6 > wave 2.2 > outline 2.0 > construction/dimension 1.6; ray to construction at least 2:1",
+    "dash": "7 5",
+    "caps": "round",
+    "joins": "round",
+    "arrowhead": {
+      "size": [
+        19,
+        14
+      ],
+      "shape": "filled triangle",
+      "tipRule": "marker anchored where its width is 1.2 line widths; shorten the line by r*19 so the tip lands on the true endpoint, r = min(0.9, 1.2*lineWidth/14)"
+    },
+    "dot": {
+      "radius": 3.6,
+      "fill": "marker or ink",
+      "outline": "outline, 1.6"
+    },
+    "angleArc": "dotted, headless, never arrowed (arrowed arcs read as rays)",
+    "separationRule": "parallel rays or wave traces keep a gap of at least 2.5 x line width",
+    "glassBanding": "5 hard bands per body: dark, mid, light, mid, dark; interfaces and slabs 3 bands light to dark",
+    "labels": {
+      "font": "'Trebuchet MS','Segoe UI',Verdana,sans-serif",
+      "weight": 700,
+      "size": 17,
+      "color": "ink",
+      "halo": {
+        "color": "paper",
+        "width": 5,
+        "join": "round",
+        "implementation": "separate text copy underneath, not paint-order, so no white blobs in any renderer"
+      }
+    },
+    "symbols": "bold sans, not italic serif (italic serif belongs to the Svelto line style)"
+  },
+  "applet": {
+    "font": "'Trebuchet MS','Segoe UI',Verdana,sans-serif",
+    "type": {
+      "title": "20 / 700",
+      "body": "16 / 400",
+      "label": "14 / 700",
+      "small": "13 / 400"
+    },
+    "space": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "radius": {
+      "control": 8,
+      "panel": 10,
+      "chip": 999
+    },
+    "border": "2px solid outline for controls and figure cards",
+    "minTarget": 44,
+    "chrome": "grey and paper only",
+    "primaryControl": "navy fill, white text",
+    "secondaryControl": "paper fill, 2px outline border, ink text",
+    "highlight": "red marks the one live thing: the current-value marker on a plot, the key ray, the answer",
+    "slider": "navy track fill and thumb, grey-pale rail",
+    "figureCard": "always white paper with outline border, also in dark mode (never invert figures)"
+  },
+  "principles": [
+    "Greyscale first. Colour marks the point. Figures use 75:20:5, spotlight plots 90:10.",
+    "One lead and one key. Navy leads, red marks the single most important thing, once per figure.",
+    "Same colour, same meaning in every applet: navy = incident or primary quantity, red = key ray or answer, green = second beam, purple = third.",
+    "Everything physical gets an outline. Transparent media get banded tints, never heavy fills.",
+    "Bands, not gradients: hard-edged steps in one hue family. A lens is mostly transparent, so its tint is lighter than a prism.",
+    "Weight carries hierarchy: thick rays, medium outlines, thin dashed construction.",
+    "Arrow tips land exactly on the endpoint. Parallel traces never touch.",
+    "Angle arcs are dotted and headless.",
+    "Labels are bold, rounded, and have a paper halo wherever they cross a line.",
+    "Spectra use red, green, navy.",
+    "Check in greyscale. Navy and red differ in lightness, but also rely on weight, dash and labels.",
+    "Red, green and the marker yellow are too light for small text. Put text in ink and colour a swatch beside it.",
+    "Figures sit on white cards. In dark-mode applets the card stays white."
+  ],
+  "repo": {
+    "name": "graphics-styles",
+    "files": {
+      "css": "aaas-teen/aaas-teen.css",
+      "js": "aaas-teen/aaas-teen.js",
+      "ui": "aaas-teen/aaas-teen-ui.css",
+      "guide": "aaas-teen/STYLE_GUIDE.md",
+      "tokens": "aaas-teen/aaas-teen.style.json",
+      "preview": "aaas-teen/preview.html"
+    },
+    "optIn": "<html data-style=\"aaas-teen\">; link aaas-teen.css after the base stylesheet, then the control stylesheet",
+    "remap": {
+      "--violet": "--at-ui-lead",
+      "--blue": "--at-ui-lead",
+      "--red": "--at-ui-key",
+      "--green": "--at-ui-second",
+      "--cyan": "--at-ui-fourth",
+      "--yellow": "--at-marker",
+      "--font-body": "--at-font",
+      "--orange": "unchanged"
+    },
+    "uiColors": {
+      "light": {
+        "lead": "#3B4992",
+        "key": "#EE0000",
+        "second": "#008B45",
+        "third": "#631879",
+        "fourth": "#008280"
+      },
+      "dark": {
+        "lead": "#6C76AD",
+        "key": "#EE0000",
+        "second": "#008B45",
+        "third": "#9A69A8",
+        "fourth": "#008280"
+      },
+      "note": "Dark lead and third are navy and purple mixed with white (25% and 35%), not AAAS colours. Figures stay on white paper in both themes."
+    }
+  }
+}

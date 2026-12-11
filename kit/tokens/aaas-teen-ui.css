@@ -1,0 +1,116 @@
+/* AAAS Teen UI tokens: light and dark chrome derived from aaas-teen.css. v1.0
+   aaas-teen.css defines the figure look and a light UI only. Pages and apps also need a dark theme,
+   so this file adds one, following the style guide: chrome is grey and paper only, navy is the one
+   UI colour, figures stay on white paper in both themes (never inverted).
+
+   Three groups, each copied by the consuming repos (they cannot link this file at runtime):
+   1. --ui-*   chrome: page, panels, text, borders, buttons, feedback. Light and dark values.
+   2. --fig-*  figure: canvas/SVG paper, ink, grid, role colours. Same in both themes.
+   3. --w-*    line weights in units of a 520-wide figure; multiply by (figure width / 520).
+
+   Contrast (checked): ui-text on ui-bg/ui-card >= 11:1, ui-muted >= 5.1:1, ui-accent >= 6.3:1,
+   ui-ok/ui-bad text >= 4.6:1 on bg, card and their soft backgrounds, in both themes. */
+
+:root {
+  /* 1. chrome, light */
+  --ui-bg: #F2F2F2;          /* page */
+  --ui-card: #FFFFFF;        /* panels, cards (paper) */
+  --ui-card-2: #EBEDF4;      /* selected / highlighted panel (AAAS wash) */
+  --ui-text: #333333;        /* ink */
+  --ui-muted: #666666;       /* grey-mid, secondary text */
+  --ui-border: #1B1919;      /* 2px outline of controls and cards */
+  --ui-divider: #CCCCCC;     /* grey-pale, thin separators, rails, tracks */
+  --ui-accent: #3B4992;      /* navy: links, focus ring, slider, primary button */
+  --ui-accent-strong: #2C376E;
+  --ui-accent-soft: #EBEDF4;
+  --ui-on-accent: #FFFFFF;
+  --ui-key: #EE0000;         /* red underline of the one key value; never small red text */
+  --ui-ok: #007A3D;          /* AAAS green darkened to 5.4:1 for text */
+  --ui-ok-soft: #E3F1E9;
+  --ui-bad: #BB0021;         /* AAAS crimson, 6.7:1 for text */
+  --ui-bad-soft: #FBE5E8;
+  --ui-warn: #FBF4D9;        /* marker-yellow tint: "Varo virhekäsitystä" box */
+  --ui-warn-border: #E8C547; /* marker yellow */
+  --ui-warn-text: #6B5300;
+  --ui-font: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  --ui-border-w: 2px;
+  --ui-r-control: 8px;
+  --ui-r-panel: 10px;
+
+  /* 2. figure, identical in both themes */
+  --fig-paper: #FFFFFF;
+  --fig-ink: #333333;        /* text, axes */
+  --fig-outline: #1B1919;    /* outlines of objects, figure card border */
+  --fig-grid: #E0E0E0;       /* grey-pale at 60 % on paper */
+  --fig-tick: #666666;       /* tick labels */
+  --fig-ctx: #999999;        /* context marks only */
+  --fig-construct: #808180;  /* construction, dimension and helper lines, dashed */
+  --fig-lead: #3B4992;       /* navy: primary quantity */
+  --fig-key: #EE0000;        /* red: the one key thing */
+  --fig-second: #008B45;     /* green */
+  --fig-third: #631879;      /* purple */
+  --fig-fourth: #008280;     /* teal */
+  --fig-fifth: #BB0021;      /* crimson */
+  --fig-sixth: #5F559B;      /* violet */
+  --fig-seventh: #A20056;    /* magenta */
+  --fig-marker: #E8C547;     /* points, metal; always outlined */
+  --fig-glass-1: #B5BAD6; --fig-glass-2: #CACEE2; --fig-glass-3: #E0E2EE;
+  --fig-wash: #EBEDF4;       /* area fills */
+
+  /* 3. line weights, 520-wide units */
+  --w-ray: 3.6;              /* main curve, ray, vector */
+  --w-edge: 2.6;             /* edge of an object, second curve */
+  --w-wave: 2.2;
+  --w-outline: 2;
+  --w-construct: 1.6;        /* dashed helper lines, angle arcs */
+  --w-axis: 1.2;
+  --w-grid: 1;
+  --w-dot: 3.6;              /* point radius */
+  --w-dash: 7 5;
+  --w-label: 17;             /* figure label size */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ui-bg: #1B1919;
+    --ui-card: #262424;
+    --ui-card-2: #2E3247;
+    --ui-text: #EDEDED;
+    --ui-muted: #ABABAB;
+    --ui-border: #808180;
+    --ui-divider: #4D4D4D;
+    --ui-accent: #9AA3D9;
+    --ui-accent-strong: #C3C8EA;
+    --ui-accent-soft: #2E3247;
+    --ui-on-accent: #1B1919;
+    --ui-key: #FF5C5C;
+    --ui-ok: #5CC98F;
+    --ui-ok-soft: #16342A;
+    --ui-bad: #FF7A7A;
+    --ui-bad-soft: #3A1D1C;
+    --ui-warn: #3A3318;
+    --ui-warn-border: #B89A2E;
+    --ui-warn-text: #F0D77A;
+  }
+}
+:root[data-theme="dark"] {
+  --ui-bg: #1B1919;
+  --ui-card: #262424;
+  --ui-card-2: #2E3247;
+  --ui-text: #EDEDED;
+  --ui-muted: #ABABAB;
+  --ui-border: #808180;
+  --ui-divider: #4D4D4D;
+  --ui-accent: #9AA3D9;
+  --ui-accent-strong: #C3C8EA;
+  --ui-accent-soft: #2E3247;
+  --ui-on-accent: #1B1919;
+  --ui-key: #FF5C5C;
+  --ui-ok: #5CC98F;
+  --ui-ok-soft: #16342A;
+  --ui-bad: #FF7A7A;
+  --ui-bad-soft: #3A1D1C;
+  --ui-warn: #3A3318;
+  --ui-warn-border: #B89A2E;
+  --ui-warn-text: #F0D77A;
+}

@@ -1,0 +1,142 @@
+/*
+AAAS Teen style: Science (AAAS) palette, greyscale first, drawn in the teen
+cartoon line style (ages 12-16) of the figure system. Opt-in layer, v1.0.
+Full rules: STYLE_GUIDE.md. Live sheet: preview.html.
+Derived light/dark chrome tokens for consuming repos: aaas-teen-ui.css.
+
+Use in a consuming page or applet:
+  <html lang="en" data-style="aaas-teen">
+  link aaas-teen.css after the base stylesheet, then the control stylesheet
+  <script src="aaas-teen.js"></script>   (only if you draw SVG with the helpers)
+
+Without data-style="aaas-teen" this file only adds the --at-* tokens and the
+.at-* figure classes, so nothing else on the page changes. With it, common
+accent tokens (--violet, --blue, --red, --green, --cyan, --yellow) and the
+font are remapped, so existing buttons, sliders and readouts pick up navy
+and the AAAS colours without markup changes.
+
+Stroke sizes in the figure classes assume a 520-wide viewBox. Scale the figure
+with the viewBox, not with stroke widths.
+*/
+
+:root {
+  /* neutrals (greyscale first) */
+  --at-paper: #FFFFFF;
+  --at-ink: #333333;          /* text, axes on paper */
+  --at-outline: #1B1919;      /* drawing outlines (AAAS near-black) */
+  --at-grey-dark: #4D4D4D;
+  --at-grey-mid: #666666;
+  --at-grey-light: #999999;   /* context marks only, 2.9:1 on paper */
+  --at-grey-pale: #CCCCCC;    /* grid, rails, bands */
+  --at-construct: #808180;    /* construction and dimension lines */
+
+  /* AAAS colours, as drawn on paper (figure cards stay white in both themes) */
+  --at-navy: #3B4992;         /* lead */
+  --at-red: #EE0000;          /* key, once per figure */
+  --at-green: #008B45;        /* second */
+  --at-purple: #631879;       /* third */
+  --at-teal: #008280;         /* fourth */
+  --at-violet: #5F559B;
+  --at-magenta: #A20056;
+  --at-crimson: #BB0021;
+  --at-marker: #E8C547;       /* metal, point sources; always outlined */
+
+  /* role aliases for figures */
+  --at-lead: var(--at-navy);
+  --at-key: var(--at-red);
+  --at-second: var(--at-green);
+  --at-third: var(--at-purple);
+
+  /* navy tints for banded glass */
+  --at-glass-1: #B5BAD6; --at-glass-2: #CACEE2; --at-glass-3: #E0E2EE;
+  --at-lens-1:  #D4D7E7; --at-lens-2:  #E4E6F0; --at-lens-3:  #EFF0F6;
+  --at-wash: #EBEDF4;
+
+  /* spectrum */
+  --at-spec-long: #EE0000; --at-spec-mid: #008B45; --at-spec-short: #3B4992;
+
+  /* line weights (viewBox units) */
+  --at-w-outline: 2; --at-w-edge: 2.6; --at-w-ray: 3.6; --at-w-wave: 2.2; --at-w-construct: 1.6;
+  --at-dash: 7 5;
+  --at-halo: 5;
+  --at-dot: 3.6;
+
+  /* type */
+  --at-font: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  --at-fs-fig: 17;            /* figure labels, viewBox units */
+
+  /* UI colours on the page (not on paper). Defaults here are the dark-theme
+     values: navy and purple are lifted because the AAAS originals are 2.2:1
+     and 1.6:1 on a dark panel. Red, green and teal already pass 3.8:1 and stay
+     as they are. Lifted values are derived by mixing with white, they are not
+     AAAS colours. */
+  --at-ui-lead:   #6C76AD;    /* navy +25% white: 4.1:1 on --panel, white text on it 4.4:1 */
+  --at-ui-key:    #EE0000;
+  --at-ui-second: #008B45;
+  --at-ui-third:  #9A69A8;    /* purple +35% white: 4.2:1 on --panel */
+  --at-ui-fourth: #008280;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --at-ui-lead: #3B4992; --at-ui-third: #631879;
+  }
+}
+:root[data-theme="light"] { --at-ui-lead: #3B4992; --at-ui-third: #631879; }
+:root[data-theme="dark"]  { --at-ui-lead: #6C76AD; --at-ui-third: #9A69A8; }
+
+/* ---------- opt-in: remap common accent tokens ---------- */
+:root[data-style="aaas-teen"] {
+  --font-body: var(--at-font);
+  --violet: var(--at-ui-lead);   /* --accent in consuming stylesheets often follows --violet */
+  --blue:   var(--at-ui-lead);
+  --red:    var(--at-ui-key);
+  --green:  var(--at-ui-second);
+  --cyan:   var(--at-ui-fourth);
+  --yellow: var(--at-marker);
+  /* --orange has no AAAS counterpart and is left alone */
+}
+
+/* ---------- SVG figure classes ---------- */
+/* Figures always sit on white paper, in light and dark themes. */
+.at-card { background: var(--at-paper); border: 2px solid var(--at-outline); border-radius: 10px; padding: 6px; color: var(--at-ink); }
+.at-fig { background: var(--at-paper); font-family: var(--at-font); }
+
+.at-outline   { fill: none; stroke: var(--at-outline); stroke-width: var(--at-w-outline); stroke-linecap: round; stroke-linejoin: round; }
+.at-edge      { stroke: var(--at-outline); stroke-width: var(--at-w-edge); stroke-linecap: round; stroke-linejoin: round; }
+.at-construct { fill: none; stroke: var(--at-construct); stroke-width: var(--at-w-construct); stroke-dasharray: var(--at-dash); stroke-linecap: round; }
+.at-dim       { fill: none; stroke: var(--at-construct); stroke-width: var(--at-w-construct); stroke-linecap: round; }
+.at-angle     { fill: none; stroke: var(--at-construct); stroke-width: var(--at-w-construct); stroke-dasharray: 1 5; stroke-linecap: round; } /* dotted, headless */
+
+.at-ray         { fill: none; stroke: var(--at-lead); stroke-width: var(--at-w-ray); stroke-linecap: round; }
+.at-ray--key    { stroke: var(--at-key); }
+.at-ray--second { stroke: var(--at-second); }
+.at-ray--third  { stroke: var(--at-third); }
+.at-ray--white  { stroke: var(--at-ink); }
+.at-wave        { fill: none; stroke: var(--at-lead); stroke-width: var(--at-w-wave); stroke-linecap: round; }
+
+.at-glass-fill { fill: var(--at-glass-2); }   /* use the banded gradients from aaas-teen.js where possible */
+.at-lens-fill  { fill: var(--at-lens-2); }
+.at-metal      { fill: var(--at-marker); stroke: var(--at-outline); stroke-width: var(--at-w-edge); }
+.at-absorber   { fill: var(--at-grey-pale); stroke: var(--at-outline); stroke-width: var(--at-w-edge); }
+.at-dot        { fill: var(--at-marker); stroke: var(--at-outline); stroke-width: var(--at-w-construct); }
+
+.at-label      { font-size: calc(var(--at-fs-fig) * 1px); font-weight: 700; fill: var(--at-ink); }
+.at-label-halo { font-size: calc(var(--at-fs-fig) * 1px); font-weight: 700; fill: var(--at-paper);
+                 stroke: var(--at-paper); stroke-width: var(--at-halo); stroke-linejoin: round; } /* draw first, label on top */
+
+/* plots (on paper) */
+.at-grid      { stroke: var(--at-grey-pale); stroke-opacity: .6; stroke-width: 1; }
+.at-axis      { stroke: var(--at-ink); stroke-width: 1.2; fill: none; }
+.at-tick      { font-size: 9px; fill: var(--at-grey-mid); }
+.at-ctx       { fill: var(--at-grey-light); stroke: none; }
+.at-mark-lead { fill: var(--at-navy); }
+.at-mark-key  { fill: var(--at-red); }
+.at-line-ctx  { fill: none; stroke: var(--at-grey-light); stroke-width: 1.5; }
+.at-line-lead { fill: none; stroke: var(--at-navy); stroke-width: 2.6; }
+.at-line-key  { fill: none; stroke: var(--at-red);  stroke-width: 2.6; }
+
+/* small helpers for page text next to a figure (text stays in the page ink, colour goes in the swatch) */
+.at-swatch { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--at-outline); border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.at-legend-item { display: inline-flex; align-items: center; margin-right: 12px; font-size: var(--fs-small, 13px); }
+.at-key-value { border-bottom: 3px solid var(--at-ui-key); }   /* ink text, red underline: the one live value */
