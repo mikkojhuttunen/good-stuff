@@ -3,7 +3,7 @@
   "sourceRepo": "graphics-styles",
   "entries": [
     {
-      "rightsId": "docs:doodle-style",
+      "rightsId": "docs:doodle-style-fonts",
       "license": "OFL-1.1",
       "dest": "kit/fonts",
       "from": "docs/doodle-style/fonts",

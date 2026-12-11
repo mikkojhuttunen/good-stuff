@@ -10,4 +10,4 @@ The tool runs graphics-styles' own `rights/reuse-gate.mjs`. A source is copied o
 
 `sync-map.json` lists what is wanted. To add a source: first get it cleared in graphics-styles, then add an entry to the map.
 
-Current state: see `MANIFEST.json`. If it lists no entries, nothing has passed the gate yet; the fonts are waiting for their rights record to be renewed for the current revision (see `CONTENTS.md`).
+Current state: see `MANIFEST.json`. `fonts/` holds the hand-drawn fonts under the SIL OFL 1.1; keep the `OFL-*.txt` files next to them. Load them from here with `@font-face` (or `fontspec` in XeLaTeX/LuaLaTeX); never rely on system-installed copies.

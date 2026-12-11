@@ -34,14 +34,17 @@ FYS_1400_Optics.pdf    2021 upload, rights unrecorded (awaiting owner decision)
 |---|---|
 | Publishing guard (`check-public`) | Working, tested. CI runs it on every push and pull request. |
 | Gated sync (`sync-kit`) | Working, tested. **Currently blocks everything**: see below. |
-| `kit/` | Empty. The hand-drawn fonts (`docs:doodle-style`) are blocked because that rights record was reviewed at graphics-styles revision `a8e4eaf` (2026-12-09) and the fonts were added after it. |
+| `kit/` | Hand-drawn fonts synced (14 files: Openhand, Openhand Deco, Doodle Hand R and O, with their OFL texts). Cleared by graphics-styles record `docs:doodle-style-fonts` (2026-12-11, OFL-1.1). No tokens or palettes yet. |
+| `FYS_1400_Optics.pdf` | Left in place by owner decision (old version, to be deleted later). Stays `review-required`; `check-public --strict` fails on it until it is removed. |
 | Course idea notes | Folders and template ready; no ideas yet. |
 | Animation engine | Not started. The rendering approach is an open decision (`animations/DECISIONS.md`). |
 | Existing videos and instructables | Not yet moved in. They enter through `animations/instructables/` (text) and GitHub Releases (video) with a catalog entry. |
 | `LICENSES/CC-BY-4.0` | Pointer only; add the full text. |
 
-## What unblocks the kit
+## Extending the kit
 
-1. In graphics-styles, record the fonts' rights for the current revision. The fonts are derived from OFL fonts (Roboto, Open Sans), so their true licence is OFL 1.1, but `reuse-gate.mjs` currently accepts only `CC-BY-4.0`. The record and gate need to agree before the fonts can be cleared truthfully.
-2. Run `node tools/sync-kit.mjs --source ../graphics-styles`.
-3. Candidates not yet in `kit/sync-map.json`, because graphics-styles has no rights record for them: `aaas-teen/` (tokens, CSS, JS helpers), `palettes/`, `primitives/`.
+1. Get the source cleared in graphics-styles (`rights/figure-rights.json`), at its current revision.
+2. Add an entry to `kit/sync-map.json`.
+3. Run `node tools/sync-kit.mjs --source ../graphics-styles`.
+
+Not yet in the map, because graphics-styles has no rights record for them: `aaas-teen/` (tokens, CSS, JS helpers), `palettes/`, `primitives/`. Whenever a cleared source changes in graphics-styles, its record must be renewed before the next sync, otherwise the sync blocks and removes it from `kit/`.
