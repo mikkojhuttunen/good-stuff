@@ -157,6 +157,60 @@
           "source": "aaas-teen/aaas-teen.style.json"
         }
       ]
+    },
+    {
+      "rightsId": "aaas-teen:js",
+      "gate": "passed",
+      "rightsLicense": "MIT",
+      "sourceRepo": "graphics-styles",
+      "sourceRevision": "3982e77dd003bac543d8daef81bde6d1a4e1f7df",
+      "reviewedRevision": "3982e77dd003bac543d8daef81bde6d1a4e1f7df",
+      "files": [
+        {
+          "path": "aaas-teen/aaas-teen.js",
+          "repoPath": "kit/aaas-teen/aaas-teen.js",
+          "sha256": "b4175b885a85bf6113ac3f82cb9dba846cf504a95cdb9de344fd7d6ec0602f2f",
+          "bytes": 6629,
+          "license": "MIT",
+          "source": "aaas-teen/aaas-teen.js"
+        }
+      ]
+    },
+    {
+      "rightsId": "primitives:shapes",
+      "gate": "passed",
+      "rightsLicense": "MIT",
+      "sourceRepo": "graphics-styles",
+      "sourceRevision": "d6373a1e2a3802c0d4fd4fa60fb6ed916c08ec7e",
+      "reviewedRevision": "d6373a1e2a3802c0d4fd4fa60fb6ed916c08ec7e",
+      "files": [
+        {
+          "path": "primitives/shapes.mjs",
+          "repoPath": "kit/primitives/shapes.mjs",
+          "sha256": "2c13b9ab59f36fa3bbd6d32d85a24d354daea84047cb0f4e89385ab5fad3d98f",
+          "bytes": 8864,
+          "license": "MIT",
+          "source": "primitives/shapes.mjs"
+        }
+      ]
+    },
+    {
+      "rightsId": "nursery:style",
+      "gate": "passed",
+      "rightsLicense": "CC-BY-4.0",
+      "sourceRepo": "graphics-styles",
+      "sourceRevision": "8bb4d628e710f3b10e593a0f3fd78d5082df0257",
+      "reviewedRevision": "8bb4d628e710f3b10e593a0f3fd78d5082df0257",
+      "files": [
+        {
+          "path": "styles/nursery.style.json",
+          "repoPath": "kit/styles/nursery.style.json",
+          "sha256": "86dca60d92a426e77388f6afc0aef5ebbbf60c98bc9974ff49df1d33abe9ba44",
+          "bytes": 2152,
+          "license": "CC-BY-4.0",
+          "source": "styles/nursery/nursery.style.json"
+        }
+      ]
     }
   ]
 }

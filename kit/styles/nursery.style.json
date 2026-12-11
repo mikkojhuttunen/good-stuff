@@ -1,0 +1,95 @@
+{
+  "name": "Nursery picture-book",
+  "id": "nursery",
+  "version": "1.0",
+  "level": 1,
+  "age": "3-7",
+  "context": "youngest children, picture-book style",
+  "summary": "Nursery-cartoon look: wobbly thick outlines, sky backdrop, one fat pink ray, almost no labels.",
+  "notes": [
+    "Generic picture-book look: thick wobbly outlines, soft pastel backdrop, one fat pink ray, almost no labels.",
+    "Tokens only: widths, colours and the wobble filter. No characters, no artwork and no renders are part of this style.",
+    "Stroke widths are in units of a 520-wide viewBox, as in AAAS Teen.",
+    "The font stack in tokens.font is a system stack; in animations load a kit font instead (kit/fonts)."
+  ],
+  "wobbleFilter": {
+    "element": "feTurbulence + feDisplacementMap",
+    "type": "fractalNoise",
+    "baseFrequency": 0.025,
+    "numOctaves": 2,
+    "seed": 7,
+    "displacementScale": 5,
+    "region": {
+      "x": "-3%",
+      "y": "-3%",
+      "width": "106%",
+      "height": "106%"
+    }
+  },
+  "tokens": {
+    "tag": "F",
+    "name": "Nursery picture-book (ages 3–7)",
+    "lw": 4.5,
+    "rw": 7,
+    "dw": 4,
+    "ww": 4.5,
+    "dash": "12 10",
+    "ink": "#3b2f3a",
+    "cons": "#3b2f3a",
+    "accent": "#e8453c",
+    "wave": "#7a5cd6",
+    "edge": "#3b2f3a",
+    "ew": 4.5,
+    "as": [
+      30,
+      24
+    ],
+    "ao": [
+      24,
+      19
+    ],
+    "aoFill": "#ffd23f",
+    "aoStroke": "#3b2f3a",
+    "font": "\"Trebuchet MS\",\"Segoe UI\",Verdana,sans-serif",
+    "italic": false,
+    "fs": 24,
+    "dot": 7,
+    "spectrum": false,
+    "cap": "round",
+    "angleStyle": "dotted",
+    "grad": null,
+    "pcol": "#7a5cd6",
+    "rayc": "#f06fa0",
+    "fw": "bold",
+    "halo": true,
+    "spec": [
+      [
+        14.5,
+        "#ff3b30"
+      ],
+      [
+        17.5,
+        "#ffc400"
+      ],
+      [
+        20.5,
+        "#34c759"
+      ],
+      [
+        23.5,
+        "#2f7bff"
+      ]
+    ],
+    "simple": true,
+    "shine": false,
+    "glass": {
+      "prism": "#f6fbff",
+      "lens": "#f6fbff",
+      "iface": "#f6fbff",
+      "slab": "#f6fbff"
+    },
+    "minimal": true,
+    "wobble": true,
+    "bg": "#cfeffd"
+  }
+}

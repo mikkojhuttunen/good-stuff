@@ -24,6 +24,36 @@
         "aaas-teen-ui.css"
       ],
       "note": "AAAS Teen colour, line-weight and UI tokens. Not the style guide, JS helpers or preview."
+    },
+    {
+      "rightsId": "aaas-teen:js",
+      "license": "MIT",
+      "dest": "kit/aaas-teen",
+      "from": "aaas-teen",
+      "include": [
+        "aaas-teen.js"
+      ],
+      "note": "AAAS Teen SVG drawing helpers."
+    },
+    {
+      "rightsId": "primitives:shapes",
+      "license": "MIT",
+      "dest": "kit/primitives",
+      "from": "primitives",
+      "include": [
+        "shapes.mjs"
+      ],
+      "note": "Style-free shape geometry."
+    },
+    {
+      "rightsId": "nursery:style",
+      "license": "CC-BY-4.0",
+      "dest": "kit/styles",
+      "from": "styles/nursery",
+      "include": [
+        "nursery.style.json"
+      ],
+      "note": "Nursery picture-book style tokens."
     }
   ]
 }

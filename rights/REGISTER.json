@@ -4,7 +4,24 @@
   "entries": [
     {
       "id": "repo-docs",
-      "paths": ["README.md", "CONTENTS.md", "LICENSE.md", "PUBLISHING-RULES.md", "LICENSES/**", "rights/README.md", ".gitignore", ".github/**", "courses/README.md", "courses/_idea-template.md", "courses/*/README.md", "courses/*/ideas/README.md", "animations/**/README.md", "animations/DECISIONS.md", "kit/README.md", "kit/sync-map.json"],
+      "paths": [
+        "README.md",
+        "CONTENTS.md",
+        "LICENSE.md",
+        "PUBLISHING-RULES.md",
+        "LICENSES/**",
+        "rights/README.md",
+        ".gitignore",
+        ".github/**",
+        "courses/README.md",
+        "courses/_idea-template.md",
+        "courses/*/README.md",
+        "courses/*/ideas/README.md",
+        "animations/**/README.md",
+        "animations/DECISIONS.md",
+        "kit/README.md",
+        "kit/sync-map.json"
+      ],
       "origin": "original",
       "rightsStatus": "cleared",
       "license": "CC-BY-4.0",
@@ -14,7 +31,15 @@
     },
     {
       "id": "idea-notes",
-      "paths": ["courses/*/ideas/*.md", "animations/instructables/**/*.md", "animations/catalog/*.json", "animations/scenes/**/*.json", "animations/scenes/**/*.yaml", "animations/scenes/.gitkeep", "animations/engine/.gitkeep"],
+      "paths": [
+        "courses/*/ideas/*.md",
+        "animations/instructables/**/*.md",
+        "animations/catalog/*.json",
+        "animations/scenes/**/*.json",
+        "animations/scenes/**/*.yaml",
+        "animations/scenes/.gitkeep",
+        "animations/engine/.gitkeep"
+      ],
       "origin": "original",
       "rightsStatus": "cleared",
       "license": "CC-BY-4.0",
@@ -24,7 +49,11 @@
     },
     {
       "id": "tools",
-      "paths": ["tools/**", "rights/REGISTER.json", "package.json"],
+      "paths": [
+        "tools/**",
+        "rights/REGISTER.json",
+        "package.json"
+      ],
       "origin": "original",
       "rightsStatus": "cleared",
       "license": "MIT",
@@ -34,7 +63,15 @@
     },
     {
       "id": "kit",
-      "paths": ["kit/MANIFEST.json", "kit/fonts/**", "kit/tokens/**", "kit/palettes/**"],
+      "paths": [
+        "kit/MANIFEST.json",
+        "kit/fonts/**",
+        "kit/tokens/**",
+        "kit/palettes/**",
+        "kit/aaas-teen/**",
+        "kit/primitives/**",
+        "kit/styles/**"
+      ],
       "origin": "cleared-import",
       "rightsStatus": "cleared",
       "license": "per-manifest",
@@ -44,7 +81,9 @@
     },
     {
       "id": "legacy:FYS_1400_Optics.pdf",
-      "paths": ["FYS_1400_Optics.pdf"],
+      "paths": [
+        "FYS_1400_Optics.pdf"
+      ],
       "origin": "unknown",
       "rightsStatus": "review-required",
       "license": null,
