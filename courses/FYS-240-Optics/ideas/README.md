@@ -4,4 +4,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 
 | Idea | Course section it would sit in | Existing coverage | Status |
 |---|---|---|---|
-| _none yet_ | | | |
+| [Standing waves on a string](standing-waves-on-a-string.md) | interference and standing waves (section to be named) | to be checked | drafted |

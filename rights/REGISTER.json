@@ -62,6 +62,23 @@
       "note": "Checker, sync tool and tests."
     },
     {
+      "id": "animation-code",
+      "paths": [
+        "animations/engine/**/*.mjs",
+        "animations/engine/render.sh",
+        "animations/scenes/**/*.mjs",
+        "animations/scenes/**/*.sh",
+        "animations/scenes/**/*.tex",
+        "animations/scenes/**/.gitignore"
+      ],
+      "origin": "original",
+      "rightsStatus": "cleared",
+      "license": "MIT",
+      "attribution": "good-stuff project (mikkojhuttunen), MIT",
+      "decisionDate": "2026-12-11",
+      "note": "Animation engine, line styles and the string-modes scene. Original code written for the project owner (by Claude), imported from patches the owner supplied; the owner declares it original. Contains no third-party code."
+    },
+    {
       "id": "kit",
       "paths": [
         "kit/MANIFEST.json",

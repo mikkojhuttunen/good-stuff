@@ -11,17 +11,17 @@ The final video and animation styles are still being developed, and the way vide
 
 ## Provisional (recorded 2026-12-11)
 
-Proposed by the earlier animation work, where these choices were tried in practice. The code that tested them is **not in this repository yet**, so none of this is fixed. Revisit when the first scene is built here; change a line freely, and move it to "Fixed" only when the owner says so.
+Proposed by the earlier animation work, where these choices were tried in practice. The code that tested them is now here (`engine/`, `scenes/string-modes/`), but only one scene exists, so none of this is fixed. Revisit when the first scene is built here; change a line freely, and move it to "Fixed" only when the owner says so.
 
 - A clip is a pure function `frame(t)` that returns SVG, with seeded randomness passed in.
 - Frames become images with `rsvg-convert`, then ffmpeg encodes them. One render gives three outputs: PDF frames for beamer `animate`, transparent WebM for OBS overlays, and MP4. System tools needed: librsvg and ffmpeg.
 - The engine is Node and dependency-free (no npm packages).
 - Look: "glowing wire" line style, with text that can be removed (a text-free variant for overlays).
 - Speed rule: nothing moves faster than about 650 px/s on a 1920 px wide frame.
-- Fonts come from `kit/fonts` only. librsvg ignores `@font-face`, so the renderer must point fontconfig at `kit/fonts` alone (a `font=` option plus a private fontconfig file); system fonts such as Inter or Helvetica are not allowed. Not yet implemented.
-- Provenance: engine code and first scenes are original work written for the owner; they are added here with a register entry (MIT for code, CC BY 4.0 for scenes and guides), not synced from graphics-styles.
+- Fonts come from `kit/fonts` only. librsvg ignores `@font-face`, so the renderer must point fontconfig at `kit/fonts` alone (a `font=` option plus a private fontconfig file); system fonts such as Inter or Helvetica are not allowed. Implemented in `engine/render.sh` (private fontconfig) and the scenes' `font` option (default Openhand).
+- Provenance: engine code and first scenes are original work written for the owner; they were added here with a register entry (MIT for code, CC BY 4.0 for text), not synced from graphics-styles.
 - Out of scope for this repository for now: the browser presenter (bundles pdf.js, Apache-2.0, and a demo MP4) and any film or artifact links that cannot be rebuilt from the repository.
-- Guides to write from the working method: making an animation (model first, speed rule, checks), using clips in talks (beamer `animate`, pdfpc, OBS overlay), and 3D models from photos. The photo guide must contain no reference photos and nothing traced from other people's images.
+- Guides (written, in `instructables/`): making an animation (model first, speed rule, checks), using clips in talks (beamer `animate`, pdfpc, OBS overlay), and 3D models from photos. The photo guide must contain no reference photos and nothing traced from other people's images.
 
 ## Open
 

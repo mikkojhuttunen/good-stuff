@@ -6,7 +6,7 @@
   "scripts": {
     "check": "node tools/check-public.mjs",
     "check:strict": "node tools/check-public.mjs --strict",
-    "test": "node --test \"tools/*.test.mjs\"",
+    "test": "node --test \"tools/*.test.mjs\" \"animations/**/*.test.mjs\"",
     "sync-kit": "node tools/sync-kit.mjs"
   },
   "engines": { "node": ">=20" }

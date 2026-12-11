@@ -33,7 +33,7 @@ Git is the wrong store for video. Rendered files go to **GitHub Releases** (or P
 
 1. Is it original, or cleared in graphics-styles (`rights/figure-rights.json`)? If not, stop.
 2. Add or update the register entry (`rights/REGISTER.json`): id, paths, origin, licence, attribution, decision date.
-3. Run `node --test "tools/*.test.mjs"` and `node tools/check-public.mjs --strict`.
+3. Run `npm test` (or `node --test "tools/*.test.mjs" "animations/**/*.test.mjs"`) and `node tools/check-public.mjs --strict`.
 4. Check the diff for file names, comments and metadata that reveal private material (PDF and image metadata included).
 5. Only then commit and push. CI repeats step 3.
 
