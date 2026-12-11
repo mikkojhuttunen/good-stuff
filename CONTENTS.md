@@ -24,6 +24,7 @@ animations/
   scenes/laser-threshold/ how lasing starts (clips, live applet)
   scenes/laser-modes/  modes, hole burning, mode locking
   engine/              core.mjs, export-frames, build-player, line styles, render.sh
+  engine/physics/      waves.mjs, ode.mjs (pure, tested); more planned in its README
   instructables/       making-an-animation, slides-and-obs, 3d-models-from-photos
   catalog/             records of published renders (spec hash, versions, URL)
 .github/               CI that runs the checks; pull request checklist

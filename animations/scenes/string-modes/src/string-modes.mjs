@@ -11,6 +11,7 @@
 // The amplitude is exaggerated (default 20 % of L) and the motion slowed (default 1000x).
 
 import { drawLine } from '../../../engine/line-styles.mjs';
+import { standingShape } from '../../../engine/physics/waves.mjs';
 
 const r1 = (v) => Math.round(v * 10) / 10;
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -92,7 +93,7 @@ export function duration(o) {
 
 function wavePts(x0, len, a, n, y, k = 160) {
   const pts = [];
-  for (let i = 0; i <= k; i++) { const u = i / k; pts.push([x0 + len * u, y - a * Math.sin(n * Math.PI * u)]); }
+  for (let i = 0; i <= k; i++) { const u = i / k; pts.push([x0 + len * u, y - a * standingShape(n, u)]); }
   return pts;
 }
 function wavePath(x0, len, a, n, y, k = 160) {
