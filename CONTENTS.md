@@ -9,7 +9,7 @@ README.md              entry point and how to use
 CONTENTS.md            this file
 LICENSE.md             which licence applies where
 PUBLISHING-RULES.md    what may enter the public repository
-LICENSES/              licence texts (MIT; CC BY 4.0 pointer)
+LICENSES/              licence texts (MIT, CC BY 4.0)
 rights/                REGISTER.json: the rights register
 tools/                 check-public, sync-kit, tests
 kit/                   vendored style kit (read-only, gated sync)
@@ -39,7 +39,6 @@ FYS_1400_Optics.pdf    2021 upload, rights unrecorded (awaiting owner decision)
 | Course idea notes | Folders and template ready; no ideas yet. |
 | Animation engine | Not started. The rendering approach is an open decision (`animations/DECISIONS.md`). |
 | Existing videos and instructables | Not yet moved in. They enter through `animations/instructables/` (text) and GitHub Releases (video) with a catalog entry. |
-| `LICENSES/CC-BY-4.0` | Pointer only; add the full text. |
 
 ## Extending the kit
 
