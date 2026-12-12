@@ -23,7 +23,7 @@ Demo set (about nine clips, a day or two of work):
 | Optics | `lens-focusing` (focus, aberration, HG modes, beamsplitter), `interference` (Michelson, fringes) | built, needs the checks above |
 | Laser physics | `gaussian-beam` (propagation, focus, cavity), `laser-threshold`, `laser-modes` | built, needs the checks above |
 | Music | `string-modes` (harmonics) | built, needs the checks above |
-| Solid state | `phonon-chain`: a chain of masses and springs, normal modes and the dispersion curve (uses `ode.chain`) | built (clips mode, sequence, pluck) |
+| Solid state | `phonon-chain`: a chain of masses and springs, normal modes and the dispersion curve (uses `ode.chain`) | built (clips mode, sequence, pluck, halfopen, travelling; N = 15). Also built: `phonon-polarisations` (transverse and longitudinal) and `phonon-diatomic` (acoustic and optical branches) |
 | Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | built (clips diffusion, histogram) |
 | Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life | built (clips decay, chain) |
 
@@ -45,7 +45,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 
 ### Solid-state physics (FYS-310)
 - Next: crystal lattices and unit cells, reciprocal lattice and Brillouin zone, X-ray diffraction (Bragg, Laue), phonons (1D chain dispersion, acoustic and optical branches, normal modes), electrons in a periodic potential (Kronig-Penney, tight binding, band gaps), Fermi-Dirac occupation and density of states, Bloch waves.
-- Modules: `lattice.mjs`, `bands.mjs`; `ode.chain` already gives phonon modes.
+- Modules: `lattice.mjs` (exists: chain and diatomic phonons), `bands.mjs`; `ode.chain` also gives phonon modes.
 
 ### Statistical physics
 - Next: random walk and diffusion, Maxwell-Boltzmann gas in a box (collisions from `mechanics.collide1d`), Boltzmann distribution, entropy and the approach to equilibrium, Ising model (Metropolis, seeded), central limit theorem, two-level systems and heat capacity.

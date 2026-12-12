@@ -1,6 +1,6 @@
 # phonon-polarisations
 
-Transverse and longitudinal normal modes of the same mass chain in one picture, with both dispersion curves. Clips: both (mode n), sequence (n = 1, 2, 4, 8). The longitudinal springs are twice as stiff as the transverse ones, so the longitudinal branch lies higher. Physics: ode.chainModeShape and chainModeOmega.
+Transverse and longitudinal normal modes (N = 15 atoms, course-style atoms and springs) of the same mass chain in one picture, with both dispersion curves. Clips: both (mode n), sequence (n = 1, 2, 4, 8). The longitudinal springs are twice as stiff as the transverse ones, so the longitudinal branch lies higher. Physics: ode.chainModeShape and chainModeOmega.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/phonon-polarisations/phonon-polarisations.mjs --clips sequence --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR png mp4`.
 

@@ -36,3 +36,28 @@ export function coil(x1, y1, x2, y2, { loops = 5, amp = 9, pre = 8, post = 6, wi
   const all = [[x1, y1], ...pts, [x2, y2]];
   return '<path d="' + all.map((p, i) => (i ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1])).join('') + '" fill="none" stroke="' + color + '" stroke-opacity="' + op + '" stroke-width="' + r1(width) + '" stroke-linecap="round" stroke-linejoin="round"/>';
 }
+
+// chainRow: a row of atoms joined by coil springs, in the course look.
+//   pts, rest: displaced and rest centres [[x, y], ...]; bases: colour per atom (or one colour); radii: radius per atom (or one number)
+//   left, right: where the chain ends: { x, y, kind } with kind 'wall' (fixed wall + spring), 'open' (spring running out to a faded stub, an unbounded chain)
+//     or 'free' (nothing: the last atom has no spring on that side)
+//   guides: 'vertical' draws dotted lines from rest to displaced positions (transverse motion)
+// Call ballDefs([...colours]) once in the picture first. P.ink colours springs and walls. k scales the line widths.
+export function chainRow(P, { pts, rest, bases, radii, left, right, guides = '', k = 1, loops = 4, amp = 8, ghosts = true }) {
+  const N = pts.length, B = (i) => (Array.isArray(bases) ? bases[i] : bases), R = (i) => (Array.isArray(radii) ? radii[i] : radii);
+  let s = '';
+  const wall = (e) => '<path d="M' + r1(e.x) + ' ' + r1(e.y - 50 * k) + ' V' + r1(e.y + 50 * k) + '" stroke="' + P.ink + '" stroke-opacity=".6" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/>';
+  const ends = [left && left.kind !== 'free' ? left : null, right && right.kind !== 'free' ? right : null];
+  for (const e of ends) if (e && e.kind === 'wall') s += wall(e);
+  if (ghosts) for (let i = 0; i < N; i++) s += ghost(rest[i][0], rest[i][1], R(i), B(i));
+  if (guides === 'vertical') for (let i = 0; i < N; i++) s += '<path d="M' + r1(rest[i][0]) + ' ' + r1(rest[i][1]) + ' V' + r1(pts[i][1]) + '" stroke="' + P.ink + '" stroke-opacity=".4" stroke-width="' + r1(2 * k) + '" stroke-dasharray="' + r1(2 * k) + ' ' + r1(5 * k) + '" stroke-linecap="round"/>';
+  const seg = N > 1 ? Math.max(1, Math.hypot(rest[1][0] - rest[0][0], rest[1][1] - rest[0][1]) - R(0) - R(1)) / loops : 12 * k;   // loop length from the rest spacing, so stretched springs get more turns
+  const opts = { loops, amp: amp * k, pre: 3 * k, post: 3 * k, width: 1.8 * k, color: P.ink };
+  const spring = (a, b, ra, rb, op) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    return coil(a[0] + ux * ra, a[1] + uy * ra, b[0] - ux * rb, b[1] - uy * rb, { ...opts, loops: Math.max(2, Math.round((L - ra - rb) / seg)), op }); };
+  for (let i = 0; i < N - 1; i++) s += spring(pts[i], pts[i + 1], R(i), R(i + 1), 0.8);
+  if (ends[0]) s += spring([ends[0].x, ends[0].y], pts[0], 0, R(0), ends[0].kind === 'open' ? 0.35 : 0.8);
+  if (ends[1]) s += spring(pts[N - 1], [ends[1].x, ends[1].y], R(N - 1), 0, ends[1].kind === 'open' ? 0.35 : 0.8);
+  for (let i = 0; i < N; i++) s += ball(pts[i][0], pts[i][1], R(i), B(i));
+  return s;
+}

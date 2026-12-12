@@ -1,62 +1,80 @@
-// phonon-chain: a chain of masses and springs, shown as transverse displacement. Normal modes and the dispersion curve.
-// Clips: mode (one normal mode, param n), sequence (n = 1, 2, 4, 8), pluck (one mass displaced, all modes at once).
-// frame(opts) -> { svg, counts, box, dur }; deterministic. Options: n (mode number), N (masses), style, palette, text, lang, labels.
-// Physics: engine/physics/ode.mjs (chainModeShape, chainModeOmega, chain, integrate). Visual frequencies are scaled so that
-// the highest mode runs at FMAX Hz and the lowest stays slow.
+// phonon-chain: a chain of N masses and springs (default N = 15), transverse displacement, course-style atoms and springs.
+// Clips: mode (one normal mode, fixed both ends, param n), sequence (n = 1, 2, 4, N), pluck (one mass displaced, all modes),
+//        halfopen (fixed left end, free right end; sequence of modes), travelling (a wave moving in +k, or -k with dir = -1).
+// frame(opts) -> { svg, counts, box, dur }; deterministic. Options: n, N, dir (+1 or -1), style, palette, text, lang, labels, transparent, font.
+// Physics: engine/physics/ode.mjs (fixed-fixed chain), engine/physics/lattice.mjs (fixed-free chain, dispersion).
+// Visual frequencies are scaled so the fastest mode of a clip runs at FMAX Hz. Look: engine/atoms.mjs (SSP course atoms and springs).
 
-import { r1, palette, style, svgDoc, words, label, glowDot, fontFamily } from '../../engine/core.mjs';
+import { r1, palette, style, svgDoc, words, label, glowDot } from '../../engine/core.mjs';
 import { plot, curve } from '../../engine/plot.mjs';
+import { ballDefs, chainRow, ATOM_RED } from '../../engine/atoms.mjs';
 import { chainModeShape, chainModeOmega, chain, integrate, at } from '../../engine/physics/ode.mjs';
+import { fixedFreeShape, fixedFreeOmega, monoOmega } from '../../engine/physics/lattice.mjs';
 
 export const DEFAULTS = {
   clip: 'mode', t: 0, style: 'glow', palette: 'nightlab', font: 'Kolumbus', text: true, lang: 'en', labels: null,
-  transparent: false, width: 1920, height: 1080, uid: 'pc', n: 2, N: 8,
+  transparent: false, width: 1920, height: 1080, uid: 'pc', n: 2, N: 15, dir: 1,
 };
-const FMAX = 1.7, SEG = 4;   // Hz of the highest mode; seconds per mode in the sequence clip
+const FMAX = 1.7, SEG = 4, KFRAC = [0.2, 0.5, 0.9];   // Hz of the fastest mode; seconds per segment; wave numbers (units of pi/a) of the travelling clip
 const TXT = {
-  en: { mode: () => ['Normal modes of a chain of masses', 'Every mode oscillates at its own frequency'], sequence: () => ['Normal modes of a chain of masses', 'Higher modes: shorter wavelength, higher frequency'], pluck: () => ['Plucking one mass excites all the modes', 'The sum of the modes spreads along the chain'] },
-  fi: { mode: () => ['Massaketjun ominaismuodot', 'Jokainen muoto värähtelee omalla taajuudellaan'], sequence: () => ['Massaketjun ominaismuodot', 'Korkeammat muodot: lyhyempi aallonpituus, korkeampi taajuus'], pluck: () => ['Yhden massan nykäisy herättää kaikki muodot', 'Muotojen summa leviää ketjussa'] },
+  en: { mode: () => ['Normal modes of a chain of masses', 'Every mode oscillates at its own frequency'], sequence: () => ['Normal modes of a chain of masses', 'Higher modes: shorter wavelength, higher frequency'],
+        pluck: () => ['Plucking one mass excites all the modes', 'The sum of the modes spreads along the chain'], halfopen: () => ['A chain fixed at one end and free at the other', 'The free end is an antinode: wavelengths are 4L/(2n−1)'],
+        travelling: () => ['A phonon travelling in the +k direction', 'The wave crests move with the phase velocity'] },
+  fi: { mode: () => ['Massaketjun ominaismuodot', 'Jokainen muoto värähtelee omalla taajuudellaan'], sequence: () => ['Massaketjun ominaismuodot', 'Korkeammat muodot: lyhyempi aallonpituus, korkeampi taajuus'],
+        pluck: () => ['Yhden massan nykäisy herättää kaikki muodot', 'Muotojen summa leviää ketjussa'], halfopen: () => ['Ketju kiinnitetty toisesta päästä, vapaa toisesta', 'Vapaa pää on värähtelyn maksimi: aallonpituudet 4L/(2n−1)'],
+        travelling: () => ['Fononi etenee +k-suuntaan', 'Aallon harjat etenevät vaihenopeudella'] },
 };
-export const CLIPS = { mode: { clip: 'mode', n: 2 }, sequence: { clip: 'sequence' }, pluck: { clip: 'pluck' } };
-export function duration(o) { o = { ...DEFAULTS, ...o }; return o.clip === 'sequence' ? 4 * SEG : o.clip === 'pluck' ? 10 : 8; }
+export const CLIPS = { mode: { clip: 'mode', n: 2 }, sequence: { clip: 'sequence' }, pluck: { clip: 'pluck' }, halfopen: { clip: 'halfopen' }, travelling: { clip: 'travelling' } };
+export function duration(o) { o = { ...DEFAULTS, ...o }; return { sequence: 4 * SEG, halfopen: 4 * SEG, pluck: 10, travelling: 3 * SEG }[o.clip] || 8; }
 
-const fvis = (N, n) => (FMAX * chainModeOmega(N, n)) / chainModeOmega(N, N);   // visual frequency in Hz
 const cache = new Map();
 function plucked(N) {
   if (!cache.has(N)) {
-    const w1 = chainModeOmega(N, N), s = (2 * Math.PI * FMAX) / w1, sys = chain({ N, k: 1, m: 1 });   // time scale s: model time = clip time * s
-    const y0 = new Array(2 * N).fill(0); y0[Math.floor(N / 2)] = 1;
-    const sol = integrate(sys, y0, { tEnd: 10 * s, dt: 0.01 }); cache.set(N, { sol, s });
+    const s = (2 * Math.PI * FMAX) / chainModeOmega(N, N), y0 = new Array(2 * N).fill(0); y0[Math.floor(N / 2)] = 1;   // model time = clip time * s
+    cache.set(N, { sol: integrate(chain({ N, k: 1, m: 1 }), y0, { tEnd: 10 * s, dt: 0.01 }), s });
   }
   return cache.get(N);
 }
+const nth = (o) => [1, 2, 4, o.N][Math.min(3, Math.floor(o.t / SEG))];
+const num = (x, lang) => (lang === 'fi' ? x.replace('.', ',') : x);
 
 export function frame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
-  const N = o.N, x0 = 150 * k, dx = 100 * k, yc = 400 * k, amp = 140 * k;
-  let u, n = o.n;
-  if (o.clip === 'sequence') { n = [1, 2, 4, N][Math.min(3, Math.floor(o.t / SEG))]; }
-  if (o.clip === 'pluck') {
-    const { sol, s } = plucked(N), y = at(sol, o.t * s); u = Array.from({ length: N }, (_, i) => y[i]); u = u.map((v) => v * 0.85);
+  const N = o.N, dx = (1100 * k) / (N + 1), x0 = 410 * k + dx, yc = 400 * k, amp = 120 * k, rr = Math.min(18 * k, dx * 0.24), x = (j) => x0 + j * dx;
+  const half = o.clip === 'halfopen', trav = o.clip === 'travelling';
+  let n = o.n, kappa = 0, u;
+  if (o.clip === 'sequence' || half) n = nth(o);
+  if (trav) {
+    kappa = KFRAC[Math.min(2, Math.floor(o.t / SEG))] * Math.PI;
+    const sg = Math.sign(o.dir || 1), fv = (FMAX * monoOmega(kappa)) / 2, wt = 2 * Math.PI * fv * (o.t % SEG);
+    u = Array.from({ length: N }, (_, j) => 0.5 * Math.cos(sg * kappa * j - wt));   // cos(sg k x - w t): crests move towards sg * (+x)
+  } else if (o.clip === 'pluck') {
+    const { sol, s } = plucked(N), y = at(sol, o.t * s); u = Array.from({ length: N }, (_, i) => y[i] * 0.85);
+  } else if (half) {
+    const w = fixedFreeOmega(N, n), wmax = fixedFreeOmega(N, N), tl = o.t % SEG; u = fixedFreeShape(N, n).map((v) => v * Math.cos(2 * Math.PI * ((FMAX * w) / wmax) * tl));
   } else {
-    const sh = chainModeShape(N, n), tl = o.clip === 'sequence' ? o.t % SEG : o.t, ph = Math.cos(2 * Math.PI * fvis(N, n) * tl);
-    u = sh.map((v) => v * ph);
+    const tl = o.clip === 'sequence' ? o.t % SEG : o.t; u = chainModeShape(N, n).map((v) => v * Math.cos(2 * Math.PI * ((FMAX * chainModeOmega(N, n)) / chainModeOmega(N, N)) * tl));
   }
-  // wall posts and rest line
-  body.push('<path d="M' + r1(x0 - dx) + ' ' + r1(yc - 70 * k) + ' V' + r1(yc + 70 * k) + ' M' + r1(x0 + N * dx) + ' ' + r1(yc - 70 * k) + ' V' + r1(yc + 70 * k) + '" stroke="' + P.ink + '" stroke-opacity=".6" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/>');
-  body.push('<path d="M' + r1(x0 - dx) + ' ' + r1(yc) + ' H' + r1(x0 + N * dx) + '" stroke="' + P.ink + '" stroke-opacity=".18" stroke-width="' + r1(2 * k) + '" stroke-dasharray="' + r1(8 * k) + ' ' + r1(10 * k) + '"/>');
-  const pts = [[x0 - dx, yc], ...u.map((v, i) => [x0 + i * dx, yc - amp * v]), [x0 + N * dx, yc]];
-  body.push('<path d="' + pts.map((p, i) => (i ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1])).join('') + '" fill="none" stroke="' + P.ink + '" stroke-opacity=".55" stroke-width="' + r1(4 * k) + '" stroke-linejoin="round"/>');
-  u.forEach((v, i) => body.push(glowDot(st, P, pts[i + 1][0], pts[i + 1][1], 17 * k, P.main)));
-  // dispersion curve
-  const kx = (j) => (Math.PI * j) / (N + 1), pl = plot(P, o, { x: 400 * k, y: 760 * k, w: 560 * k, h: 220 * k, xlim: [0, Math.PI], ylim: [0, 2.1], xlabel: o.lang === 'fi' ? 'aaltoluku' : 'wave number', ylabel: o.lang === 'fi' ? 'kulmataajuus' : 'frequency', k, ticks: { x: [[0, '0'], [Math.PI, 'π/a']], y: [] } });
-  body.push(pl.axes);
-  const disp = Array.from({ length: 81 }, (_, i) => { const q = (Math.PI * i) / 80; return [q, 2 * Math.sin(q / 2)]; });
-  body.push(curve(disp, pl.tf, P.accent, 4, k));
-  for (let j = 1; j <= N; j++) { const q = pl.tf([kx(j), chainModeOmega(N, j)]); body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(6 * k) + '" fill="' + P.ink + '" fill-opacity=".4"/>'); }
-  const q = pl.tf([kx(n), chainModeOmega(N, n)]);
-  if (o.clip !== 'pluck') body.push(glowDot(st, P, q[0], q[1], 11 * k, P.extra));
-  if (o.text && o.clip !== 'pluck') body.push(label(P, o, 1050 * k, 880 * k, (o.lang === 'fi' ? 'muoto n = ' : 'mode n = ') + n, 52, P.extra));
-  counts.mode = n;
+  body.push(ballDefs([ATOM_RED]));
+  const rest = Array.from({ length: N }, (_, j) => [x(j), yc]), pts = u.map((v, j) => [x(j), yc - amp * v]);
+  const end = (side) => (trav ? { kind: 'open', x: side < 0 ? x(0) - dx : x(N - 1) + dx, y: yc } : side < 0 ? { kind: 'wall', x: x(0) - dx, y: yc } : half ? { kind: 'free' } : { kind: 'wall', x: x(N - 1) + dx, y: yc });
+  body.push(chainRow(P, { pts, rest, bases: ATOM_RED, radii: rr, left: end(-1), right: end(1), guides: 'vertical', k, loops: 3, amp: Math.min(8, dx * 0.11 / k) }));
+  // dispersion
+  const full = trav, xl = full ? [-Math.PI, Math.PI] : [0, Math.PI];
+  const pl = plot(P, o, { x: 640 * k, y: 640 * k, w: 640 * k, h: 280 * k, xlim: xl, ylim: [0, 2.2], xlabel: o.lang === 'fi' ? 'aaltoluku' : 'wave number', ylabel: o.lang === 'fi' ? 'kulmataajuus' : 'frequency', k, ticks: { x: full ? [[-Math.PI, '−π/a'], [0, '0'], [Math.PI, 'π/a']] : [[0, '0'], [Math.PI, 'π/a']], y: [] } });
+  body.push(pl.axes, curve(Array.from({ length: 121 }, (_, i) => { const q = xl[0] + ((xl[1] - xl[0]) * i) / 120; return [q, monoOmega(q)]; }), pl.tf, P.accent, 4, k));
+  if (trav) body.push(glowDot(st, P, ...pl.tf([kappa * Math.sign(o.dir || 1), monoOmega(kappa)]), 11 * k, P.extra));
+  else {
+    const kk = half ? (j) => ((2 * j - 1) * Math.PI) / (2 * N + 1) : (j) => (Math.PI * j) / (N + 1), ww = half ? (j) => fixedFreeOmega(N, j) : (j) => chainModeOmega(N, j);
+    for (let j = 1; j <= N; j++) { const q = pl.tf([kk(j), ww(j)]); body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(5 * k) + '" fill="' + P.ink + '" fill-opacity=".4"/>'); }
+    if (o.clip !== 'pluck') body.push(glowDot(st, P, ...pl.tf([kk(n), ww(n)]), 11 * k, P.extra));
+  }
+  if (trav) {   // +k arrow above the chain
+    const ax = 700 * k, ay = 250 * k, sg = Math.sign(o.dir || 1), x1 = ax, x2 = ax + 240 * k * sg;
+    body.push('<path d="M' + r1(x1) + ' ' + r1(ay) + ' H' + r1(x2) + ' M' + r1(x2 - 22 * k * sg) + ' ' + r1(ay - 14 * k) + ' L' + r1(x2) + ' ' + r1(ay) + ' L' + r1(x2 - 22 * k * sg) + ' ' + r1(ay + 14 * k) + '" fill="none" stroke="' + P.accent + '" stroke-width="' + r1(5 * k) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+    if (o.text) body.push(label(P, o, x2 + 30 * k * sg - (sg < 0 ? 90 * k : 0), ay + 16 * k, (sg > 0 ? '+k' : '−k'), 50, P.accent));
+  }
+  if (o.text && o.clip !== 'pluck') body.push(label(P, o, 1360 * k, 800 * k, trav ? 'k = ' + num((KFRAC[Math.min(2, Math.floor(o.t / SEG))]).toFixed(2), o.lang) + ' π/a' : (o.lang === 'fi' ? 'muoto n = ' : 'mode n = ') + n, 52, P.extra));
+  counts.mode = trav ? Math.min(2, Math.floor(o.t / SEG)) : n;
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }

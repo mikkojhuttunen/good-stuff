@@ -11,7 +11,7 @@ test('deterministic, no bad numbers, en and fi', () => {
   }
 });
 test('sequence steps through modes 1, 2, 4, 8', () => {
-  assert.deepEqual([0.5, 4.5, 8.5, 12.5].map((t) => frame({ ...base, ...CLIPS.sequence, t }).counts.mode), [1, 2, 4, 8]);
+  assert.deepEqual([0.5, 4.5, 8.5, 12.5].map((t) => frame({ ...base, ...CLIPS.sequence, t }).counts.mode), [1, 2, 4, 15]);
 });
 test('moves over time', () => { assert.notEqual(frame({ ...base, ...CLIPS.both, t: 0 }).svg, frame({ ...base, ...CLIPS.both, t: 0.2 }).svg); });
 test('kit font, text off, unsafe font option', () => {
