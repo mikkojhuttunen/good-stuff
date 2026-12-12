@@ -11,6 +11,8 @@ General area for animations that are not tied to one course, and for the shared 
 
 **Visual style rule:** strongly favour the drawing styles of the courses and of the scenes already built; reuse an engine helper (`atoms.mjs`, `plot.mjs`, `optics/`, `core.mjs`) before writing any new drawing code. The full rule and order of preference are in the [root README](../README.md#visual-style-reuse-before-you-invent).
 
+**When a demo or animation is done, update the records** (scene README, `CONTENTS.md`, this file, `TODO.md`, idea-note status, `catalog/`, rights register): the checklist is in the [root README](../README.md#after-you-make-a-demo-or-animation-update-the-records).
+
 Palettes: `nightlab`, `chalkboard`, `paper`, `slide`, and `bench` (white background, red rays, light-blue lenses with darker edges; use `--palette bench --style plain`).
 
 Fonts and style files come from [`../kit/`](../kit/) and are never copied into scenes. Rendered video is never committed; see [`../PUBLISHING-RULES.md`](../PUBLISHING-RULES.md).

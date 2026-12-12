@@ -6,6 +6,8 @@
       "id": "repo-docs",
       "paths": [
         "README.md",
+        "AGENTS.md",
+        "CLAUDE.md",
         "CONTENTS.md",
         "LICENSE.md",
         "PUBLISHING-RULES.md",
