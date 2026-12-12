@@ -17,6 +17,9 @@
         "courses/_idea-template.md",
         "courses/*/README.md",
         "courses/*/ideas/README.md",
+        "themes/README.md",
+        "themes/*/README.md",
+        "themes/*/ideas/README.md",
         "animations/**/README.md",
         "animations/DECISIONS.md",
         "animations/TODO.md",
@@ -34,6 +37,7 @@
       "id": "idea-notes",
       "paths": [
         "courses/*/ideas/*.md",
+        "themes/*/ideas/*.md",
         "animations/instructables/**/*.md",
         "animations/catalog/*.json",
         "animations/scenes/**/*.json",

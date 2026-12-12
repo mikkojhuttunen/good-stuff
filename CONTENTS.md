@@ -18,6 +18,8 @@ courses/
   FYS-240-Optics/ideas/
   FYS-310-Solid-state-physics/ideas/
   FYS-501-Laser-physics/ideas/
+themes/
+  physics-of-music/ kinematics/ statistical-physics/ nuclear-physics/ waves-and-oscillations/   (each with ideas/)
 animations/
   DECISIONS.md         open design decisions and options
   scenes/string-modes/ vibrating string

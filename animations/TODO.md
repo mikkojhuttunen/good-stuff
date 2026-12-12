@@ -9,7 +9,7 @@ Why: the engine, the physics modules and the scenes were written quickly and tes
 
 What a demo round has to show:
 
-1. **Pipeline end to end.** Frames to PDF, PNG, WebM (alpha) and MP4 with `render.sh`, on a clean machine. Status: `lens-focusing` focus clip rendered to a 1920 x 1080 H.264 file of 84 frames in about 7 s (2026-12-12). The rest of the clips, WebM with alpha and the PDF frames are not yet tried.
+1. **Pipeline end to end.** Frames to PDF, PNG, WebM (alpha) and MP4 with `render.sh`, on a clean machine. Status: `lens-focusing` focus clip rendered to a 1920 x 1080 H.264 file of 84 frames in about 7 s (2026-12-12). The `hg-compare` clip (white `bench` palette, 25 fps, 8 s) rendered to MP4 in about 19 s, 160 kB, Kolumbus text intact (2026-12-12). The rest of the clips, WebM with alpha and the PDF frames are not yet tried.
 2. **Look.** Do the clips look like the courses' figures (Kolumbus text, line weights, colours, AAAS Teen palette, the `bench` white style)? The owner judges this by viewing real renders, not frames in a test.
 3. **Use in a talk.** One clip in a beamer deck with `animate`, one as an OBS overlay with transparent background, one MP4 in pdfpc. Does text stay legible at projector size; is the speed rule (about 650 px/s) comfortable?
 4. **Consistency.** Same title position, same label size, same palette roles, same pace across scenes from different areas. A viewer should see one family.
