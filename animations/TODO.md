@@ -23,9 +23,9 @@ Demo set (about nine clips, a day or two of work):
 | Optics | `lens-focusing` (focus, aberration, HG modes, beamsplitter), `interference` (Michelson, fringes) | built, needs the checks above |
 | Laser physics | `gaussian-beam` (propagation, focus, cavity), `laser-threshold`, `laser-modes` | built, needs the checks above |
 | Music | `string-modes` (harmonics) | built, needs the checks above |
-| Solid state | `phonon-chain`: a chain of masses and springs, normal modes and the dispersion curve (uses `ode.chain`) | to build |
-| Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | to build |
-| Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life | to build |
+| Solid state | `phonon-chain`: a chain of masses and springs, normal modes and the dispersion curve (uses `ode.chain`) | built (clips mode, sequence, pluck) |
+| Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | built (clips diffusion, histogram) |
+| Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life | built (clips decay, chain) |
 
 Exit criteria for the gate: the owner has seen each demo rendered, has used at least one in a real talk or test deck, and has said in one sentence what to change in the look. Changes to the engine, the palettes or the layout go in first (`DECISIONS.md`), then scale up. Record the decision in `DECISIONS.md` under "Fixed".
 

@@ -5,4 +5,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | Idea | Course section it would sit in | Existing coverage | Status |
 |---|---|---|---|
 | _none yet_ | | | |
-| [Phonons: a chain of masses and its normal modes](phonon-chain.md) | to be named | to be checked | seed |
+| [Phonons: a chain of masses and its normal modes](phonon-chain.md) | phonon-chain | to be checked | drafted |
