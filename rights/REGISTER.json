@@ -17,6 +17,7 @@
         "courses/_idea-template.md",
         "courses/*/README.md",
         "courses/*/ideas/README.md",
+        "courses/*/contents/*.md",
         "themes/README.md",
         "themes/*/README.md",
         "themes/*/ideas/README.md",
