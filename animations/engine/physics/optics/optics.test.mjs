@@ -104,6 +104,10 @@ test('Fresnel: normal incidence R = ((n - 1) / (n + 1))^2; fresnel surface sends
   assert.equal(paths.length, 2); close(paths.reduce((a, p) => a + p.I, 0), 1, 1e-12);
   assert.equal(refractDir(unit([1, 0]), [-1, 0], 1, 1.5).cost, 1);
 });
+test('a lens whose aperture exceeds what its thickness allows is refused', () => {
+  assert.throws(() => P.sphericalLens({ R1: 3, R2: -3, d: 0.1, ap: 1.2 }), /aperture too large/);
+  assert.throws(() => R3.sphericalLens({ R1: 3, R2: -3, d: 0.1, ap: 1.2 }), /aperture too large/);
+});
 test('2D parts draw SVG and fan/pathsSvg produce markup', () => {
   const tf = ([x, y]) => [100 + 50 * x, 100 - 50 * y];
   const parts = [P.sphericalLens({ R1: 3, R2: -3 }), P.flatMirror({ p0: [2, -1], p1: [2, 1] }), P.plateBeamSplitter({}), P.cubeBeamSplitter({}), P.prism({}), P.sphericalMirror({ x: 3 })];
@@ -124,7 +128,7 @@ test('3D: refraction vector law and a paraxial spherical lens focus at the lensm
 });
 test('3D: spherical aberration grows with aperture; hexapolar bundle sizes', () => {
   assert.equal(R3.beam(3).length, 1 + 6 + 12 + 18); assert.equal(R3.cone([0, 0, 0], 2, 0.1).length, 19);
-  const lens = R3.sphericalLens({ x: 0, R1: 4, R2: -4, d: 0.2, ap: 1.2, n: 1.5 }), fx = 0.1 + R1.backFocalDistance(R1.thickLens({ R1: 4, R2: -4, d: 0.2, n: 1.5 })), scr = R3.screen(fx);
+  const lens = R3.sphericalLens({ x: 0, R1: 4, R2: -4, d: 0.6, ap: 1.2, n: 1.5 }), fx = 0.3 + R1.backFocalDistance(R1.thickLens({ R1: 4, R2: -4, d: 0.6, n: 1.5 })), scr = R3.screen(fx);
   const rms = (r) => R3.rmsRadius(R3.spots(trace(R3.beam(3, { x0: -3, rMax: r }), [...lens, scr], { extent: 30 }), lens.length));
   assert.ok(rms(1.0) > 10 * rms(0.2));
 });

@@ -32,7 +32,14 @@ One tracer, three levels, plus parts and Gaussian beams. Everything is pure and 
 | `rays2d.mjs` | 2D bundles (parallel, fan), SVG paths of traced rays with intensity as opacity |
 | `rays3d.mjs` | 3D hexapolar bundles, spherical lenses with absorbing rim, screens, spot diagrams, orthographic projection to 2D |
 | `parts.mjs` | Ready parts for diagrams: spherical lens (real arcs, so aberration shows), flat and spherical mirrors, plate and cube beamsplitters, prism, screen. Each gives `surfaces` for the tracer and `draw(tf, style)` as SVG from the same geometry |
+| `beams.mjs` | Ray bundles from a transverse field through its angular spectrum: ask for HG_mn, LG_pl or any complex field u(y, z) and get 2D or 3D rays whose positions follow \|u\|² and whose directions follow the Fourier transform of u (deterministic Halton sampling, equal weights, optional wavefront curvature). Reproduces size, divergence, M² and propagation; not phase or interference fringes |
 | `gaussian.mjs` | Gaussian beams: waist, Rayleigh range, w(z), R(z), Gouy phase, M2, q parameter through ABCD matrices, focusing with a lens, resonator eigenmodes and stability |
+
+```js
+// Rays of an HG21 beam (3D), then through any lens built from the parts
+import { fieldRays3d, hg } from './optics/beams.mjs';
+const rays = fieldRays3d(hg(2, 1, 0.3), { wl: 0.03, nRays: 500, half: 3, x0: -4 });
+```
 
 ```js
 import { trace } from './optics/raytrace.mjs';

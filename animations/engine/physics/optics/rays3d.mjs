@@ -33,8 +33,9 @@ export function sphericalLens({ x = 0, R1 = Infinity, R2 = Infinity, d = 0.1, ap
     return sphereCap([xv + R, 0, 0], Math.abs(R), { axis, half: Math.asin(Math.min(1, ap / Math.abs(R))), nFront: inFront, nBack: inBack });
   };
   const x1 = x - d / 2, x2 = x + d / 2;
-  const edge = (xv, R) => (isFinite(R) ? xv : xv + R - Math.sign(R) * Math.sqrt(R * R - ap * ap));
+  const edge = (xv, R) => (isFinite(R) ? xv + R - Math.sign(R) * Math.sqrt(R * R - ap * ap) : xv);
   const e1 = edge(x1, R1), e2 = edge(x2, R2);
+  if (e2 - e1 <= 0) throw new Error('sphericalLens: aperture too large for the thickness (negative edge thickness); increase d or lower ap');
   const rim = tube([Math.min(e1, e2), 0, 0], [1, 0, 0], ap, Math.abs(e2 - e1), { type: 'absorb' });
   return [surf(x1, R1, nOut, n), surf(x2, R2, n, nOut), rim];
 }

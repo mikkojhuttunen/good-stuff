@@ -30,6 +30,7 @@ export function sphericalLens({ x = 0, R1 = Infinity, R2 = Infinity, d = 0.1, ap
     return { s: sphereCap(c, Math.abs(R), { axis: [ax, 0], half, nFront: front, nBack: back, name }), pts: ordered, edge: c[0] + ax * Math.abs(R) * Math.cos(half) };
   };
   const A = side(x1, R1, nOut, n), B = side(x2, R2, n, nOut);
+  if (B.edge - A.edge <= 0) throw new Error('sphericalLens: aperture too large for the thickness (the edge would have negative thickness); increase d or lower ap');
   const rimTop = segment([A.edge, ap], [B.edge, ap], { type: 'absorb', name: name + '-rim' }), rimBot = segment([B.edge, -ap], [A.edge, -ap], { type: 'absorb', name: name + '-rim' });
   const m = n / nOut, inv = 1 / R1 - 1 / R2 + ((m - 1) * d) / (m * R1 * R2);
   return {

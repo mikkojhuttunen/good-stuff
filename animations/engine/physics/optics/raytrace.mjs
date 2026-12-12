@@ -103,10 +103,11 @@ export function fresnelR(cosi, cost, n1, n2) {
 // ---- tracing -------------------------------------------------------------------------------------
 
 // Trace rays through surfaces. Returns paths in a fixed order:
-//   [{ pts: [[..], ..], I, hits: [{ index, p, type }], end: 'escaped' | 'absorbed' | 'max' | 'faded', d }]
+//   [{ pts: [[..], ..], I, hits: [{ index, p, type }], end: 'escaped' | 'absorbed' | 'max' | 'faded', d, born }]
+// born = path length travelled before pts[0] (0 for launched rays, the parent's length for split children), for animating a light front.
 // A path that splits ends where the child begins; children start with the hit point. extent = length of the last segment.
 export function trace(rays, surfaces, { maxHits = 60, minI = 1e-4, extent = 20 } = {}) {
-  const out = [], queue = rays.map((r) => ({ pts: [r.o.slice()], o: r.o.slice(), d: unit(r.d), I: r.I === undefined ? 1 : r.I, wl: r.wl, hits: [] }));
+  const out = [], queue = rays.map((r) => ({ pts: [r.o.slice()], o: r.o.slice(), d: unit(r.d), I: r.I === undefined ? 1 : r.I, wl: r.wl, hits: [], born: 0, len: 0 }));
   while (queue.length) {
     const s = queue.shift();
     let end = null;
@@ -117,26 +118,26 @@ export function trace(rays, surfaces, { maxHits = 60, minI = 1e-4, extent = 20 }
       surfaces.forEach((surf, i) => { const h = surf.hit(s.o, s.d); if (h && (!best || h.t < best.t)) { best = h; bi = i; } });
       if (!best) { s.pts.push(add(s.o, scale(s.d, extent))); end = 'escaped'; break; }
       const surf = surfaces[bi], p = add(s.o, scale(s.d, best.t));
-      s.pts.push(p); s.hits.push({ index: bi, p, type: surf.type });
+      s.pts.push(p); s.hits.push({ index: bi, p, type: surf.type }); s.len += best.t;
       const against = dot(s.d, best.n) < 0, nn = against ? best.n : scale(best.n, -1);
       const nA = idx(against ? surf.nFront : surf.nBack, s.wl), nB = idx(against ? surf.nBack : surf.nFront, s.wl);
       s.o = p;
       if (surf.type === 'absorb') { end = 'absorbed'; break; }
       if (surf.type === 'mirror') { s.d = reflectDir(s.d, nn); continue; }
       if (surf.type === 'split') {
-        queue.push({ pts: [p], o: p, d: reflectDir(s.d, nn), I: s.I * surf.R, wl: s.wl, hits: [] });
+        queue.push({ pts: [p], o: p, d: reflectDir(s.d, nn), I: s.I * surf.R, wl: s.wl, hits: [], born: s.born + s.len, len: 0 });
         s.I *= surf.T; continue;
       }
       const rf = refractDir(s.d, nn, nA, nB);
       if (!rf) { s.d = reflectDir(s.d, nn); continue; }                       // total internal reflection
       if (surf.fresnel) {
         const Rf = fresnelR(rf.cosi, rf.cost, nA, nB);
-        queue.push({ pts: [p], o: p, d: reflectDir(s.d, nn), I: s.I * Rf, wl: s.wl, hits: [] });
+        queue.push({ pts: [p], o: p, d: reflectDir(s.d, nn), I: s.I * Rf, wl: s.wl, hits: [], born: s.born + s.len, len: 0 });
         s.I *= 1 - Rf;
       }
       s.d = rf.t;
     }
-    out.push({ pts: s.pts, I: s.I, hits: s.hits, end, d: s.d });
+    out.push({ pts: s.pts, I: s.I, hits: s.hits, end, d: s.d, born: s.born });
   }
   return out;
 }
