@@ -76,11 +76,12 @@ export function sphericalMirror({ x = 0, R = 2, ap = 0.5, light = 'left', name =
 // ---- beamsplitters -------------------------------------------------------------------------------
 
 // Thin plate beamsplitter: a line of length `length` through `centre` at angle (radians from the x axis).
-// R, T: reflected and transmitted fractions (R + T < 1 models absorption).
-export function plateBeamSplitter({ centre = [0, 0], angle = Math.PI / 4, length = 1, R = 0.5, T = 0.5, name = 'bs' }) {
+// R, T: reflected and transmitted fractions (R + T < 1 models absorption); phiR, phiT: phase shifts in radians for interference
+// (a real plate shifts the reflection by pi on one side, default 0 is the idealised case).
+export function plateBeamSplitter({ centre = [0, 0], angle = Math.PI / 4, length = 1, R = 0.5, T = 0.5, phiR = 0, phiT = 0, name = 'bs' }) {
   const h = scale([Math.cos(angle), Math.sin(angle)], length / 2), p0 = sub(centre, h), p1 = add(centre, h);
   return {
-    kind: 'beamsplitter', surfaces: [segment(p0, p1, { type: 'split', R, T, name })],
+    kind: 'beamsplitter', surfaces: [segment(p0, p1, { type: 'split', R, T, phiR, phiT, name })],
     draw(tf, style) {
       const s = st(style);
       return '<path d="' + path([tf(p0), tf(p1)]) + '" fill="none" stroke="' + s.stroke + '" stroke-width="' + s.width * 1.6 + '" stroke-linecap="round" stroke-opacity=".55"/><path d="' + path([tf(p0), tf(p1)]) + '" fill="none" stroke="' + s.fill + '" stroke-width="' + s.width * 0.5 + '" stroke-dasharray="' + s.width * 2 + ' ' + s.width * 2 + '"/>';
@@ -90,10 +91,10 @@ export function plateBeamSplitter({ centre = [0, 0], angle = Math.PI / 4, length
 
 // Cube beamsplitter: a square of side `size` (glass index n) with the splitting diagonal from its lower left to its upper right
 // corner (before rotation by `angle`). Faces refract (with the right normals), so a ray enters and leaves exactly as in the lab.
-export function cubeBeamSplitter({ centre = [0, 0], size = 1, angle = 0, n = 1.5, nOut = 1, R = 0.5, T = 0.5, name = 'cube' }) {
+export function cubeBeamSplitter({ centre = [0, 0], size = 1, angle = 0, n = 1.5, nOut = 1, R = 0.5, T = 0.5, phiR = 0, phiT = 0, name = 'cube' }) {
   const h = size / 2, corners = [[-h, -h], [h, -h], [h, h], [-h, h]].map((p) => add(centre, rot(p, angle)));   // counter-clockwise: left of travel is inside
   const faces = corners.map((p, i) => segment(p, corners[(i + 1) % 4], { nFront: n, nBack: nOut, name: name + '-face' }));
-  const diag = segment(corners[0], corners[2], { type: 'split', R, T, name: name + '-split' });
+  const diag = segment(corners[0], corners[2], { type: 'split', R, T, phiR, phiT, name: name + '-split' });
   return {
     kind: 'beamsplitter', surfaces: [...faces, diag],
     draw(tf, style) {

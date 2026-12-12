@@ -33,6 +33,7 @@ One tracer, three levels, plus parts and Gaussian beams. Everything is pure and 
 | `rays3d.mjs` | 3D hexapolar bundles, spherical lenses with absorbing rim, screens, spot diagrams, orthographic projection to 2D |
 | `parts.mjs` | Ready parts for diagrams: spherical lens (real arcs, so aberration shows), flat and spherical mirrors, plate and cube beamsplitters, prism, screen. Each gives `surfaces` for the tracer and `draw(tf, style)` as SVG from the same geometry |
 | `beams.mjs` | Ray bundles from a transverse field through its angular spectrum: ask for HG_mn, LG_pl or any complex field u(y, z) and get 2D or 3D rays whose positions follow \|u\|² and whose directions follow the Fourier transform of u (deterministic Halton sampling, equal weights, optional wavefront curvature). Reproduces size, divergence, M² and propagation; not phase or interference fringes |
+| `coherence.mjs` | Coherent fields from traced rays (the tracer now accumulates optical path length, medium index, intensity and discrete phase shifts per segment): field and intensity at points, lines and maps, optical path to a plane or a point, wavefront error in waves, fringe spacing. Rays are summed as narrow Gaussian beamlets; arms that overlap interfere |
 | `gaussian.mjs` | Gaussian beams: waist, Rayleigh range, w(z), R(z), Gouy phase, M2, q parameter through ABCD matrices, focusing with a lens, resonator eigenmodes and stability |
 
 ```js
@@ -49,6 +50,8 @@ const lens = sphericalLens({ R1: 4, R2: -4, d: 0.2, ap: 0.6 });
 const paths = trace(parallel(9, { x0: -3, y0: -0.5, y1: 0.5 }), surfacesOf([lens]), { extent: 8 });
 const svg = drawAll([lens], tf, { stroke }) + pathsSvg(paths, tf, { stroke });   // tf maps optical [x, y] to pixels
 ```
+
+Phase and interference: `trace` returns for each path `opl`, `ns`, `Is` and `phis` aligned with the points; the wave phase at distance u along segment i is `k (opl[i] + ns[i] u) + phis[i]`. Discrete shifts: mirror π, beamsplitter `phiR` / `phiT` (default 0), Fresnel reflection π off a denser medium. Start a plane wave with `opl0 = d · o`. Tested with a Michelson interferometer (cos² response), crossing plane waves (fringe spacing λ / (2 sin α)) and Fermat's principle through a lens.
 
 Notes: Gaussian ABCD propagation assumes the same index at the start and end. Rays are geometric (no diffraction, no polarisation); a Fresnel reflection is the unpolarised average.
 

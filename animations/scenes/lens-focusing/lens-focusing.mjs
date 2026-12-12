@@ -8,7 +8,7 @@
 // Teaching simplifications (say so on slides): the wavelength of the HG beams is exaggerated so the focus is visible,
 // and rays are drawn as a light front that travels at a calm speed. Optics are exact geometric optics.
 
-import { r1, clamp01, seg, lerp, eio, eo, esc, palette, style, poly, svgDoc, words, label, fontFamily } from '../../engine/core.mjs';
+import { r1, clamp01, seg, lerp, eio, eo, esc, palette, style, poly, svgDoc, words, label, fontFamily, opticsStyle } from '../../engine/core.mjs';
 import { trace, crossing } from '../../engine/physics/optics/raytrace.mjs';
 import { sphericalLens, cubeBeamSplitter, screen, surfacesOf } from '../../engine/physics/optics/parts.mjs';
 import { parallel } from '../../engine/physics/optics/rays2d.mjs';
@@ -90,7 +90,7 @@ function dot(P, x, y, r, color, op = 1) {
 
 function axis(P, tf, x0, x1, k) { const a = tf([x0, 0]), b = tf([x1, 0]); return '<path d="M' + r1(a[0]) + ' ' + r1(a[1]) + ' H' + r1(b[0]) + '" stroke="' + P.ink + '" stroke-opacity=".25" stroke-width="' + r1(2 * k) + '" stroke-dasharray="' + r1(14 * k) + ' ' + r1(12 * k) + '"/>'; }
 
-const partStyle = (P, k) => ({ stroke: P.ink, fill: P.accent, fillOpacity: 0.16, width: 4 * k });
+const partStyle = opticsStyle;
 const focusX = (lens) => LENS.d / 2 + backFocalDistance(thickLens({ R1: LENS.R1, R2: LENS.R2, d: LENS.d, n: LENS.n }));
 
 // Envelope +-2 sigma of an HG beam through the lens (thin-lens approximation), dashed.

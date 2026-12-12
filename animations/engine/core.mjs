@@ -22,9 +22,18 @@ export const PALETTES = {
   chalkboard: { ground: '#1F3B33', main: '#F4F1E6', ink: '#CFE3D6', accent: '#F2C14E', extra: '#F28B6E' },
   paper:      { ground: '#F6F2E8', main: '#1E4E8C', ink: '#1B1B1F', accent: '#D9573B', extra: '#2E8B57' },
   slide:      { ground: '#FFFFFF', main: '#12355B', ink: '#333333', accent: '#C0392B', extra: '#2E7D9A' },
+  // bench: white background, red rays, light-blue lenses with darker edges (optics diagrams). lens / lensEdge are optional roles
+  // read by opticsStyle(); use it with the plain style (no glow): --palette bench --style plain.
+  bench:      { ground: '#FFFFFF', main: '#D62F2F', ink: '#1F2933', accent: '#1F5F99', extra: '#E58A00', lens: '#BFE1F6', lensEdge: '#2B6CA3' },
 };
 export function palette(p) {
   return typeof p === 'string' ? (PALETTES[p] || PALETTES.nightlab) : { ...PALETTES.nightlab, ...(p || {}) };
+}
+
+// Look of optical parts (lenses, beamsplitters, prisms) for parts.mjs draw(): light fill and darker edge when the palette
+// has lens roles (bench), the older translucent accent fill otherwise.
+export function opticsStyle(P, k = 1) {
+  return P.lens ? { stroke: P.lensEdge || P.ink, fill: P.lens, fillOpacity: 0.85, width: 4 * k } : { stroke: P.ink, fill: P.accent, fillOpacity: 0.16, width: 4 * k };
 }
 
 // Drawing styles = which layers a glowing line gets. Topic code calls glowPath() for its subjects.
