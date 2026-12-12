@@ -13,4 +13,6 @@ Palettes: `nightlab`, `chalkboard`, `paper`, `slide`, and `bench` (white backgro
 
 Fonts and style files come from [`../kit/`](../kit/) and are never copied into scenes. Rendered video is never committed; see [`../PUBLISHING-RULES.md`](../PUBLISHING-RULES.md).
 
+What to do next, and the demo round that comes first: [`TODO.md`](TODO.md).
+
 Open design questions and the options considered: [`DECISIONS.md`](DECISIONS.md).

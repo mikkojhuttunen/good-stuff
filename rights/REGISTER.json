@@ -19,6 +19,7 @@
         "courses/*/ideas/README.md",
         "animations/**/README.md",
         "animations/DECISIONS.md",
+        "animations/TODO.md",
         "kit/README.md",
         "kit/sync-map.json"
       ],

@@ -57,11 +57,4 @@ Notes: Gaussian ABCD propagation assumes the same index at the start and end. Ra
 
 ## To develop
 
-Planned in this order. Same rules: pure, seeded where random, tested against analytic results.
-
-1. `celestial.mjs`: orbits (Kepler, N-body with Verlet), conserved energy and angular momentum, orbital elements.
-2. `decay.mjs`: exponential decay and rate equations.
-3. `field.mjs`: Poisson and Laplace equations by relaxation, Fourier-series solutions.
-4. `curves.mjs`: easing and smoothing that respects the speed rule.
-5. Optics: aspheric and GRIN surfaces, diffraction gratings, thin-film interference, polarisation (Jones matrices), image rendering of 3D traces, Gaussian beams through real lens surfaces.
-6. `mechanics.mjs`: constraints and rigid-body rotation beyond a fixed axis.
+The plan, the demo gate and the order of topics are in [`../../TODO.md`](../../TODO.md). Focus: optics, laser physics, solid-state physics, statistical physics, nuclear physics and music. Modules named there: `diffraction`, `jones`, `decay`, `lattice`, `bands`, `stochastic`, `ising`, `gas`, `scattering`, `nuclear`, `tuning`, `tubes`. Parked until a scene needs them: `celestial`, `field`, `curves`, mechanics constraints.
