@@ -1,27 +1,46 @@
-// Build one self-contained player page for a topic module (core + topic inlined), so it opens
+// Build one self-contained player page for a topic module (module dependencies embedded), so it opens
 // from file://, in an OBS Browser Source, or on GitHub Pages.
 //   node build-player.mjs <topic.mjs> [out.html]
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, basename } from 'node:path';
+import { dirname, join, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { esc } from './core.mjs';
 const topic = process.argv[2]; if (!topic) { console.error('usage: node build-player.mjs <topic.mjs> [out.html]'); process.exit(1); }
 const out = process.argv[3] || join(dirname(topic), basename(topic, '.mjs') + '-player.html');
-const strip = (s) => s.replace(/^import[^;]*;\s*$/gm, '').replace(/^export /gm, '');
-const code = strip(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'core.mjs'), 'utf8')) + '\n' + strip(readFileSync(topic, 'utf8'));
-const title = basename(topic, '.mjs') + ' player';
+// Keep each module in its own scope. Bare aliases let the browser resolve
+// relative dependencies even though the modules are delivered as data URLs.
+const modules = new Map();
+function embed(file) {
+  if (modules.has(file)) return modules.get(file).name;
+  const entry = { name: 'scene-module-' + modules.size };
+  modules.set(file, entry);
+  const staticImport = /^(import\s+(?:(?:[\w*{},\s]+?)\s+from\s+)?)(['"])([^'"\n]+)\2/gm;
+  const source = readFileSync(file, 'utf8').replace(staticImport, (_, prefix, quote, path) => {
+    if (!path.startsWith('.')) throw new Error('Expected a local module in ' + file + ': ' + path);
+    return prefix + quote + embed(resolve(dirname(file), path)) + quote;
+  });
+  entry.url = 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
+  return entry.name;
+}
+const scene = embed(resolve(topic));
+const core = embed(fileURLToPath(new URL('./core.mjs', import.meta.url)));
+const imports = Object.fromEntries([...modules.values()].map(({ name, url }) => [name, url]));
+const title = esc(basename(topic, '.mjs')) + ' player';
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}#v{position:fixed;inset:0}#v svg{width:100%;height:100%}
 #help{position:fixed;left:10px;bottom:10px;font:13px/1.4 system-ui,sans-serif;color:#E8ECF2;background:#0F1420cc;padding:8px 10px;border-radius:8px}#help[hidden]{display:none}</style>
 </head><body><div id="v"></div><div id="help" hidden></div>
-<script>
-${code}
+<script type="importmap">${JSON.stringify({ imports })}</script>
+<script type="module">
+import { CLIPS, DEFAULTS, frame, duration } from '${scene}';
+import { PALETTES, STYLES } from '${core}';
 (() => {
   const q = new URLSearchParams(location.search || location.hash.slice(1));
   const seq = (q.get('seq') || q.get('clip') || Object.keys(CLIPS).join(',')).split(',').filter(Boolean);
   const known = new Set(['seq', 'clip', 'style', 'palette', 'lang', 'text', 'transparent', 'colors', 'loop', 'autoplay', 'speed', 'w', 'h']);
-  const base = { style: q.get('style') || 'glow', palette: q.get('palette') || 'nightlab', lang: q.get('lang') || 'en',
+  const base = { style: q.get('style') || DEFAULTS.style || 'glow', palette: q.get('palette') || DEFAULTS.palette || 'nightlab', lang: q.get('lang') || 'en',
     text: q.get('text') !== '0', transparent: q.get('transparent') === '1', width: +(q.get('w') || 1920), height: +(q.get('h') || 1080) };
   if (q.get('colors')) { const c = q.get('colors').split(',').map((x) => '#' + x.replace('#', '')); base.palette = { ground: c[0], main: c[1], ink: c[2], accent: c[3], extra: c[4] || c[3] }; }
   const extra = {}; for (const [k, v] of q) if (!known.has(k)) extra[k] = isNaN(+v) ? v : +v;   // any topic option, e.g. ?gain=1.2

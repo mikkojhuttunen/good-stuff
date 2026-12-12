@@ -4,4 +4,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 
 | Idea | Course section it would sit in | Existing coverage | Status |
 |---|---|---|---|
-| _none yet_ | | | |
+| [Longitudinal and transverse phonons](../../../animations/scenes/phonon-chain/README.md) | Thermal properties of the lattice | Monatomic chain and polarization comparison | Implemented |

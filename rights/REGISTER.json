@@ -80,6 +80,16 @@
       "note": "Animation engine, line styles and the string-modes, laser-threshold and laser-modes scenes. Original code written for the project owner (by Claude), imported from patches the owner supplied; the owner declares it original. Contains no third-party code."
     },
     {
+      "id": "phonon-chain-scene",
+      "paths": ["animations/scenes/phonon-chain/*.mjs"],
+      "origin": "original",
+      "rightsStatus": "cleared",
+      "license": "MIT",
+      "attribution": "good-stuff project (mikkojhuttunen), MIT",
+      "decisionDate": "2026-12-12",
+      "note": "Original animation code. SSP TikZ sources were consulted for visual conventions."
+    },
+    {
       "id": "kit",
       "paths": [
         "kit/MANIFEST.json",
