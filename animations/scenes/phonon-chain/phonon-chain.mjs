@@ -54,8 +54,9 @@ export function frame(opts = {}) {
   const disp = Array.from({ length: 81 }, (_, i) => { const q = (Math.PI * i) / 80; return [q, 2 * Math.sin(q / 2)]; });
   body.push(curve(disp, pl.tf, P.accent, 4, k));
   for (let j = 1; j <= N; j++) { const q = pl.tf([kx(j), chainModeOmega(N, j)]); body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(6 * k) + '" fill="' + P.ink + '" fill-opacity=".4"/>'); }
-  const q = pl.tf([kx(n), chainModeOmega(N, n)]); body.push(glowDot(st, P, q[0], q[1], 11 * k, P.extra));
-  if (o.text) body.push(label(P, o, 1050 * k, 880 * k, (o.lang === 'fi' ? 'muoto n = ' : 'mode n = ') + n, 52, P.extra));
+  const q = pl.tf([kx(n), chainModeOmega(N, n)]);
+  if (o.clip !== 'pluck') body.push(glowDot(st, P, q[0], q[1], 11 * k, P.extra));
+  if (o.text && o.clip !== 'pluck') body.push(label(P, o, 1050 * k, 880 * k, (o.lang === 'fi' ? 'muoto n = ' : 'mode n = ') + n, 52, P.extra));
   counts.mode = n;
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
