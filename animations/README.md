@@ -9,6 +9,8 @@ General area for animations that are not tied to one course, and for the shared 
 | `instructables/` | Short how-to guides: making, rendering and publishing an animation. |
 | `catalog/` | One JSON record per published render: id, spec hash, kit and engine versions, render command, release URL, sha256. |
 
+**Visual style rule:** strongly favour the drawing styles of the courses and of the scenes already built; reuse an engine helper (`atoms.mjs`, `plot.mjs`, `optics/`, `core.mjs`) before writing any new drawing code. The full rule and order of preference are in the [root README](../README.md#visual-style-reuse-before-you-invent).
+
 Palettes: `nightlab`, `chalkboard`, `paper`, `slide`, and `bench` (white background, red rays, light-blue lenses with darker edges; use `--palette bench --style plain`).
 
 Fonts and style files come from [`../kit/`](../kit/) and are never copied into scenes. Rendered video is never committed; see [`../PUBLISHING-RULES.md`](../PUBLISHING-RULES.md).

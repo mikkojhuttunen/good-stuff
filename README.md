@@ -18,6 +18,28 @@ The private `graphics-styles` repository remains the main home of all graphics w
 
 A full inventory with current status is in [`CONTENTS.md`](CONTENTS.md).
 
+## Visual style: reuse before you invent
+
+**Strongly favour the drawing styles already used in the courses and in the animations already built here.** A new animation should look like it belongs to the same family from the first frame. Do not design a new look when an existing one covers the need.
+
+Order of preference:
+
+1. **An existing scene or engine module that already draws it.** Look in [`animations/scenes/`](animations/scenes/) and [`animations/engine/`](animations/engine/) first, and reuse the helper rather than writing a variant:
+   - atoms and springs (ball atoms, red and blue species, coil springs, faded rest positions): `engine/atoms.mjs`, seen in `phonon-polarisations`
+   - graphs and axes: `engine/plot.mjs`
+   - lenses, mirrors, beamsplitters and rays: `engine/optics/` with the `bench` palette (white ground, red rays, light-blue lenses with darker edges)
+   - titles, labels, text in the kit fonts: `engine/core.mjs` (`words`, `label`)
+2. **The course drawing style**, when no helper exists yet. The courses are the reference: FYS-310 TikZ styles (`atom`, `atom*`, `spring`, vectors, dotted guide lines), the FYS-501 figure art guide, and the FYS-240 optics figures. Reproduce the look (shapes, colours, line weights, how things are labelled) and, if TikZ itself is not available, draw the same thing in SVG. Say in the scene README which course style was followed and where it comes from.
+3. **The kit styles** in [`kit/`](kit/) (fonts, aaas-teen, peppa-pig and other style files), for anything the courses do not cover.
+4. **A new style**, only with a short reason written in the scene README, and ideally added as a shared engine module so the next scene reuses it.
+
+Habits that keep the look consistent:
+- Use the kit fonts (Kolumbus by default) for all text; never a system font.
+- Take colours from a palette or from the course style; do not pick new ones per scene. Course atom colours (red and blue) stay fixed.
+- Match an existing scene's layout: title and subtitle at top left, one idea per picture, the same plot style for graphs.
+- Before drawing something new, look at a rendered frame of the closest existing scene, and compare yours to it afterwards.
+- When you add a new look, record it in [`animations/README.md`](animations/README.md) so it can be found and reused.
+
 ## How to use it
 
 1. **Draft an idea.** Copy [`courses/_idea-template.md`](courses/_idea-template.md) into `courses/<course>/ideas/`. Describe the concept, the learning goal, and where it would fit in the course booklet or slides (name the section; do not paste material).
