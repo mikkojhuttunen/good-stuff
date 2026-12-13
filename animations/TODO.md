@@ -23,7 +23,7 @@ Demo set (about nine clips, a day or two of work):
 | Optics | `lens-focusing` (focus, aberration, HG modes, beamsplitter), `interference` (Michelson, fringes), `diffraction` (single and double slit, Fraunhofer), `grating` (N slits, envelope × interference), `rect-aperture` (2D rectangular opening), `airy` (circular aperture, Rayleigh limit) | built, needs the checks above |
 | Laser physics | `gaussian-beam` (propagation, focus, cavity), `laser-threshold`, `laser-modes` | built, needs the checks above |
 | Music | `string-modes` (harmonics) | built, needs the checks above |
-| Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `phonon-2d` (2D square lattice: horizontal, vertical, oblique) | built, needs the checks above |
+| Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `phonon-2d` (2D square lattice: horizontal, vertical, oblique and live polarization comparison) | built, needs the checks above |
 | Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | built (clips diffusion, histogram) |
 | Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life; `radon-chain`: the Rn-222 chain with real half-lives (secular equilibrium, single-atom lifelines) | built (clips decay, chain; equilibrium, lifelines) |
 

@@ -1,7 +1,7 @@
 # Phonons: a chain of masses and its normal modes
 
 - **Course or theme:** FYS-310 Solid-state physics
-- **Status:** drafted (scenes phonon-chain, phonon-polarisations, phonon-diatomic, phonon-2d)
+- **Status:** drafted (scenes phonon-chain, phonon-polarisations, phonon-diatomic, phonon-2d with simultaneous L/T comparison and live wavevector rotation)
 - **Date:** 2026-12-12
 
 ## Concept

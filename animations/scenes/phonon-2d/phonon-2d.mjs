@@ -1,5 +1,5 @@
 // phonon-2d: a plane phonon wave in a two-dimensional square lattice of atoms (in-plane motion), course-style atoms and springs.
-// Clips: horizontal (k along x), vertical (k along y), oblique (k at 30 degrees). Each shows a quasi-longitudinal wave, then a quasi-transverse one.
+// Clips: horizontal, vertical and oblique show each branch in sequence; compare shows both simultaneously.
 // The wave is a plane wave imposed on a patch of an infinite lattice (no edge effects). Springs: nearest neighbours (drawn as coils) and diagonal
 // neighbours (drawn as faint lines, they give the lattice its shear stiffness). Dashed lines mark the wave fronts, moving in +k.
 // Right column: the propagation direction and the wave vector in the first Brillouin zone. frame(opts) -> { svg, counts, box, dur }; deterministic.
@@ -15,24 +15,31 @@ export const DEFAULTS = {
   transparent: false, width: 1920, height: 1080, uid: 'p2', kfrac: 0.35, angle: null, pol: 'both', cols: 14, rows: 8,
 };
 const PAR = { K1: 1, K2: 0.5, m: 1 }, FMAX = 1.7, SEG = 6;   // spring constants (relative); Hz of the fastest mode; seconds per polarisation
-const ANGLE = { horizontal: 0, vertical: 90, oblique: 30 };
+const ANGLE = { horizontal: 0, vertical: 90, oblique: 30, compare: 30 };
+export const PLAYER_RANGES = {
+  angle: { min: 0, max: 360, step: 1, unit: '°', values: ANGLE, label: { en: 'Direction of k', fi: 'Aaltovektorin suunta' } },
+};
 const TXT = {
-  en: { horizontal: () => ['A phonon in a 2D lattice: along x', 'The wave moves to the right; first longitudinal, then transverse'], vertical: () => ['A phonon in a 2D lattice: along y', 'The wave moves up; first longitudinal, then transverse'],
+  en: { compare: () => ['Two polarizations, one wavevector', 'Rotate k and compare the direction and frequency of the atomic motion'],
+        branch: ['Longitudinal-like', 'Transverse-like'], deviation: 'Angle between the dashed displacement axis and k',
+        horizontal: () => ['A phonon in a 2D lattice: along x', 'The wave moves to the right; first longitudinal, then transverse'], vertical: () => ['A phonon in a 2D lattice: along y', 'The wave moves up; first longitudinal, then transverse'],
         oblique: () => ['A phonon in a 2D lattice: oblique direction', 'Wave fronts are tilted; the atoms move partly along, partly across the wave'],
         L: 'longitudinal', T: 'transverse', dir: 'direction', fronts: 'wave fronts' },
-  fi: { horizontal: () => ['Fononi 2D-hilassa: x-suuntaan', 'Aalto etenee oikealle; ensin pitkittäinen, sitten poikittainen'], vertical: () => ['Fononi 2D-hilassa: y-suuntaan', 'Aalto etenee ylös; ensin pitkittäinen, sitten poikittainen'],
+  fi: { compare: () => ['Kaksi polarisaatiota, yksi aaltovektori', 'Kierrä aaltovektoria ja vertaa atomien liikkeen suuntaa ja taajuutta'],
+        branch: ['Lähes pitkittäinen', 'Lähes poikittainen'], deviation: 'Katkoviivalla merkityn liikeakselin ja aaltovektorin välinen kulma',
+        horizontal: () => ['Fononi 2D-hilassa: x-suuntaan', 'Aalto etenee oikealle; ensin pitkittäinen, sitten poikittainen'], vertical: () => ['Fononi 2D-hilassa: y-suuntaan', 'Aalto etenee ylös; ensin pitkittäinen, sitten poikittainen'],
         oblique: () => ['Fononi 2D-hilassa: vino suunta', 'Aaltorintamat ovat vinossa; atomit liikkuvat osin aallon suuntaan, osin sitä vasten'],
         L: 'pitkittäinen', T: 'poikittainen', dir: 'suunta', fronts: 'aaltorintamat' },
 };
-export const CLIPS = { horizontal: { clip: 'horizontal' }, vertical: { clip: 'vertical' }, oblique: { clip: 'oblique' } };
-export function duration(o) { o = { ...DEFAULTS, ...o }; return o.pol === 'both' ? 2 * SEG : SEG; }
+export const CLIPS = { horizontal: { clip: 'horizontal' }, vertical: { clip: 'vertical' }, oblique: { clip: 'oblique' }, compare: { clip: 'compare', kfrac: .75 } };
+export function duration(o) { o = { ...DEFAULTS, ...o }; return o.clip === 'compare' || o.pol === 'both' ? 2 * SEG : SEG; }
 
 // highest frequency over the zone, the reference for the visual time scale (same for every clip, so clips look alike in speed)
 let wref = 0;
 for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) { const m = squareModes([(Math.PI * i) / 12, (Math.PI * j) / 12], PAR); wref = Math.max(wref, m.omegaL, m.omegaT); }
 
-export function frame(opts = {}) {
-  const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
+function drawPanel(o, comparison = false) {
+  const P = palette(o.palette), st = style(o), k = o.width / 1920, T = TXT[o.lang] || TXT.en, body = [];
   const ang = ((o.angle == null ? ANGLE[o.clip] ?? 0 : o.angle) * Math.PI) / 180, kk = o.kfrac * Math.PI, kv = [kk * Math.cos(ang), kk * Math.sin(ang)];
   const seg = o.pol === 'both' ? Math.min(1, Math.floor(o.t / SEG)) : o.pol === 'T' ? 1 : 0, tl = o.pol === 'both' ? o.t % SEG : o.t, isT = seg === 1;
   const m = squareModes(kv, PAR), w = isT ? m.omegaT : m.omegaL, e = isT ? m.eT : m.eL, fv = (FMAX * w) / wref, wt = 2 * Math.PI * fv * tl;
@@ -40,12 +47,15 @@ export function frame(opts = {}) {
   const site = (i, j) => [x0 + i * a, y0 + (rows - 1 - j) * a];   // j counts upwards, so +y is up on the screen
   const phase = (i, j) => kv[0] * i + kv[1] * j - wt;
   const pts = (i, j) => { const [x, y] = site(i, j), d = Math.cos(phase(i, j)); return [x + amp * e[0] * d, y - amp * e[1] * d]; };
-  body.push(ballDefs([ATOM_RED]));
   // wave fronts: lines of constant phase, perpendicular to k, clipped to the lattice rectangle
   const [xa, ya] = site(0, rows - 1), [xb, yb] = site(cols - 1, 0), kh = [Math.cos(ang), Math.sin(ang)], lam = (2 * Math.PI) / kk;
   const centre = [(xa + xb) / 2, (ya + yb) / 2], span = Math.hypot(xb - xa, yb - ya);
-  for (let q = -30; q <= 30; q++) {
-    const s = (q * lam * a + (wt * a) / kk) % (lam * a * 30), off = s;   // distance of the front along k from the centre, in px
+  // phase() uses the lower-left lattice site as its spatial origin.
+  const centrePhase = phase((cols - 1) / 2, (rows - 1) / 2);
+  const frontOffset = -((centrePhase % (2 * Math.PI)) * a) / kk;
+  const frontCount = Math.ceil(span / (lam * a)) + 1;
+  for (let q = -frontCount; q <= frontCount; q++) {
+    const off = q * lam * a + frontOffset;
     const cx = centre[0] + kh[0] * off, cy = centre[1] - kh[1] * off, tx = -kh[1], ty = -kh[0];   // direction along the front (screen coordinates)
     const pts2 = []; for (let u = -span; u <= span; u += 6 * k) { const px = cx + tx * u, py = cy + ty * u; if (px >= xa - a / 2 && px <= xb + a / 2 && py >= ya - a / 2 && py <= yb + a / 2) pts2.push([px, py]); }
     if (pts2.length > 1) body.push('<path d="M' + r1(pts2[0][0]) + ' ' + r1(pts2[0][1]) + ' L' + r1(pts2[pts2.length - 1][0]) + ' ' + r1(pts2[pts2.length - 1][1]) + '" stroke="' + P.accent + '" stroke-opacity=".35" stroke-width="' + r1(2.5 * k) + '" stroke-dasharray="' + r1(10 * k) + ' ' + r1(8 * k) + '" stroke-linecap="round"/>');
@@ -70,11 +80,49 @@ export function frame(opts = {}) {
     '<path d="M' + r1(bc[0] - hs) + ' ' + r1(bc[1]) + ' H' + r1(bc[0] + hs) + ' M' + r1(bc[0]) + ' ' + r1(bc[1] - hs) + ' V' + r1(bc[1] + hs) + '" stroke="' + P.ink + '" stroke-opacity=".25" stroke-width="' + r1(2 * k) + '"/>');
   const tip = [bc[0] + (hs * kv[0]) / Math.PI, bc[1] - (hs * kv[1]) / Math.PI];
   body.push('<path d="M' + r1(bc[0]) + ' ' + r1(bc[1]) + ' L' + r1(tip[0]) + ' ' + r1(tip[1]) + '" stroke="' + P.accent + '" stroke-width="' + r1(4 * k) + '" stroke-linecap="round"/>', glowDot(st, P, tip[0], tip[1], 10 * k, P.extra));
-  if (o.text) {
+  if (comparison) {
+    // The polarization is an axis: the atoms reverse direction every half-period.
+    const axisLength = 90 * k;
+    body.push('<path d="M' + r1(cx0 - axisLength * e[0]) + ' ' + r1(ay + axisLength * e[1]) +
+      ' L' + r1(cx0 + axisLength * e[0]) + ' ' + r1(ay - axisLength * e[1]) + '" stroke="' + P.extra +
+      '" stroke-width="' + r1(4 * k) + '" stroke-dasharray="' + r1(9 * k) + ' ' + r1(7 * k) + '"/>');
+    body.push(label(P, o, cx0 - 20 * k, ay - 133 * k, 'k', 58, P.accent));
+  } else if (o.text) {
     body.push(label(P, o, cx0 - 70 * k, ay - 140 * k, T.dir, 34, P.ink), label(P, o, bc[0] - hs, bc[1] - hs - 24 * k, 'k', 36, P.ink));
     body.push(label(P, o, 1360 * k, 940 * k, T[isT ? 'T' : 'L'], 52, P.extra));
     body.push(label(P, o, 1360 * k, 1000 * k, 'k = ' + (o.lang === 'fi' ? o.kfrac.toFixed(2).replace('.', ',') : o.kfrac.toFixed(2)) + ' π/a', 40, P.accent));
   }
-  counts.pol = isT ? 'T' : 'L'; counts.omega = w;
-  return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
+  const angleToK = Math.atan2(Math.abs(kh[0] * e[1] - kh[1] * e[0]), Math.abs(kh[0] * e[0] + kh[1] * e[1])) * 180 / Math.PI;
+  return { drawing: body.join(''), counts: { pol: isT ? 'T' : 'L', omega: w, angleToK } };
+}
+
+export function frame(opts = {}) {
+  const o = { ...DEFAULTS, ...CLIPS[opts.clip], ...opts }, P = palette(o.palette), T = TXT[o.lang] || TXT.en;
+  const clip = Object.hasOwn(CLIPS, o.clip) ? o.clip : DEFAULTS.clip;
+  o.clip = clip;
+  o.kfrac = Number.isFinite(o.kfrac) ? Math.min(1, Math.max(.05, o.kfrac)) : DEFAULTS.kfrac;
+  o.angle = Number.isFinite(o.angle) ? o.angle : ANGLE[clip];
+  let drawing, counts;
+  if (clip === 'compare') {
+    const k = Math.min(o.width / 1920, o.height / 1080);
+    const format = value => value.toLocaleString(o.lang === 'fi' ? 'fi-FI' : 'en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const panels = ['L', 'T'].map(pol => drawPanel({ ...o, pol, width: 1920, height: 1080, cols: 12, rows: 7 }, true));
+    counts = { L: panels[0].counts, T: panels[1].counts };
+    drawing = panels.map(({ drawing, counts }, i) => {
+      const x = o.width / 2 + (i === 0 ? -900 : 25) * k;
+      const panelScale = .45 * k;
+      const branch = label(P, o, x + 65 * k, .29 * o.height, T.branch[i], 44, P.ink);
+      const readout = label(P, o, x + 65 * k, .74 * o.height,
+        format(counts.angleToK) + '°     ·     ω = ' + format(counts.omega) + ' √(K₁/m)', 40, P.accent);
+      return '<g data-branch="' + counts.pol + '" transform="translate(' + r1(x) + ' ' + r1(.33 * o.height - 230 * panelScale) +
+        ') scale(' + panelScale + ')">' + drawing + '</g>' + branch + readout;
+    }).join('') + label(P, o, .08 * o.width, .82 * o.height, T.deviation, 32, P.ink);
+  } else {
+    ({ drawing, counts } = drawPanel(o));
+  }
+  const lines = o.labels || T[clip]();
+  return {
+    svg: svgDoc(P, o, ballDefs([ATOM_RED]) + drawing + words(P, o, lines), lines[0]),
+    counts, box: [0, 0, o.width, o.height], dur: duration(o),
+  };
 }

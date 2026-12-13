@@ -25,3 +25,17 @@ test('kit font, text off, unsafe font option', () => {
   assert.doesNotMatch(frame({ ...base, ...CLIPS.oblique, t: 1, text: false }).svg, /<text/);
   assert.doesNotMatch(frame({ ...base, ...CLIPS.oblique, t: 1, font: 'x"><script>' }).svg, /<script/);
 });
+
+test('simultaneous branches are purely L and T on symmetry axes but mix at oblique k', () => {
+  for (const angle of [0, 45, 90, 180, 270, 360]) {
+    const { counts } = frame({ ...CLIPS.compare, angle });
+    assert.ok(counts.L.angleToK < 1e-8);
+    assert.ok(Math.abs(counts.T.angleToK - 90) < 1e-8);
+  }
+  const { counts, svg } = frame({ ...CLIPS.compare, angle: 30 });
+  assert.ok(counts.L.angleToK > 1 && counts.L.angleToK < 45);
+  assert.ok(Math.abs(counts.L.angleToK + counts.T.angleToK - 90) < 1e-8);
+  assert.ok(counts.L.omega > counts.T.omega);
+  assert.match(svg, /data-branch="L".*data-branch="T"/s);
+  assert.doesNotMatch(frame({ ...CLIPS.compare, text: false }).svg, /<text/);
+});
