@@ -33,3 +33,31 @@ test('Bragg and Laue agree: sin(theta) = n lambda / 2 d is where the N planes ad
   // the Laue condition: |q| = 2 k sin(theta) = 2 pi n / d
   const kk = (2 * Math.PI) / lam; near(2 * kk * Math.sin(th1), (2 * Math.PI) / d, 1e-9);
 });
+
+import { structureFactor3, CUBIC, powderShells, ewaldDistance, ewaldAngles, rotate } from './xray.mjs';
+test('cubic selection rules: sc all, bcc h+k+l even, fcc all odd or all even', () => {
+  for (let h = 0; h <= 4; h++) for (let k = 0; k <= 4; k++) for (let l = 0; l <= 4; l++) {
+    near(structureFactor3(h, k, l, CUBIC.sc), 1);
+    near(structureFactor3(h, k, l, CUBIC.bcc), (h + k + l) % 2 === 0 ? 4 : 0);
+    const same = h % 2 === k % 2 && k % 2 === l % 2; near(structureFactor3(h, k, l, CUBIC.fcc), same ? 16 : 0);
+  }
+});
+test('NaCl: all even (4 (fA + fB))^2, all odd (4 (fA - fB))^2, mixed zero; CsCl: odd sum (fA - fB)^2', () => {
+  const N = CUBIC.nacl(0.6), C = CUBIC.cscl(0.6);
+  near(structureFactor3(2, 0, 0, N), (4 * 1.6) ** 2); near(structureFactor3(1, 1, 1, N), (4 * 0.4) ** 2); near(structureFactor3(2, 1, 0, N), 0);
+  near(structureFactor3(1, 0, 0, C), 0.16); near(structureFactor3(1, 1, 0, C), 2.56);
+});
+test('powder shells: first lines of sc, bcc, fcc are N = 1 2 3 ..., 2 4 6 ..., 3 4 8 ...; multiplicity counts', () => {
+  const first = (b) => powderShells(b, { lambdaOverA: 0.45, ff: () => 1 }).slice(0, 5).map((s) => s.N);
+  assert.deepEqual(first(CUBIC.sc), [1, 2, 3, 4, 5]); assert.deepEqual(first(CUBIC.bcc), [2, 4, 6, 8, 10]); assert.deepEqual(first(CUBIC.fcc), [3, 4, 8, 11, 12]);
+  const sc = powderShells(CUBIC.sc, { lambdaOverA: 0.45, ff: () => 1 }); near(sc[0].I, 6); near(sc[1].I, 12); near(sc[2].I, 8);   // {100}: 6, {110}: 12, {111}: 8
+  near(powderShells(CUBIC.sc, { lambdaOverA: 0.45, ff: () => 1 })[0].twoTheta, 2 * Math.asin(0.225));
+});
+test('Ewald: a point on the circle has |k′| = k and 2 theta with sin(theta) = |G| / 2k; the circle passes through the origin', () => {
+  const k = 2.2; near(ewaldDistance([0, 0], k), 0);
+  for (const g of [0.8, 1.7, 3.1]) for (const a of ewaldAngles(g, k)) {
+    const G = rotate([g, 0], a), kp = [G[0] + k, G[1]]; near(ewaldDistance(G, k), 0, 1e-12); near(Math.hypot(kp[0], kp[1]), k, 1e-12);
+    const two = Math.acos(kp[0] / k); near(Math.sin(two / 2), g / (2 * k), 1e-12);
+  }
+  assert.deepEqual(ewaldAngles(5, 2.2), []);
+});

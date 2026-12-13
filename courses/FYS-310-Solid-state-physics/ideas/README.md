@@ -7,3 +7,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | _none yet_ | | | |
 | [Phonons: a chain of masses and its normal modes](phonon-chain.md) | phonon-chain | to be checked | drafted (also phonon-polarisations, phonon-diatomic) |
 | [X-ray diffraction: Bragg, basis, structure factor](xray-diffraction.md) | crystal structure and diffraction (section to be named) | to be checked | built (scene `xray-diffraction`) |
+| [Ewald construction and powder diffraction](ewald-and-powder.md) | crystal structure and diffraction (section to be named) | to be checked | built (scene `ewald`) |
