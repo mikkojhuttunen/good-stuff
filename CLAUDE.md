@@ -4,6 +4,8 @@ This repository is public. Read [`README.md`](README.md), [`PUBLISHING-RULES.md`
 
 ## 1. Visual style: reuse before you invent
 
+The full recipe, numbers and layout grid are in [`animations/STYLE-GUIDE.md`](animations/STYLE-GUIDE.md); start new scenes from `animations/scenes/_template/`.
+
 **Strongly favour the drawing styles already used in the courses and in the animations already built here.** A new animation should look like it belongs to the same family from the first frame. Do not design a new look when an existing one covers the need.
 
 Order of preference:

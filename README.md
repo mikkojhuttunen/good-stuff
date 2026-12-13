@@ -20,6 +20,8 @@ A full inventory with current status is in [`CONTENTS.md`](CONTENTS.md).
 
 ## Visual style: reuse before you invent
 
+The approved look is written down in [`animations/STYLE-GUIDE.md`](animations/STYLE-GUIDE.md) (palette, layout grid, atoms and springs, graphs, motion, recipe, past mistakes). New scenes start from [`animations/scenes/_template/`](animations/scenes/_template/), and `animations/engine/contact-sheet.sh` makes the picture to check them against.
+
 **Strongly favour the drawing styles already used in the courses and in the animations already built here.** A new animation should look like it belongs to the same family from the first frame. Do not design a new look when an existing one covers the need.
 
 Order of preference:

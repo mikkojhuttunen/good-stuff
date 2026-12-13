@@ -25,6 +25,7 @@
         "themes/*/ideas/README.md",
         "animations/**/README.md",
         "animations/DECISIONS.md",
+        "animations/STYLE-GUIDE.md",
         "animations/TODO.md",
         "kit/README.md",
         "kit/sync-map.json"
@@ -74,6 +75,7 @@
       "paths": [
         "animations/engine/**/*.mjs",
         "animations/engine/render.sh",
+        "animations/engine/contact-sheet.sh",
         "animations/scenes/**/*.mjs",
         "animations/scenes/**/*.sh",
         "animations/scenes/**/*.tex",
