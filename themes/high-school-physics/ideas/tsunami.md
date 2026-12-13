@@ -1,6 +1,7 @@
 # A tsunami from seabed to shore
 
-High-school physics · seed · 2026-12-13
+High-school physics · drafted · 2026-12-13
+[water-waves](../../../animations/scenes/water-waves/) covers the speed equation, long-wave limit and offshore tsunami. The fixed-period example and shoreline sequence below remain follow-up ideas.
 
 Show a cross-section of a sudden vertical displacement of a broad patch of seabed during an earthquake. The displaced water surface launches long waves in both directions. Track the shoreward wave and mark the exaggerated vertical scale.
 

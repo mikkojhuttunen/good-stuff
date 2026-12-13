@@ -24,6 +24,7 @@ Demo set (about nine clips, a day or two of work):
 | Laser physics | `gaussian-beam` (propagation, focus, cavity), `laser-threshold`, `laser-modes` | built, needs the checks above |
 | Music | `string-modes` (harmonics) | built, needs the checks above |
 | High-school physics | `collisions` (elastic and perfectly inelastic, both mass orders) | built, clips `compare`, `mass2`, `mass10`, `mass100` in English and Finnish |
+| High-school physics | `water-waves` (gravity waves, long-wave limit and tsunami) | built, clips `speed`, `limit`, `tsunami` in English and Finnish. Particle paths and coastal flooding remain open. |
 | Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `xray-diffraction` (Bragg, basis, structure factor), `phonon-2d` (2D square lattice: horizontal, vertical, oblique) | built, needs the checks above |
 | Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | built (clips diffusion, histogram) |
 | Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life; `radon-chain`: the Rn-222 chain with real half-lives (secular equilibrium, single-atom lifelines) | built (clips decay, chain; equilibrium, lifelines) |

@@ -19,5 +19,6 @@ Each video opens with a comparison. Pause before the outcome, ask the question, 
 | 13 | Electromagnetic induction | Can a stationary magnet sustain current? Move it into a closed coil, hold it still and withdraw it beside a galvanometer. | seed |
 | 14 | Waves on a rope | Does the rope travel with the pulse? Track one marked point as the pulse passes. | seed |
 | 15 | Refraction | Which way does light bend? Reverse a ray at an air–glass boundary and compare angles to the normal. | seed |
-| 16 | [What does a water wave carry?](water-waves.md) | Will a cork keep up with a crest? Compare its path with submerged tracers and measure drift over several periods. | seed |
-| 17 | [A tsunami from seabed to shore](tsunami.md) | Why does a long wave slow down and grow taller near shore? Follow one crest and compare depth, wavelength and speed. | seed |
+| 16 | [How fast do water waves travel?](wave-speed.md) | Change wavelength at fixed depth, then test the long-wave approximation at three depths. | drafted (`water-waves`) |
+| 17 | [What does a water wave carry?](water-waves.md) | Will a cork keep up with a crest? Compare its path with submerged tracers and measure drift over several periods. | seed |
+| 18 | [A tsunami from seabed to shore](tsunami.md) | Why does a long wave slow down and grow taller near shore? Follow one crest and compare depth, wavelength and speed. | drafted (`water-waves`, offshore only) |
