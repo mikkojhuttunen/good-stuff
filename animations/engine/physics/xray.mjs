@@ -35,6 +35,8 @@ export const CUBIC = {
   fcc: FCC.map(([x, y, z]) => ({ f: 1, x, y, z })),
   // NaCl: fcc lattice with a two-atom basis, A at 0 and B at (1/2, 0, 0); strengths 1 and fB
   nacl: (fB = 0.6) => [...FCC.map(([x, y, z]) => ({ f: 1, x, y, z })), ...FCC.map(([x, y, z]) => ({ f: fB, x: x + 0.5, y, z }))],
+  // Zinc blende (ZnS, GaAs) and diamond (Si, Ge, C; fB = 1): fcc lattice with a two-atom basis, A at 0 and B at (1/4, 1/4, 1/4); strengths 1 and fB
+  zincblende: (fB = 0.6) => [...FCC.map(([x, y, z]) => ({ f: 1, x, y, z })), ...FCC.map(([x, y, z]) => ({ f: fB, x: x + 0.25, y: y + 0.25, z: z + 0.25 }))],
   // CsCl: simple cubic lattice with a two-atom basis, A at 0 and B at (1/2, 1/2, 1/2)
   cscl: (fB = 0.6) => [{ f: 1, x: 0, y: 0, z: 0 }, { f: fB, x: 0.5, y: 0.5, z: 0.5 }],
 };

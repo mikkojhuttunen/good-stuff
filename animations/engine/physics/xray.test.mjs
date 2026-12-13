@@ -61,3 +61,18 @@ test('Ewald: a point on the circle has |k′| = k and 2 theta with sin(theta) = 
   }
   assert.deepEqual(ewaldAngles(5, 2.2), []);
 });
+
+test('zinc blende and diamond: S^2 = 16 |fA + fB i^(h+k+l)|^2 for unmixed (h k l), zero for mixed; diamond kills h+k+l = 4n+2', () => {
+  for (const fB of [1, 0.6, 0]) for (let h = 0; h <= 5; h++) for (let k = 0; k <= 5; k++) for (let l = 0; l <= 5; l++) {
+    const same = h % 2 === k % 2 && k % 2 === l % 2, ph = (Math.PI * (h + k + l)) / 2, expect = same ? 16 * ((1 + fB * Math.cos(ph)) ** 2 + (fB * Math.sin(ph)) ** 2) : 0;
+    near(structureFactor3(h, k, l, CUBIC.zincblende(fB)), expect, 1e-9);
+  }
+  const D = CUBIC.zincblende(1);
+  near(structureFactor3(2, 0, 0, D), 0); near(structureFactor3(2, 2, 2, D), 0); near(structureFactor3(4, 2, 0, D), 0);   // forbidden
+  near(structureFactor3(1, 1, 1, D), 16 * 2); near(structureFactor3(2, 2, 0, D), 16 * 4); near(structureFactor3(4, 0, 0, D), 16 * 4);
+  near(structureFactor3(2, 0, 0, CUBIC.zincblende(0.6)), 16 * 0.16);   // weak but present
+});
+test('powder lines: diamond loses N = 4, 12, 20 from the fcc sequence', () => {
+  const l = (b) => powderShells(b, { lambdaOverA: 0.45, ff: () => 1 }).map((s) => s.N);
+  assert.deepEqual(l(CUBIC.fcc), [3, 4, 8, 11, 12, 16, 19]); assert.deepEqual(l(CUBIC.zincblende(1)), [3, 8, 11, 16, 19]); assert.deepEqual(l(CUBIC.zincblende(0.6)), [3, 4, 8, 11, 12, 16, 19]);
+});

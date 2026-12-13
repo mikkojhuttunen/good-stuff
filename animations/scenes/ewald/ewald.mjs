@@ -13,6 +13,7 @@
 import { r1, seg, lerp, eio, palette, svgDoc, words, label } from '../../engine/core.mjs';
 import { plot } from '../../engine/plot.mjs';
 import { ballDefs, ball, ATOM_RED, ATOM_BLUE } from '../../engine/atoms.mjs';
+import { project, cubeEdges, atomsSvg } from '../../engine/crystal.mjs';
 import { CUBIC, powderShells, ewaldDistance, rotate } from '../../engine/physics/xray.mjs';
 
 export const DEFAULTS = {
@@ -110,11 +111,11 @@ export function frame(opts = {}) {
     const Ib = Array.from({ length: NMAX + 1 }, (_, N) => lerp((SHELLS[prev].get(N) || { I: 0 }).I, (SHELLS[type].get(N) || { I: 0 }).I, e));
     const Imax = Math.max(...Ib, 1e-9), twoT = (N) => (2 * Math.asin((LOA * Math.sqrt(N)) / 2) * 180) / Math.PI;
     // cell (oblique projection, z towards the back): atoms sorted far to near
-    const s = 220 * k, F = [160 * k, 760 * k], proj = (x, y, z) => [F[0] + s * (x + 0.42 * z), F[1] - s * (y + 0.42 * z)];
-    const edges = []; for (const [a, b] of [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]]) { const c = (n) => [(n >> 2) & 1, (n >> 1) & 1, n & 1]; edges.push([c(a), c(b)]); }
-    for (const [A, B] of edges) { const p = proj(...A.slice().reverse().map((v, q) => v)), q2 = proj(...B.slice().reverse()); body.push('<path d="M' + r1(p[0]) + ' ' + r1(p[1]) + ' L' + r1(q2[0]) + ' ' + r1(q2[1]) + '" stroke="' + P.ink + '" stroke-opacity=".3" stroke-width="' + r1(2.5 * k) + '"/>'); }
-    const draw = (name, op) => { if (op < 0.01) return; for (const [x, y, z, sp] of [...ATOMS[name]].sort((p, q) => q[2] - p[2])) { const [px, py] = proj(x, y, z); body.push(ball(px, py, (sp === 'A' ? 17 : 12) * k * (1 - 0.18 * z), sp === 'A' ? ATOM_RED : ATOM_BLUE, r1(op * 100) / 100)); } };
-    if (e < 1) draw(prev, 1 - e); draw(type, e);
+    const pr = project([160 * k, 760 * k], 220 * k, k);
+    body.push(cubeEdges(P, k, pr));
+    const draw = (name, op) => body.push(atomsSvg(pr, k, ATOMS[name], op));
+    if (e < 1) draw(prev, 1 - e);
+    draw(type, e);
     // rings on a film
     const rc = [880 * k, 600 * k], R0 = 240 * k;
     body.push('<rect x="' + r1(rc[0] - R0 - 14 * k) + '" y="' + r1(rc[1] - R0 - 14 * k) + '" width="' + r1(2 * R0 + 28 * k) + '" height="' + r1(2 * R0 + 28 * k) + '" rx="' + r1(10 * k) + '" fill="' + P.ink + '" fill-opacity=".04" stroke="' + P.ink + '" stroke-opacity=".25" stroke-width="' + r1(2.5 * k) + '"/>');

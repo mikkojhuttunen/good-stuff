@@ -25,7 +25,7 @@ Demo set (about nine clips, a day or two of work):
 | Music | `string-modes` (harmonics) | built, needs the checks above |
 | High-school physics | `collisions` (elastic and perfectly inelastic, both mass orders) | built, clips `compare`, `mass2`, `mass10`, `mass100` in English and Finnish |
 | High-school physics | `water-waves` (gravity waves, long-wave limit and tsunami) | built, clips `speed`, `limit`, `tsunami`, `volume`, `runup` in English and Finnish. Particle paths remain open. |
-| Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `xray-diffraction` (Bragg, basis, structure factor), `ewald` (Ewald construction, powder patterns), `phonon-2d` (2D square lattice: horizontal, vertical, oblique) | built, needs the checks above |
+| Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `xray-diffraction` (Bragg, basis, structure factor), `ewald` (Ewald construction, powder patterns), `diamond` (diamond and zinc blende: the basis removes the 200 line), `phonon-2d` (2D square lattice: horizontal, vertical, oblique) | built, needs the checks above |
 | Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | built (clips diffusion, histogram) |
 | Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life; `radon-chain`: the Rn-222 chain with real half-lives (secular equilibrium, single-atom lifelines) | built (clips decay, chain; equilibrium, lifelines) |
 
@@ -50,6 +50,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 
 ### Solid-state physics (FYS-310)
 - Done: X-ray diffraction in 2D: Bragg planes, the basis and the structure factor (`xray-diffraction`, `xray.mjs`).
+- Done: diamond and zinc-blende X-ray diffraction (`diamond`, shared cell drawing in `engine/crystal.mjs`).
 - Done: Ewald construction with a rotating crystal and cubic powder patterns (`ewald`, 3D structure factors in `xray.mjs`).
 - Next: crystal lattices and unit cells, reciprocal lattice and Brillouin zone, Laue method, diamond and zinc-blende, phonons (1D chain dispersion, acoustic and optical branches, normal modes), electrons in a periodic potential (Kronig-Penney, tight binding, band gaps), Fermi-Dirac occupation and density of states, Bloch waves.
 - Modules: `lattice.mjs` (exists: chain and diatomic phonons), `bands.mjs`; `ode.chain` also gives phonon modes.
