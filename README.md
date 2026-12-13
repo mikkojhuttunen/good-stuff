@@ -54,8 +54,9 @@ A new scene or render is not finished until the repository's records match it. D
 6. **`animations/catalog/`:** when a render is published, its catalog JSON (spec hash, kit and engine versions, render command, release URL, sha256). The video itself goes to a GitHub Release, never into git.
 7. **`rights/REGISTER.json`:** a new file type or location needs a register pattern. Run `node tools/check-public.mjs --strict` before pushing.
 8. **Physics README:** `animations/engine/physics/README.md` if a physics module was added.
+9. **Sister repositories (every time):** after good-stuff is committed and pushed, update the two private repositories that keep copies, in the same session: run `node tools/sync-sister-repos.mjs` (checkouts as `../Course-materials` and `../graphics-styles`, or give `--course-materials` and `--graphics-styles`). It refreshes `Course-materials/Animations/` (the whole animation database: animations, course and theme idea notes, CLAUDE.md) and `graphics-styles/animation-look/` (the style guide, `atoms.mjs`, `plot.mjs`), and rewrites the good-stuff commit named in their READMEs. Then review, commit and push in each repository. New look pieces (a new shared engine module that defines the look) also go into the file list in `tools/sync-sister-repos.mjs` and into `graphics-styles/animation-look/README.md`. Push to the working branch; merge to `main` of those two repositories when the owner says so (good-stuff `main` may be pushed directly). If a checkout is not available, say so in the final message instead of skipping silently.
 
-Then run `npm test`, and push.
+Then run `npm test`, and push good-stuff first; item 9 comes after that push, because the copies name the good-stuff commit.
 
 ## How to use it
 

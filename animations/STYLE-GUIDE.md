@@ -78,7 +78,7 @@ animations/engine/contact-sheet.sh DIR/<clip>-plain-bench sheet.png 2
 ```
 
 6. Check the contact sheet against section 3 (nothing overlaps, titles fit, graph under the drawing), try `--lang fi`, `--text 0`, and `--transparent 1` with `render.sh DIR webm` (a transparent WebM looks right on dark backgrounds; the pale subtitle is hard to read on white).
-7. Update the records ([`../CLAUDE.md`](../CLAUDE.md) section 2), run `node tools/check-public.mjs`, push.
+7. Update the records ([`../CLAUDE.md`](../CLAUDE.md) section 2), run `node tools/check-public.mjs`, push, then run `node tools/sync-sister-repos.mjs` so Course-materials `Animations/` and graphics-styles `animation-look/` follow.
 
 ## 9. Things that went wrong before (do not repeat)
 

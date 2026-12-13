@@ -42,3 +42,5 @@ node tools/export-frames.mjs --clips harmonics --style chalk --palette slide --t
 ## Last step: update the records
 
 Before you finish, work through the checklist in the root README, section "After you make a demo or animation: update the records" (scene README and test, CONTENTS, animations README, TODO, idea-note status, catalog entry, rights register).
+
+After pushing good-stuff, run `node tools/sync-sister-repos.mjs` and commit the result in the Course-materials and graphics-styles checkouts (checklist item 9 in the root README).
