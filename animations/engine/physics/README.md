@@ -6,7 +6,7 @@ Small pure modules that scenes call for the physics, so a scene only draws. Depe
 |---|---|
 | `waves.mjs` | Standing modes, plucked-string mode amplitudes, travelling waves, dispersion relations, group and phase velocity, Gaussian wave packets, beats, sampling |
 | `kinematics.mjs` | Constant and varying acceleration, free fall with drag and terminal velocity, projectiles (with and without drag), circular motion, motion-graph sampling |
-| `mechanics.mjs` | Vector helpers, force-field particle simulation, 1D collisions with restitution, incline with friction, Atwood machine, moments of inertia, rolling, energies |
+| `mechanics.mjs` | Vector helpers, force-field particle simulation, 1D collisions with restitution and impact-relative states (`collisionState`), incline with friction, Atwood machine, moments of inertia, rolling, energies |
 | `fourier.mjs` | Real Fourier series (numeric and closed-form square, triangle, sawtooth), partial sums and single terms, DFT and FFT, windows, amplitude spectrum, epicycles for closed curves |
 | `optics/` | See below |
 | `ode.mjs` | RK4 and velocity-Verlet steps, `integrate` + `at` (precompute once, read any `t`), damped and driven oscillator with closed forms, pendulum, chain of coupled masses with normal modes |

@@ -1,6 +1,6 @@
 # What survives a collision?
 
-High-school physics · seed · 2026-12-13
+High-school physics · drafted ([`collisions`](../../../animations/scenes/collisions/)) · 2026-12-13
 
 After introducing momentum, pause just before contact. A 1 kg ball moving at 2 m/s approaches an identical stationary ball in each row. Ask whether sticking means all motion stops.
 
