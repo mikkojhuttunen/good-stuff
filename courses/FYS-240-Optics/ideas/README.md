@@ -8,3 +8,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [Lens focusing, aberration, modes and a beamsplitter](lens-focusing.md) | to be named | to be checked | drafted |
 | [Interference from the ray tracer's phase](interference.md) | to be named | to be checked | drafted |
 | [Single and double slit diffraction](diffraction.md) | diffraction (section to be named) | to be checked | built (scene `diffraction`) |
+| [N slits, envelope and the rectangular aperture](grating-and-aperture.md) | diffraction (section to be named) | to be checked | built (scenes `grating`, `rect-aperture`) |

@@ -61,4 +61,4 @@ Notes: Gaussian ABCD propagation assumes the same index at the start and end. Ra
 
 ## To develop
 
-The plan, the demo gate and the order of topics are in [`../../TODO.md`](../../TODO.md). Focus: optics, laser physics, solid-state physics, statistical physics, nuclear physics and music. Modules named there: `diffraction`, `jones`, `decay`, `lattice`, `bands`, `stochastic`, `ising`, `gas`, `scattering`, `nuclear`, `tuning`, `tubes`. Parked until a scene needs them: `celestial`, `field`, `curves`, mechanics constraints.
+The plan, the demo gate and the order of topics are in [`../../TODO.md`](../../TODO.md). Focus: optics, laser physics, solid-state physics, statistical physics, nuclear physics and music. Modules named there: `jones`, `decay`, `lattice`, `bands`, `stochastic`, `ising`, `gas`, `scattering`, `nuclear`, `tuning`, `tubes`. Parked until a scene needs them: `celestial`, `field`, `curves`, mechanics constraints.
