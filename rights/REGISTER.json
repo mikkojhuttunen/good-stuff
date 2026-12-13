@@ -6,6 +6,8 @@
       "id": "repo-docs",
       "paths": [
         "README.md",
+        "AGENTS.md",
+        "CLAUDE.md",
         "CONTENTS.md",
         "LICENSE.md",
         "PUBLISHING-RULES.md",
@@ -17,8 +19,14 @@
         "courses/_idea-template.md",
         "courses/*/README.md",
         "courses/*/ideas/README.md",
+        "courses/*/contents/*.md",
+        "themes/README.md",
+        "themes/*/README.md",
+        "themes/*/ideas/README.md",
         "animations/**/README.md",
         "animations/DECISIONS.md",
+        "animations/STYLE-GUIDE.md",
+        "animations/TODO.md",
         "kit/README.md",
         "kit/sync-map.json"
       ],
@@ -33,6 +41,7 @@
       "id": "idea-notes",
       "paths": [
         "courses/*/ideas/*.md",
+        "themes/*/ideas/*.md",
         "animations/instructables/**/*.md",
         "animations/catalog/*.json",
         "animations/scenes/**/*.json",
@@ -66,6 +75,7 @@
       "paths": [
         "animations/engine/**/*.mjs",
         "animations/engine/render.sh",
+        "animations/engine/contact-sheet.sh",
         "animations/scenes/**/*.mjs",
         "animations/scenes/**/*.sh",
         "animations/scenes/**/*.tex",

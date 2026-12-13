@@ -4,4 +4,5 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 
 | Idea | Course section it would sit in | Existing coverage | Status |
 |---|---|---|---|
-| [Longitudinal and transverse phonons](../../../animations/scenes/phonon-chain/README.md) | Thermal properties of the lattice | Monatomic chain and polarization comparison | Implemented |
+| _none yet_ | | | |
+| [Phonons: a chain of masses and its normal modes](phonon-chain.md) | phonon-chain | to be checked | drafted (also phonon-polarisations, phonon-diatomic) |

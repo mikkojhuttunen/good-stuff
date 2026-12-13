@@ -11,3 +11,5 @@ The course materials themselves live in the private `Course-materials` repositor
 | `FYS-501-Laser-physics/` | Laser physics | `FYS-501_Laser-Physics-new-booklet`, `FYS_501_LaserPhysics_2025_lecture_notes` |
 
 Start a new idea from [`_idea-template.md`](_idea-template.md).
+
+Topics that are not one course (music, kinematics, statistical and nuclear physics, waves) are in [`../themes/`](../themes/). Scenes are shared by all folders and live in [`../animations/scenes/`](../animations/scenes/).

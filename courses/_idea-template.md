@@ -1,6 +1,6 @@
 # <Short idea title>
 
-- **Course:** FYS-xxx
+- **Course or theme:** FYS-xxx, or a theme folder name
 - **Status:** seed | drafted | specified | rendered | in use
 - **Date:** YYYY-MM-DD
 

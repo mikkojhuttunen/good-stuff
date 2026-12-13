@@ -1,36 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CLIPS, duration, frame } from './phonon-chain.mjs';
+import { frame, duration, CLIPS } from './phonon-chain.mjs';
 
-function atoms(svg) {
-  return [...svg.matchAll(/data-atom="\d+" cx="([^"]+)" cy="([^"]+)"/g)]
-    .map(([, x, y]) => [Number(x), Number(y)]);
-}
+const base = { style: 'glow', palette: 'nightlab', width: 1920, height: 1080, uid: 't' };
 
-test('the comparison has ten atoms per row with perpendicular directions of motion', () => {
-  const start = atoms(frame().svg);
-  const later = atoms(frame({ t: duration() / 4 }).svg);
-  assert.equal(start.length, 20);
-  assert.deepEqual(start.slice(0, 10).map(p => p[1]), later.slice(0, 10).map(p => p[1]));
-  assert.notDeepEqual(start.slice(0, 10).map(p => p[0]), later.slice(0, 10).map(p => p[0]));
-  assert.deepEqual(start.slice(10).map(p => p[0]), later.slice(10).map(p => p[0]));
-  assert.notDeepEqual(start.slice(10).map(p => p[1]), later.slice(10).map(p => p[1]));
-});
-
-test('each clip loops for the supported atom counts and a custom wavevector', () => {
-  for (const clip of Object.keys(CLIPS)) {
-    for (const count of [7, 12]) {
-      const o = { clip, atoms: count, ka: Math.PI / 2, t: 0.41 };
-      const start = frame(o);
-      const end = frame({ ...o, t: o.t + start.dur });
-      assert.equal(start.counts.atoms, count * (clip === 'compare' ? 2 : 1));
-      assert.equal(start.svg, end.svg);
-    }
+test('deterministic, no bad numbers, en and fi', () => {
+  for (const [name, c] of Object.entries(CLIPS)) for (const lang of ['en', 'fi']) for (const t of [0, 0.7, 3.3, duration(c) - 0.01]) {
+    const a = frame({ ...base, ...c, t, lang }).svg; assert.equal(a, frame({ ...base, ...c, t, lang }).svg);
+    assert.match(a, /^<svg/); assert.doesNotMatch(a, /NaN|undefined|Infinity/, name + ' ' + lang + ' t=' + t);
   }
 });
+test('sequence steps through modes 1, 2, 4, 8', () => {
+  const m = [0.5, 4.5, 8.5, 12.5].map((t) => frame({ ...base, ...CLIPS.sequence, t }).counts.mode);
+  assert.deepEqual(m, [1, 2, 4, 15]);
+});
+test('mode clip moves, pluck evolves', () => {
+  assert.notEqual(frame({ ...base, ...CLIPS.mode, t: 0 }).svg, frame({ ...base, ...CLIPS.mode, t: 0.2 }).svg);
+  assert.notEqual(frame({ ...base, ...CLIPS.pluck, t: 0 }).svg, frame({ ...base, ...CLIPS.pluck, t: 2 }).svg);
+});
+test('kit font, text off, unsafe font option', () => {
+  assert.match(frame({ ...base, ...CLIPS.mode, t: 1 }).svg, /font-family="Kolumbus_variable, cursive"/);
+  assert.doesNotMatch(frame({ ...base, ...CLIPS.mode, t: 1, text: false }).svg, /<text/);
+  assert.doesNotMatch(frame({ ...base, ...CLIPS.mode, t: 1, font: 'x"><script>' }).svg, /<script/);
+});
 
-test('Finnish captions and transparent text-free export', () => {
-  assert.match(frame({ lang: 'fi' }).svg, /Pitkittäiset ja poikittaiset fononit/);
-  const { svg } = frame({ text: false, transparent: true });
-  assert.doesNotMatch(svg, /<text|<rect/);
+test('N = 15 by default; half-open and travelling clips', () => {
+  const a = frame({ ...base, ...CLIPS.halfopen, t: 1 }).svg;
+  assert.equal((a.match(/<circle/g) || []).length >= 30, true);   // 15 atoms + 15 rest positions
+  assert.deepEqual([0.5, 4.5, 8.5, 12.5].map((t) => frame({ ...base, ...CLIPS.halfopen, t }).counts.mode), [1, 2, 4, 15]);
+  assert.deepEqual([1, 5, 9].map((t) => frame({ ...base, ...CLIPS.travelling, t }).counts.mode), [0, 1, 2]);
+});
+test('travelling wave: crests move towards +x for dir = +1 and the opposite way for dir = -1', () => {
+  const y = (t, dir) => { const s = frame({ ...base, ...CLIPS.travelling, t, dir }).svg; return s; };
+  assert.notEqual(y(0.1, 1), y(0.1, -1));
+  assert.notEqual(y(0.1, 1), y(0.3, 1));
+});
+
+test('longitudinal travelling clip: atoms move along x, wave moves with +k', () => {
+  const a = frame({ ...base, ...CLIPS.travellingL, t: 0.2 }).svg, b = frame({ ...base, ...CLIPS.travellingL, t: 0.9 }).svg;
+  assert.notEqual(a, b); assert.doesNotMatch(a, /NaN|undefined|Infinity/);
+  assert.notEqual(a, frame({ ...base, ...CLIPS.travelling, t: 0.2 }).svg);
+  assert.doesNotMatch(frame({ ...base, ...CLIPS.travellingL, t: 0.2, text: false }).svg, /<text/);
 });

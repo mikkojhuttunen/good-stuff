@@ -148,11 +148,11 @@ export function frame(opts = {}) {
     const r = hgPanel(o, P, st, tf, k, o.m, front);
     body.push(r.svg); counts.rays = 36; counts.parts = 1; lines = o.labels || T.hg(o);
   } else if (o.clip === 'hg-compare') {
-    const S2 = 112 * k;
+    const S2 = 88 * k;
     [0, 1, 2].forEach((m, i) => {
-      const y0 = (440 + 220 * i) * k, tf2 = ([x, y]) => [700 * k + S2 * x, y0 - S2 * y], f = Math.max(0, o.speed * (t - 0.4 - 0.5 * i));
+      const y0 = (410 + 250 * i) * k, tf2 = ([x, y]) => [960 * k + S2 * x, y0 - S2 * y], f = Math.max(0, o.speed * (t - 0.4 - 0.5 * i));
       body.push(hgPanel(o, P, st, tf2, k * 0.7, m, f).svg);
-      if (o.text) body.push(label(P, o, 130 * k, y0 + 12 * k, 'HG' + m, 40));
+      if (o.text) body.push(label(P, o, 390 * k, y0 + 12 * k, 'HG' + m, 40));
     });
     counts.rays = 108; counts.parts = 3; lines = o.labels || T.compare();
   } else {   // splitter

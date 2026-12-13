@@ -1,116 +1,88 @@
-import { BASE, label, palette, poly, r1, style, svgDoc, words } from '../../engine/core.mjs';
-import { travelling } from '../../engine/physics/waves.mjs';
+// phonon-chain: a chain of N masses and springs (default N = 15), transverse displacement, course-style atoms and springs.
+// Clips: mode (one normal mode, fixed both ends, param n), sequence (n = 1, 2, 4, N), pluck (one mass displaced, all modes),
+//        halfopen (fixed left end, free right end; sequence of modes), travelling (a wave moving in +k, or -k with dir = -1).
+// frame(opts) -> { svg, counts, box, dur }; deterministic. Options: n, N, dir (+1 or -1), style, palette, text, lang, labels, transparent, font.
+// Physics: engine/physics/ode.mjs (fixed-fixed chain), engine/physics/lattice.mjs (fixed-free chain, dispersion).
+// Visual frequencies are scaled so the fastest mode of a clip runs at FMAX Hz. Look: engine/atoms.mjs (SSP course atoms and springs).
+
+import { r1, palette, style, svgDoc, words, label, glowDot } from '../../engine/core.mjs';
+import { plot, curve } from '../../engine/plot.mjs';
+import { ballDefs, chainRow, ATOM_RED } from '../../engine/atoms.mjs';
+import { chainModeShape, chainModeOmega, chain, integrate, at } from '../../engine/physics/ode.mjs';
+import { fixedFreeShape, fixedFreeOmega, monoOmega } from '../../engine/physics/lattice.mjs';
 
 export const DEFAULTS = {
-  ...BASE, clip: 'compare', style: 'plain', palette: 'slide', uid: 'phonon', atoms: 10, ka: Math.PI / 3,
+  clip: 'mode', t: 0, style: 'glow', palette: 'nightlab', font: 'Kolumbus', text: true, lang: 'en', labels: null,
+  transparent: false, width: 1920, height: 1080, uid: 'pc', n: 2, N: 15, dir: 1, pol: 'T',
 };
-export const CLIPS = {
-  compare: { clip: 'compare' },
-  longitudinal: { clip: 'longitudinal' },
-  transverse: { clip: 'transverse' },
+const KT = 1, KL = 2, FMAX = 1.7, SEG = 4, KFRAC = [0.2, 0.5, 0.9];   // Hz of the fastest mode; seconds per segment; wave numbers (units of pi/a) of the travelling clip
+const TXT = {
+  en: { mode: () => ['Normal modes of a chain of masses', 'Every mode oscillates at its own frequency'], sequence: () => ['Normal modes of a chain of masses', 'Higher modes: shorter wavelength, higher frequency'],
+        pluck: () => ['Plucking one mass excites all the modes', 'The sum of the modes spreads along the chain'], halfopen: () => ['A chain fixed at one end and free at the other', 'The free end is an antinode: wavelengths are 4L/(2n−1)'],
+        travelling: (pol) => pol === 'L' ? ['A longitudinal phonon travelling in the +k direction', 'The atoms move along the chain: compressions and rarefactions travel'] : ['A transverse phonon travelling in the +k direction', 'The wave crests move with the phase velocity'] },
+  fi: { mode: () => ['Massaketjun ominaismuodot', 'Jokainen muoto värähtelee omalla taajuudellaan'], sequence: () => ['Massaketjun ominaismuodot', 'Korkeammat muodot: lyhyempi aallonpituus, korkeampi taajuus'],
+        pluck: () => ['Yhden massan nykäisy herättää kaikki muodot', 'Muotojen summa leviää ketjussa'], halfopen: () => ['Ketju kiinnitetty toisesta päästä, vapaa toisesta', 'Vapaa pää on värähtelyn maksimi: aallonpituudet 4L/(2n−1)'],
+        travelling: (pol) => pol === 'L' ? ['Pitkittäinen fononi etenee +k-suuntaan', 'Atomit liikkuvat ketjun suunnassa: tihentymät ja harventumat etenevät'] : ['Poikittainen fononi etenee +k-suuntaan', 'Aallon harjat etenevät vaihenopeudella'] },
 };
+export const CLIPS = { mode: { clip: 'mode', n: 2 }, sequence: { clip: 'sequence' }, pluck: { clip: 'pluck' }, halfopen: { clip: 'halfopen' }, travelling: { clip: 'travelling' }, travellingL: { clip: 'travelling', pol: 'L' } };
+export function duration(o) { o = { ...DEFAULTS, ...o }; return { sequence: 4 * SEG, halfopen: 4 * SEG, pluck: 10, travelling: 3 * SEG }[o.clip] || 8; }
 
-const captions = {
-  en: {
-    title: 'Longitudinal and transverse phonons',
-    subtitle: 'Atomic displacement and the direction of propagation',
-    longitudinal: 'Longitudinal  ·  displacement ∥ k',
-    transverse: 'Transverse  ·  displacement ⟂ k',
-    key: 'Faint circles show equilibrium sites. Motion is slowed and exaggerated.',
-  },
-  fi: {
-    title: 'Pitkittäiset ja poikittaiset fononit',
-    subtitle: 'Atomien siirtymä ja aallon etenemissuunta',
-    longitudinal: 'Pitkittäinen  ·  siirtymä ∥ k',
-    transverse: 'Poikittainen  ·  siirtymä ⟂ k',
-    key: 'Himmeät ympyrät näyttävät tasapainoasemat. Liike on hidastettu ja liioiteltu.',
-  },
-};
-
-// Nearest-neighbor harmonic model in lattice units (a = 1).
-// sqrt(K/M) is set to 1.2 in screen-time units for both effective polarizations.
-function wave(ka) {
-  const k = Number.isFinite(ka) ? Math.min(Math.PI, Math.max(Math.PI / 6, ka)) : DEFAULTS.ka;
-  return { k, w: 2.4 * Math.sin(k / 2) };
+const cache = new Map();
+function plucked(N) {
+  if (!cache.has(N)) {
+    const s = (2 * Math.PI * FMAX) / chainModeOmega(N, N), y0 = new Array(2 * N).fill(0); y0[Math.floor(N / 2)] = 1;   // model time = clip time * s
+    cache.set(N, { sol: integrate(chain({ N, k: 1, m: 1 }), y0, { tEnd: 10 * s, dt: 0.01 }), s });
+  }
+  return cache.get(N);
 }
-
-export function duration(opts = {}) {
-  return 2 * Math.PI / wave(opts.ka ?? DEFAULTS.ka).w;
-}
-
-function arrow(from, to, color, scale) {
-  const dx = to[0] - from[0], dy = to[1] - from[1], length = Math.hypot(dx, dy);
-  if (length < 2 * scale) return '';
-  const ux = dx / length, uy = dy / length, head = Math.min(14 * scale, length * 0.6);
-  const base = [to[0] - head * ux, to[1] - head * uy];
-  const tip = [to, [base[0] + head * uy / 2, base[1] - head * ux / 2],
-    [base[0] - head * uy / 2, base[1] + head * ux / 2]];
-  return '<path d="' + poly([from, base]) + '" stroke="' + color + '" stroke-width="' + r1(4 * scale) +
-    '" stroke-linecap="round"/><path d="' + poly(tip) + 'Z" fill="' + color + '"/>';
-}
-
-function spring(from, to, scale, color) {
-  const dx = to[0] - from[0], dy = to[1] - from[1], length = Math.hypot(dx, dy);
-  const ux = dx / length, uy = dy / length;
-  const lead = Math.min(length / 5, 23 * scale);
-  const coil = Array.from({ length: 49 }, (_, i) => {
-    const u = i / 48, along = lead + u * (length - 2 * lead);
-    const across = 8 * scale * Math.sin(12 * Math.PI * u);
-    return [from[0] + ux * along - uy * across, from[1] + uy * along + ux * across];
-  });
-  return '<path d="' + poly([from, ...coil, to]) + '" fill="none" stroke="' + color +
-    '" stroke-opacity=".65" stroke-width="' + r1(3 * scale) + '"/>';
-}
+const nth = (o) => [1, 2, 4, o.N][Math.min(3, Math.floor(o.t / SEG))];
+const num = (x, lang) => (lang === 'fi' ? x.replace('.', ',') : x);
 
 export function frame(opts = {}) {
-  const o = { ...DEFAULTS, ...opts };
-  const n = Math.round(Number.isFinite(o.atoms) ? Math.min(12, Math.max(7, o.atoms)) : DEFAULTS.atoms);
-  const P = palette(o.palette), st = style(o), T = captions[o.lang] || captions.en;
-  const scale = Math.min(o.width / 1920, o.height / 1080);
-  const x = (o.width - 1440 * scale) / 2, spacing = 1440 * scale / (n - 1);
-  const polarizations = o.clip === 'longitudinal' || o.clip === 'transverse' ? [o.clip] : ['longitudinal', 'transverse'];
-  const gradient = String(o.uid).replace(/[^a-zA-Z0-9_-]/g, '') + '-atom';
-  const body = ['<defs><radialGradient id="' + gradient + '" cx="32%" cy="27%" r="74%">' +
-    '<stop stop-color="' + P.ground + '"/><stop offset=".44" stop-color="' + P.accent +
-    '"/><stop offset="1" stop-color="' + P.ink + '"/></radialGradient></defs>'];
-  const mode = wave(o.ka);
-  const amplitude = Math.min(0.23 * spacing, 48 * scale);
-  const displacements = Array.from({ length: n }, (_, i) => travelling({ ...mode, A: amplitude }, i, o.t));
-  const radius = 19 * scale;
-
-  for (const [row, polarization] of polarizations.entries()) {
-    const longitudinal = polarization === 'longitudinal';
-    const y = o.height * (polarizations.length === 1 ? .55 : .41 + row * .38);
-    const sites = displacements.map((_, i) => [x + i * spacing, y]);
-    const atoms = sites.map(([sx, sy], i) => longitudinal ? [sx + displacements[i], sy] : [sx, sy - displacements[i]]);
-    body.push('<g data-polarization="' + polarization + '">');
-    if (polarizations.length > 1) body.push(label(P, o, x, y - 123 * scale, T[polarization], 36, P.ink));
-    const guideY = y - 118 * scale, guideX = x + 1440 * scale;
-    body.push(arrow([guideX - 153 * scale, guideY], [guideX - 20 * scale, guideY], P.main, scale));
-    body.push(label(P, o, guideX, guideY + 10 * scale, 'k', 34, P.main));
-    for (const [sx, sy] of sites) {
-      body.push('<circle cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + r1(radius) +
-        '" fill="none" stroke="' + P.ink + '" stroke-opacity=".3" stroke-width="' + r1(4 * scale) + '"/>');
-    }
-    for (let i = 1; i < atoms.length; i++) body.push(spring(atoms[i - 1], atoms[i], scale, P.ink));
-    for (const [i, [ax, ay]] of atoms.entries()) {
-      if (st.glow) body.push('<circle cx="' + r1(ax) + '" cy="' + r1(ay) + '" r="' + r1(2 * radius) +
-        '" fill="' + P.accent + '" opacity=".16"/>');
-      body.push('<circle data-atom="' + i + '" cx="' + r1(ax) + '" cy="' + r1(ay) + '" r="' + r1(radius) +
-        '" fill="url(#' + gradient + ')" stroke="' + P.ink + '" stroke-width="' + r1(1.6 * scale) + '"/>');
-      const offset = longitudinal ? [0, -57 * scale] : [34 * scale, 0];
-      body.push(arrow([sites[i][0] + offset[0], y + offset[1]], [ax + offset[0], ay + offset[1]], P.accent, scale));
-    }
-    body.push('</g>');
+  const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
+  const N = o.N, trav0 = o.clip === 'travelling', dx = ((trav0 ? 1500 : 1100) * k) / (N + 1), x0 = (trav0 ? 190 : 410) * k + dx, yc = 400 * k, amp = 120 * k, rr = Math.min(18 * k, dx * 0.24), x = (j) => x0 + j * dx;
+  const half = o.clip === 'halfopen', trav = o.clip === 'travelling';
+  const L = trav && o.pol === 'L', Kpol = L ? KL : KT;
+  let n = o.n, kappa = 0, u;
+  if (o.clip === 'sequence' || half) n = nth(o);
+  if (trav) {
+    kappa = KFRAC[Math.min(2, Math.floor(o.t / SEG))] * Math.PI;
+    const sg = Math.sign(o.dir || 1), fv = (FMAX * monoOmega(kappa, Kpol)) / (2 * Math.sqrt(KL)), wt = 2 * Math.PI * fv * (o.t % SEG);   // same time scale for both polarisations
+    u = Array.from({ length: N }, (_, j) => 0.5 * Math.cos(sg * kappa * j - wt));   // cos(sg k x - w t): crests move towards sg * (+x)
+  } else if (o.clip === 'pluck') {
+    const { sol, s } = plucked(N), y = at(sol, o.t * s); u = Array.from({ length: N }, (_, i) => y[i] * 0.85);
+  } else if (half) {
+    const w = fixedFreeOmega(N, n), wmax = fixedFreeOmega(N, N), tl = o.t % SEG; u = fixedFreeShape(N, n).map((v) => v * Math.cos(2 * Math.PI * ((FMAX * w) / wmax) * tl));
+  } else {
+    const tl = o.clip === 'sequence' ? o.t % SEG : o.t; u = chainModeShape(N, n).map((v) => v * Math.cos(2 * Math.PI * ((FMAX * chainModeOmega(N, n)) / chainModeOmega(N, N)) * tl));
   }
-
-  const title = polarizations.length === 1 ? T[polarizations[0]] : T.title;
-  body.push(words(P, o, o.labels || [title, T.subtitle]));
-  body.push(label(P, o, x, o.height * .95, T.key, 29, P.ink));
-  return {
-    svg: svgDoc(P, o, body.join(''), title),
-    counts: { atoms: n * polarizations.length, rows: polarizations.length },
-    box: [0, 0, o.width, o.height],
-    dur: duration(o),
-  };
+  body.push(ballDefs([ATOM_RED]));
+  const ampL = L ? Math.min(40 * k, (0.45 * (dx - 2 * rr)) / (2 * Math.sin(kappa / 2))) / 0.5 : 0;   // longitudinal: neighbours must not touch; u has amplitude 0.5
+  const rest = Array.from({ length: N }, (_, j) => [x(j), yc]), pts = u.map((v, j) => (L ? [x(j) + ampL * v, yc] : [x(j), yc - amp * v]));
+  const end = (side) => (trav ? { kind: 'open', x: side < 0 ? x(0) - dx : x(N - 1) + dx, y: yc } : side < 0 ? { kind: 'wall', x: x(0) - dx, y: yc } : half ? { kind: 'free' } : { kind: 'wall', x: x(N - 1) + dx, y: yc });
+  body.push(chainRow(P, { pts, rest, bases: ATOM_RED, radii: rr, left: end(-1), right: end(1), guides: L ? '' : 'vertical', k, loops: 3, amp: Math.min(8, dx * 0.11 / k) }));
+  if (L) {   // displacement profile u(x) of the atoms, drawn below the chain: the wave is along x, so a graph shows it clearly
+    const py = yc + 130 * k, ph = 38 * k, prof = u.map((v, j) => [x(j), py - ph * 2 * v]);
+    body.push('<path d="M' + r1(x(0) - dx) + ' ' + r1(py) + ' H' + r1(x(N - 1) + dx) + '" stroke="' + P.ink + '" stroke-opacity=".2" stroke-width="' + r1(2 * k) + '"/>', curve(prof, (q) => q, P.main, 4, k));
+    for (const q of prof) body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(5 * k) + '" fill="' + P.main + '"/>');
+    if (o.text) body.push(label(P, o, x(0) - dx, py - 62 * k, o.lang === 'fi' ? 'poikkeama' : 'displacement', 30, P.ink));
+  }
+  // dispersion
+  const full = trav, xl = full ? [-Math.PI, Math.PI] : [0, Math.PI];
+  const pl = plot(P, o, { x: 640 * k, y: 640 * k, w: 640 * k, h: 280 * k, xlim: xl, ylim: [0, 2.2 * (trav ? Math.sqrt(Kpol) : 1)], xlabel: o.lang === 'fi' ? 'aaltoluku' : 'wave number', ylabel: o.lang === 'fi' ? 'kulmataajuus' : 'frequency', k, ticks: { x: full ? [[-Math.PI, '−π/a'], [0, '0'], [Math.PI, 'π/a']] : [[0, '0'], [Math.PI, 'π/a']], y: [] } });
+  body.push(pl.axes, curve(Array.from({ length: 121 }, (_, i) => { const q = xl[0] + ((xl[1] - xl[0]) * i) / 120; return [q, monoOmega(q, trav ? Kpol : 1)]; }), pl.tf, P.accent, 4, k));
+  if (trav) body.push(glowDot(st, P, ...pl.tf([kappa * Math.sign(o.dir || 1), monoOmega(kappa, Kpol)]), 11 * k, P.extra));
+  else {
+    const kk = half ? (j) => ((2 * j - 1) * Math.PI) / (2 * N + 1) : (j) => (Math.PI * j) / (N + 1), ww = half ? (j) => fixedFreeOmega(N, j) : (j) => chainModeOmega(N, j);
+    for (let j = 1; j <= N; j++) { const q = pl.tf([kk(j), ww(j)]); body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(5 * k) + '" fill="' + P.ink + '" fill-opacity=".4"/>'); }
+    if (o.clip !== 'pluck') body.push(glowDot(st, P, ...pl.tf([kk(n), ww(n)]), 11 * k, P.extra));
+  }
+  if (trav) {   // +k arrow above the chain
+    const ax = 700 * k, ay = 250 * k, sg = Math.sign(o.dir || 1), x1 = ax, x2 = ax + 240 * k * sg;
+    body.push('<path d="M' + r1(x1) + ' ' + r1(ay) + ' H' + r1(x2) + ' M' + r1(x2 - 22 * k * sg) + ' ' + r1(ay - 14 * k) + ' L' + r1(x2) + ' ' + r1(ay) + ' L' + r1(x2 - 22 * k * sg) + ' ' + r1(ay + 14 * k) + '" fill="none" stroke="' + P.accent + '" stroke-width="' + r1(5 * k) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+    if (o.text) body.push(label(P, o, x2 + 30 * k * sg - (sg < 0 ? 90 * k : 0), ay + 16 * k, (sg > 0 ? '+k' : '−k'), 50, P.accent));
+  }
+  if (o.text && o.clip !== 'pluck') body.push(label(P, o, 1360 * k, 800 * k, trav ? 'k = ' + num((KFRAC[Math.min(2, Math.floor(o.t / SEG))]).toFixed(2), o.lang) + ' π/a' : (o.lang === 'fi' ? 'muoto n = ' : 'mode n = ') + n, 52, P.extra));
+  counts.mode = trav ? Math.min(2, Math.floor(o.t / SEG)) : n;
+  return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip](o.pol)), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
