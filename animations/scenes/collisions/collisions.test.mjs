@@ -30,3 +30,31 @@ test('same approach, different outcomes at contact in both languages', () => {
     assert.deepEqual(rows(t).map(r => [r.momentum, r.kinetic]), [[2, 2], [2, 1]]);
   }
 });
+
+test('unequal masses swap roles, with the same loss at either impact', () => {
+  const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-10, x + ' vs ' + y);
+  for (const ratio of [2, 10, 100]) {
+    const c = CLIPS['mass' + ratio];
+    assert.equal(duration(c), 18);
+    assert.deepEqual(frame(c), frame({ ...c, t: 18 }));
+    for (const [impact, a, b] of [[3.6, 1, ratio], [12.6, ratio, 1]]) {
+      const at = t => frame({ ...c, t }).counts.rows;
+      assert.deepEqual(at(impact - 0.04)[0].v, [2, 0]);
+      for (const t of [impact, impact + 2]) {
+        const [elastic, stuck] = at(t);
+        const cm = 2 * a / (a + b);
+        // In the centre-of-mass frame both elastic velocities reverse.
+        close(elastic.v[0] - cm, -(2 - cm));
+        close(elastic.v[1] - cm, cm);
+        for (const v of stuck.v) close(v, cm);
+        for (const row of [elastic, stuck]) close(row.momentum, 2 * a);
+        close(elastic.kinetic, 2 * a);
+        close(elastic.kinetic - stuck.kinetic, 2 * a * b / (a + b));
+      }
+      assert.match(frame({ ...c, t: impact, lang: 'fi' }).svg, new RegExp('Punainen ' + a + ' kg, sininen ' + b + ' kg'));
+      assert.doesNotMatch(frame({ ...c, t: impact, text: false }).svg, /<text/);
+    }
+  }
+  assert.match(frame({ clip: 'mass100', lang: 'fi', t: 5 }).svg, /-1,96 m\/s/);
+  assert.match(frame({ clip: 'mass100', t: 14 }).svg, /3\.96 m\/s/);
+});

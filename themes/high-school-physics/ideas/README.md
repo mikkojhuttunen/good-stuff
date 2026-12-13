@@ -4,7 +4,7 @@ Each video opens with a comparison. Pause before the outcome, ask the question, 
 
 | Order | Video | Prediction and visual test | Status |
 |---|---|---|---|
-| 1 | [Elastic and inelastic collisions](collisions.md) | Which pair keeps its kinetic energy? Compare equal masses that bounce or stick. | drafted (`collisions`) |
+| 1 | [Elastic and inelastic collisions](collisions.md) | Which pair keeps its kinetic energy? Compare equal masses, then swap the moving and stationary masses at ratios 2, 10 and 100. | drafted (`collisions`) |
 | 2 | Throw straight up | Does acceleration vanish at the top? Follow velocity and gravity arrows through the turn. | seed |
 | 3 | Throw sideways | Which lands first? Release one ball and launch another horizontally from the same height without air resistance. | seed |
 | 4 | Launch at an angle | Can two angles give the same range? Overlay complementary launches on level ground in vacuum. | seed |
