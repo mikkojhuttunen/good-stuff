@@ -5,9 +5,9 @@ Each video opens with a comparison. Pause before the outcome, ask the question, 
 | Order | Video | Prediction and visual test | Status |
 |---|---|---|---|
 | 1 | [Elastic and inelastic collisions](collisions.md) | Which pair keeps its kinetic energy? Compare equal masses, then swap the moving and stationary masses at ratios 2, 10 and 100. | drafted (`collisions`) |
-| 2 | Throw straight up | Does acceleration vanish at the top? Follow velocity and gravity arrows through the turn. | seed |
-| 3 | Throw sideways | Which lands first? Release one ball and launch another horizontally from the same height without air resistance. | seed |
-| 4 | Launch at an angle | Can two angles give the same range? Overlay complementary launches on level ground in vacuum. | seed |
+| 2 | [Throw straight up](throws.md) | Does acceleration vanish at the top? Follow velocity and gravity arrows through the turn. | drafted (`throws`, clip `up`) |
+| 3 | [Throw sideways](throws.md) | Which lands first? Release one ball and launch another horizontally from the same height without air resistance. | drafted (`throws`, clip `sideways`) |
+| 4 | [Launch at an angle](throws.md) | Can two angles give the same range? Overlay complementary launches on level ground in vacuum. | drafted (`throws`, clips `angle` and `maxrange`) |
 | 5 | Forces and motion | What happens when the push ends? Compare a frictionless track with a rough one. | seed |
 | 6 | Energy on a ramp | Does path shape change the final speed? Slide identical blocks through the same vertical drop without friction. | seed |
 | 7 | Charge and distance | What happens when separation doubles? Compare equal and opposite force arrows as charges move apart and change sign. | seed |
