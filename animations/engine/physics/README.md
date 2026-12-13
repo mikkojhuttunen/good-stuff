@@ -11,7 +11,7 @@ Small pure modules that scenes call for the physics, so a scene only draws. Depe
 | `optics/` | See below |
 | `ode.mjs` | RK4 and velocity-Verlet steps, `integrate` + `at` (precompute once, read any `t`), damped and driven oscillator with closed forms, pendulum, chain of coupled masses with normal modes |
 | `stochastic.mjs` | seeded rng (mulberry32), normal, exponential and Poisson samples, 1D and 2D random walkers, histogram, Gaussian pdf |
-| `decay.mjs` | decay law, half-life, seeded decay times, Bateman chains and rate equations for `ode.integrate` |
+| `decay.mjs` | decay law, half-life, seeded decay times, Bateman chains and rate equations for `ode.integrate`; the Rn-222 chain (`RADON_CHAIN`, `radonLambdas`), activities and single-atom jump times (`jumpTimes`, `stageAt`), tested against Runge-Kutta in `decay-chain.test.mjs` |
 | `lattice.mjs` | fixed-free chain modes, monatomic and diatomic dispersion with acoustic and optical branches and their amplitudes, 2D square lattice (dynamical matrix, longitudinal and transverse branches) |
 | `diffraction.mjs` | Fraunhofer diffraction: sinc, single slit, double slit, grating, minima, fringe spacing, circular aperture (Bessel J1, Airy pattern, Rayleigh), and numeric far-field integrals for testing |
 

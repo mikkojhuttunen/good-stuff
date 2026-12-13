@@ -25,7 +25,7 @@ Demo set (about nine clips, a day or two of work):
 | Music | `string-modes` (harmonics) | built, needs the checks above |
 | Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `phonon-2d` (2D square lattice: horizontal, vertical, oblique) | built, needs the checks above |
 | Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | built (clips diffusion, histogram) |
-| Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life | built (clips decay, chain) |
+| Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life; `radon-chain`: the Rn-222 chain with real half-lives (secular equilibrium, single-atom lifelines) | built (clips decay, chain; equilibrium, lifelines) |
 
 Exit criteria for the gate: the owner has seen each demo rendered, has used at least one in a real talk or test deck, and has said in one sentence what to change in the look. Changes to the engine, the palettes or the layout go in first (`DECISIONS.md`), then scale up. Record the decision in `DECISIONS.md` under "Fixed".
 
@@ -55,7 +55,8 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 - Modules: `stochastic.mjs` (seeded sampling, `rng` from `core.mjs`), `ising.mjs`, `gas.mjs`. Every stochastic scene is seeded so renders repeat.
 
 ### Nuclear physics
-- Next: radioactive decay (random and exponential, decay chains with Bateman equations), binding energy per nucleon (semi-empirical mass formula, no data tables to avoid licence questions), alpha decay as tunnelling, Rutherford scattering (uses `mechanics.simulate`), nuclear shell model levels, fission and chain reaction (branching process), detector counting statistics (Poisson).
+- Done: radioactive decay (`decay`) and the radon chain with secular equilibrium (`radon-chain`).
+- Next: binding energy per nucleon (semi-empirical mass formula, no data tables to avoid licence questions), alpha decay as tunnelling, Rutherford scattering (uses `mechanics.simulate`), nuclear shell model levels, fission and chain reaction (branching process), detector counting statistics (Poisson).
 - Modules: `decay.mjs` (shared with lasers), `scattering.mjs`, `nuclear.mjs` (formulas only).
 
 ### Music
