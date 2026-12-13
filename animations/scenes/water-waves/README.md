@@ -1,6 +1,6 @@
 # Water waves
 
-Three clips for high-school physics, in viewing order. Use the frame exporter with `--clips speed,limit,tsunami --lang fi --palette bench --style plain --fps 25`. English is the default. Standard text, kit font, transparency and size options apply.
+Five clips for high-school physics, in viewing order. Use the frame exporter with `--clips speed,limit,tsunami,volume,runup --lang fi --palette bench --style plain --fps 25`. English is the default. Standard text, kit font, transparency and size options apply.
 
 * **speed** holds depth at 10 m and compares three wavelengths. The red curve is the phase speed of a small surface gravity wave in still water, c² = (gλ/2π) tanh(2πh/λ). The orange dot locates each example. Watch the crest spacing and speed.
 * **limit** fixes wavelength at 100 m. As 2πh/λ becomes small, tanh(x) approaches x and c approaches √(gh). Compare the blue long-wave estimate with the red curve. The percentage is the overestimate relative to the full phase speed.
@@ -15,3 +15,14 @@ The first two clips each show three independent four-second trials, separated by
 The 14 s tsunami clip follows a hypothetical 2 m Gaussian bed uplift (34 km standard deviation, 120 s half-cosine rise). The bed rises over the first two video seconds. The clock then advances six simulated minutes per second, stopping at 4000 s. The orange marker tracks the highest point on the right half of the disturbance. Its readout gives the local long-wave speed at that depth, even during uplift when the crest is still forming.
 
 `engine/physics/water.mjs` evolves the surface η and depth-integrated flux q with η_t = −q_x + bed_t and q_t = −ghη_x on a staggered 500 m grid with 2 s steps. The undisturbed depth falls linearly from 4000 m to 100 m between 160 and 410 km from the source. Horizontal and vertical scales differ. The bed profile, bed uplift and surface elevation each use a separate vertical scale. The displayed section runs from −240 to 600 km. No coastal reflection or inundation is modelled.
+
+## From a crest to a flooded beach
+
+Two follow-up clips use the same illustrative incident wave. This is a separate example from the offshore uplift calculation. Take a strip one metre wide parallel to a straight shoreline. No water enters or leaves through its sides.
+
+* **volume** sweeps across one positive raised cosine lobe, 6 km long and 1 m high. The mean elevation over the lobe is 0.5 m. Integrating above still water gives 3000 m³ per metre of coast, or 3 million litres. The moving boundary measures area. It does not follow a parcel of water.
+* **runup** zooms in on the beach. The dashed line marks the original shoreline. The orange region shows water on formerly dry ground. The sea readout sums signed changes from still water over the entire seaward domain, including the part outside the picture. The two volumes add to the incident excess, subject to display rounding. The land readout is the time integral of signed flux across the old shoreline. Backflow reduces it.
+
+The nonlinear, depth-averaged model starts with a right-going simple wave centred 5 km offshore in 10 m of water. A plane beach rises 1 m per 200 m starting 2 km offshore. The finite volume solver uses Rusanov fluxes and hydrostatic reconstruction on a 4 m grid with 0.125 s steps. Closed ends, no infiltration, bottom friction, buildings or lateral spreading. Vertical distances are exaggerated. Neither the peak flooded volume nor the pulse size is a measured average or a site forecast.
+
+The 12 s volume sweep and 17 s beach clip use the same palette and labels as the offshore view. The beach window spans 1000 m seaward and 800 m inland. The model runs from minute 5 to 16 on screen, pausing at peak storage (626 s). The front marker uses 1 cm depth as its cutoff. Volume includes even thinner layers. The 4 m calculation gives about 674 m³ on land per metre of coast, compared with about 679 m³ on a 2 m grid. That comparison checks numerical resolution only.

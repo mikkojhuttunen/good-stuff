@@ -1,15 +1,32 @@
 import { palette, style, svgDoc, words, label, glowDot } from '../../engine/core.mjs';
 import { plot, curve, poly } from '../../engine/plot.mjs';
-import { offshore, phaseSpeed, longSpeed, propagate } from '../../engine/physics/water.mjs';
+import { offshore, phaseSpeed, longSpeed, beachRun, pulseArea, pulseHeight, pulseLength } from '../../engine/physics/water.mjs';
 
 export const DEFAULTS = {
   clip: 'speed', t: 0, style: 'plain', palette: 'bench', font: 'Kolumbus', text: true,
   lang: 'en', labels: null, transparent: false, width: 1920, height: 1080, uid: 'water',
 };
-export const CLIPS = { speed: { clip: 'speed' }, limit: { clip: 'limit' }, tsunami: { clip: 'tsunami' } };
-export const duration = o => o?.clip === 'tsunami' ? 14 : 12;
+// The cached simulation is read-only. Samples are two model seconds apart.
+let beach;
+function beachAt(t) {
+  beach ??= beachRun();
+  const start = 150, end = 480, rate = 25;
+  const peak = beach.reduce((best, row, i) => row.land > beach[best].land ? i : best, 0);
+  const elapsed = Math.max(0, t - 0.6);
+  const pause = Math.min(2, Math.max(0, elapsed - (peak - start) / rate));
+  const index = Math.min(end, start + Math.round(rate * (elapsed - pause)));
+  return { index, peak, ...beach[index] };
+}
+
+export const CLIPS = { volume: { clip: 'volume' }, runup: { clip: 'runup' }, speed: { clip: 'speed' }, limit: { clip: 'limit' }, tsunami: { clip: 'tsunami' } };
+export const duration = o => o?.clip === 'runup' ? 17 : o?.clip === 'tsunami' ? 14 : 12;
 const TXT = {
   fi: {
+    volume: ['Kuinka paljon vettä aallossa on?', 'Mittaamme lisäveden metrin levyisellä kaistalla.'],
+    runup: ['Tsunami nousee rannalle', 'Vesimäärät yhtä rantametriä kohti.'],
+    length: 'Aallon leveys', height: 'Huipun korkeus', mean: 'Keskikorkeus', measured: 'Mitattu lisävesi',
+    stagesBeach: ['Aalto lähestyy', 'Vesi nousee maalle', 'Maalla on nyt eniten vettä', 'Vesi virtaa takaisin'],
+    land: 'Maalla', sea: 'Lisävesi meressä', sum: 'Yhteensä', shore: 'Alkuperäinen rantaviiva', time: 'Aika (min)',
     speed: ['Pinta-aallon nopeus', 'Syvyys pysyy samana. Seuraa aaltojen harjanteita.'],
     limit: ['Pitkien aaltojen approksimaatio', 'Aallonpituus pysyy samana. Mitä jos vesi madaltuu?'],
     tsunami: ['Tsunamin synty ja eteneminen', 'Merenpohjan nopea nousu nostaa vesipatsasta.'],
@@ -19,6 +36,11 @@ const TXT = {
     estimate: 'Arvio', error: 'Virhe', exact: 'Tarkka',
   },
   en: {
+    volume: ['How much water is in a wave?', 'Measure the excess in a strip one metre wide.'],
+    runup: ['A tsunami reaches the beach', 'Water volumes per metre of coastline.'],
+    length: 'Pulse length', height: 'Peak height', mean: 'Mean elevation', measured: 'Excess measured',
+    stagesBeach: ['The wave approaches', 'Water flows inland', 'Water volume on land peaks', 'Water flows back'],
+    land: 'On land', sea: 'Excess at sea', sum: 'Total', shore: 'Original shoreline', time: 'Time (min)',
     speed: ['Surface wave speed', 'Depth stays fixed. Follow the crests.'],
     limit: ['The long-wave approximation', 'Wavelength stays fixed. What if the water gets shallower?'],
     tsunami: ['How a tsunami forms and travels', 'Rapid seabed uplift raises the water column.'],
@@ -48,10 +70,58 @@ export function frame(opts = {}) {
     line([[x,y-14],[x+9,y-19],[x+20,y+4],[x+33,y-46],[x+w,y-46]], color, 3);
     write(x+42, y, s, 40, color);
   }
-  const sea = o.clip === 'tsunami', local = sea ? t : t % 4;
-  const opacity = Math.min(1, local * 3, ((sea ? dur : 4) - local) * 3);
+  const single = !['speed','limit'].includes(o.clip), local = single ? t : t % 4;
+  const opacity = Math.min(1, local * 3, ((single ? dur : 4) - local) * 3);
   body.push(`<g opacity="${opacity}">`);
-  if (!sea) {
+  const dashed = 'stroke-dasharray="8 9" opacity=".65"';
+  const litres = v => (Math.round(v)*1000).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' l';
+  const shade = (top,base) => body.push(`<path d="${poly([...top,...base.slice().reverse()].map(xy))}Z" fill="${P.extra}" opacity=".72"/>`);
+  if (o.clip === 'volume') {
+    const f = Math.max(0, Math.min(1, (t-1)/7)), area = pulseArea(f);
+    const top = u => [210+1500*u, 534-190*pulseHeight((u-0.5)*pulseLength)];
+    water(sample(300,top), [[210,610],[1710,610]]);
+    shade(sample(250,u => top(u*f)), [[210,534],[top(f)[0],534]]);
+    line([[210,534],[1710,534]], P.ink, 2, dashed);
+    line([top(f),[top(f)[0],534]], P.extra, 4);
+    dot(...top(f));
+    write(210,282,T.length + ' = 6000 m');
+    write(1060,282,T.height + ' = 1 m');
+    write(230,715,T.mean + ' = ' + fmt(0.5,1) + ' m',40,P.accent);
+    write(230,810,'6000 m x ' + fmt(0.5,1) + ' m x 1 m = 3000 m³',44);
+    write(230,940,T.measured,42);
+    write(940,940,litres(area),52,P.extra);
+    counts.area = area;
+  } else if (o.clip === 'runup') {
+    const { index, peak, sea, land, depth } = beachAt(t);
+    const x = m => 120 + (m+1000)*1680/1800, y = z => 460-42*z;
+    const points = Array.from(depth, (d,i) => {
+      const m = 4*i-998;
+      return [x(m),y(m/200+d)];
+    });
+    const edge = depth.findLastIndex(d => d > 0.01);
+    const end = points[edge][0], ground = m => [x(m),y(m/200)];
+    const toe = ground(edge*4-998);
+    water(points.slice(0,edge+1), [ground(-1000),toe]);
+    if (edge >= 250) shade([[x(0),points[250][1]], ...points.slice(250,edge+1)], [ground(0),toe]);
+    line([ground(-1000),ground(800)], P.ink, 4);
+    line([[120,y(0)],ground(0)], P.ink, 2, dashed);
+    line([[x(0),300],[x(0),655]],P.ink,3,dashed);
+    dot(end,points[edge][1]);
+    write(120,277,T.stagesBeach[index < 180 ? 0 : index < peak ? 1 : index === peak ? 2 : 3],41,P.accent);
+    write(1280,277,'t = ' + fmt(index/30,1) + ' min',38);
+    write(1080,620,T.shore,32);
+    write(140,535,T.exaggeration,28);
+    const pl = plot(P,o,{x:225*k,y:765*k,w:610*k,h:164*k,k,xlim:[5,16],ylim:[0,750],
+      xlabel:T.time, ylabel:T.land + ' (1000 l)',ticks:{x:[5,10,15].map(v=>[v,String(v)]),y:[0,300,600].map(v=>[v,String(v)])}});
+    body.push(pl.axes,curve(beach.slice(150,index+1).map((a,i)=>[5+i/30,a.land]),pl.tf,P.accent,4,k));
+    const marker = pl.tf([index/30,land]);
+    dot(marker[0]/k,marker[1]/k);
+    for (const [j,name,value,color] of [[0,T.sea,sea,P.accent],[1,T.land,land,P.extra],[2,T.sum,sea+land,P.ink]]) {
+      write(975,775+j*94,name,36,color);
+      write(1370,775+j*94,litres(value),40,color);
+    }
+    Object.assign(counts,{sea,land,seconds:index*2});
+  } else if (!single) {
     const limit = o.clip === 'limit', j = Math.floor(t / 4);
     const h = limit ? [20, 5, 1][j] : 10, L = limit ? 100 : [15, 40, 100][j];
     const c = phaseSpeed(h, L), estimate = longSpeed(h);

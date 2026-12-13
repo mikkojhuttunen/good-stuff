@@ -1,7 +1,7 @@
 # A tsunami from seabed to shore
 
 High-school physics · drafted · 2026-12-13
-[water-waves](../../../animations/scenes/water-waves/) covers the speed equation, long-wave limit and offshore tsunami. The fixed-period example and shoreline sequence below remain follow-up ideas.
+[water-waves](../../../animations/scenes/water-waves/) covers the speed equation, long-wave limit, offshore tsunami and beach flooding. The fixed-period example below remains a follow-up idea.
 
 Show a cross-section of a sudden vertical displacement of a broad patch of seabed during an earthquake. The displaced water surface launches long waves in both directions. Track the shoreward wave and mark the exaggerated vertical scale.
 
@@ -24,4 +24,8 @@ Pause before the continental shelf. Ask which will change first as the wave ente
 | 4,000 m | 198 m/s | 238 km |
 | 100 m | 31 m/s | 38 km |
 
-Show crests bunching up as they slow. On a gently rising bed, the wave can grow taller as its energy travels more slowly. Finish with a surge running up the beach, inland flooding and retreat. Show this last stage schematically. The linear speed formula alone cannot predict breaking, run-up height or flooding distance.
+Show crests bunching up as they slow. On a gently rising bed, the wave can grow taller as its energy travels more slowly. Finish with a surge running up the beach, inland flooding and retreat. Use a separate nonlinear beach model for this last stage. The linear speed formula alone cannot predict breaking, run-up height or flooding distance.
+
+## Where does the water go?
+
+Play `volume` and `runup` together. Ask how much of a 3 million litre excess is on land when flooding peaks in a one-metre strip. Pause at 10.4 model minutes. About 674,000 litres are on land and 2,326,000 litres of excess remain at sea. Watch the share on land shrink while the sum stays fixed. Distinguish the volume present at one time from cumulative inflow and from the water displaced by the original earthquake.

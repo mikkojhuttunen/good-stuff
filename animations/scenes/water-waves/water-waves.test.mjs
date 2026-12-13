@@ -45,3 +45,14 @@ test('a pulse splits, slows and grows over the shelf', () => {
   assert.equal(shelf.crest.h, 100);
   assert.ok(Math.abs((shelf.crest.x - at(11).crest.x) * 1000 / 360 - shelf.speed) < 1.5);
 });
+
+test('volume sweep and runup show the same water budget through retreat', () => {
+  assert.equal(frame({ clip: 'volume', t: 10 }).counts.area, 3000);
+  const at = t => frame({ clip: 'runup', t });
+  assert.equal(at(1).counts.land, 0);
+  assert.deepEqual(at(8).counts, at(9).counts);
+  assert.ok(at(8).counts.land > at(5).counts.land);
+  assert.ok(at(16).counts.land < 2);
+  assert.match(at(8).svg, /3 000 000 l/);
+  assert.match(frame({ clip: 'runup', lang: 'fi', t: 8 }).svg, /Maalla on nyt eniten vettä/);
+});

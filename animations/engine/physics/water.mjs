@@ -46,3 +46,48 @@ export function offshore(seconds) {
   }
   return { points, crest };
 }
+
+// A single positive lobe, per metre of straight coast. SI units.
+export const pulseLength = 6000;
+export const pulseHeight = x => Math.abs(x) < pulseLength / 2
+  ? (1 + Math.cos(2 * Math.PI * x / pulseLength)) / 2 : 0;
+export function pulseArea(f) {
+  return pulseLength / 2 * (f - Math.sin(2 * Math.PI * f) / (2 * Math.PI));
+}
+
+// Nonlinear shallow water equations. Hydrostatic reconstruction at each face
+// balances gravity on the beach. The same mass flux leaves one cell and enters
+// the next, including at the former shoreline. Both ends are closed.
+export function beachRun(dx = 4, amplitude = 1) {
+  if (![2, 4].includes(dx) || !(amplitude >= 0 && amplitude <= 1)) throw new RangeError('Unsupported beach grid or wave height');
+  const dt = dx / 32, left = 12000 / dx, n = left + 1000 / dx;
+  const bed = Float64Array.from({ length: n }, (_, i) => Math.max(-10, (i-left+0.5)*dx/200));
+  const h = bed.map((b,i) => Math.max(0,-b) + amplitude*pulseHeight((i-left+0.5)*dx + 5000));
+  const q = h.map(d => d > 10 ? 2*d*(longSpeed(d)-longSpeed(10)) : 0);
+  const frames = [];
+  let crossed = 0;
+  for (let step = 0; step <= 1200/dt; step++) {
+    if (step % (2/dt) === 0) {
+      let sea = 0, land = 0;
+      for (let i = 0; i < left; i++) sea += (h[i]+bed[i])*dx;
+      for (let i = left; i < n; i++) land += h[i]*dx;
+      frames.push({ sea, land, crossed, depth: h.slice(left-1000/dx, left+800/dx) });
+    }
+    let mass = 0, momentum = 0.5*g*h[0]**2;
+    for (let i = 0; i < n; i++) {
+      const a = h[i], b = h[i+1] ?? a;
+      const u = a > 1e-7 ? q[i]/a : 0, v = b > 1e-7 ? (q[i+1] ?? -q[i])/b : 0;
+      // The bed is nondecreasing. Reconstruct the left depth at the higher bed.
+      const l = Math.max(0, a + bed[i] - (bed[i+1] ?? bed[i]));
+      const s = Math.max(Math.abs(u)+longSpeed(l), Math.abs(v)+longSpeed(b));
+      const flux = (l*u+b*v-s*(b-l))/2;
+      const stress = (l*u*u+b*v*v+g*(l*l+b*b)/2-s*(b*v-l*u))/2;
+      h[i] += dt/dx*(mass-flux);
+      q[i] += dt/dx*(momentum-stress-g*(a*a-l*l)/2);
+      if (i === left-1) crossed += dt*flux;
+      mass = flux;
+      momentum = stress;
+    }
+  }
+  return frames;
+}
