@@ -7,3 +7,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [Standing waves on a string](standing-waves-on-a-string.md) | interference and standing waves (section to be named) | to be checked | drafted |
 | [Lens focusing, aberration, modes and a beamsplitter](lens-focusing.md) | to be named | to be checked | drafted |
 | [Interference from the ray tracer's phase](interference.md) | to be named | to be checked | drafted |
+| [Single and double slit diffraction](diffraction.md) | diffraction (section to be named) | to be checked | built (scene `diffraction`) |
