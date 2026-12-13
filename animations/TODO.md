@@ -23,7 +23,7 @@ Demo set (about nine clips, a day or two of work):
 | Optics | `lens-focusing` (focus, aberration, HG modes, beamsplitter), `interference` (Michelson, fringes) | built, needs the checks above |
 | Laser physics | `gaussian-beam` (propagation, focus, cavity), `laser-threshold`, `laser-modes` | built, needs the checks above |
 | Music | `string-modes` (harmonics) | built, needs the checks above |
-| Solid state | `phonon-chain`: a chain of masses and springs, normal modes and the dispersion curve (uses `ode.chain`) | built (clips mode, sequence, pluck, halfopen, travelling; N = 15). Also built: `phonon-polarisations` (transverse and longitudinal) and `phonon-diatomic` (acoustic and optical branches) |. Next: one animation with transverse and longitudinal +k waves together (rows as in `phonon-polarisations`, built from the two `travelling` clips of `phonon-chain`)
+| Solid state | `phonon-chain`: a chain of masses and springs, normal modes and the dispersion curve (uses `ode.chain`) | built (clips mode, sequence, pluck, halfopen, travelling; N = 15). Also built: `phonon-polarisations` (transverse and longitudinal) and `phonon-diatomic` (acoustic and optical branches) |. Next: one animation with transverse and longitudinal +k waves together (rows as in `phonon-polarisations`, built from the two `travelling` clips of `phonon-chain`). Also built: `phonon-2d` (2D square lattice, horizontal, vertical and oblique propagation)
 | Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | built (clips diffusion, histogram) |
 | Nuclear physics | `decay`: many nuclei decaying at random with the exponential curve and the half-life | built (clips decay, chain) |
 

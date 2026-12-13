@@ -12,7 +12,7 @@ Small pure modules that scenes call for the physics, so a scene only draws. Depe
 | `ode.mjs` | RK4 and velocity-Verlet steps, `integrate` + `at` (precompute once, read any `t`), damped and driven oscillator with closed forms, pendulum, chain of coupled masses with normal modes |
 | `stochastic.mjs` | seeded rng (mulberry32), normal, exponential and Poisson samples, 1D and 2D random walkers, histogram, Gaussian pdf |
 | `decay.mjs` | decay law, half-life, seeded decay times, Bateman chains and rate equations for `ode.integrate` |
-| `lattice.mjs` | fixed-free chain modes, monatomic and diatomic dispersion with acoustic and optical branches and their amplitudes |
+| `lattice.mjs` | fixed-free chain modes, monatomic and diatomic dispersion with acoustic and optical branches and their amplitudes, 2D square lattice (dynamical matrix, longitudinal and transverse branches) |
 
 ## Use in a scene
 

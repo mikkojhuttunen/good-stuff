@@ -26,3 +26,27 @@ export function diatomicAmplitudes(k, omega, { K = 1, m1 = 1, m2 = 2 } = {}) {
   const m = Math.max(Math.abs(p[0]), Math.abs(p[1])) || 1;
   return [p[0] / m, p[1] / m];
 }
+
+// Two-dimensional square lattice, in-plane motion. Atoms mass m at (i a, j a); central springs K1 to the four nearest neighbours and
+// K2 to the four diagonal neighbours (K2 gives the lattice shear stiffness, so transverse waves exist). k = [kx, ky] in units of 1/a.
+// Dynamical matrix D(k) = sum over neighbour vectors R (one of each +-R pair) of 2 K R^R^ (1 - cos k.R) / m, a symmetric 2x2.
+export function squareDynamicalMatrix([kx, ky], { K1 = 1, K2 = 0.5, m = 1 } = {}) {
+  const nn = [[1, 0], [0, 1]], nnn = [[1, 1], [1, -1]];
+  let a = 0, b = 0, d = 0;
+  for (const [R, K] of [[nn, K1], [nnn, K2]]) for (const [rx, ry] of R) {
+    const n2 = rx * rx + ry * ry, f = (2 * K * (1 - Math.cos(kx * rx + ky * ry))) / (m * n2);
+    a += f * rx * rx; b += f * ry * ry; d += f * rx * ry;
+  }
+  return { a, b, d };
+}
+// The two branches at k: quasi-longitudinal (polarisation closest to k) and quasi-transverse, with unit polarisation vectors.
+// For k along an axis or a diagonal they are exactly longitudinal and transverse; at other angles they are mixed.
+export function squareModes(k, p = {}) {
+  const { a, b, d } = squareDynamicalMatrix(k, p), mean = (a + b) / 2, r = Math.hypot((a - b) / 2, d), l1 = mean + r, l2 = Math.max(0, mean - r);
+  const vec = (lam) => { let v = Math.abs(d) > 1e-12 ? [d, lam - a] : (Math.abs(lam - a) < Math.abs(lam - b) ? [1, 0] : [0, 1]); const n = Math.hypot(...v) || 1; return [v[0] / n, v[1] / n]; };
+  const kn = Math.hypot(k[0], k[1]) || 1, proj = (v) => Math.abs((v[0] * k[0] + v[1] * k[1]) / kn);
+  let e1 = vec(l1), e2 = vec(l2), long1 = proj(e1) >= proj(e2);
+  const sg = (v) => ((v[0] * k[0] + v[1] * k[1]) < 0 ? [-v[0], -v[1]] : v);
+  const L = long1 ? { w: Math.sqrt(l1), e: sg(e1) } : { w: Math.sqrt(l2), e: sg(e2) }, T = long1 ? { w: Math.sqrt(l2), e: e2 } : { w: Math.sqrt(l1), e: e1 };
+  return { omegaL: L.w, eL: L.e, omegaT: T.w, eT: T.e };
+}
