@@ -74,3 +74,13 @@ export const angularAcceleration = (torque, I) => torque / I;
 export const kineticEnergy = (m, v) => 0.5 * m * dot(v, v);
 export const springEnergy = (k, extension) => 0.5 * k * extension * extension;
 export const gravityEnergy = (m, h, g = 9.81) => m * g * h;
+
+// Signed time from impact. x measures each centre's displacement from its own contact position.
+export function collisionState(t, m1, u1, m2, u2, e = 1) {
+  const v = t < 0 ? [u1, u2] : collide1d(m1, u1, m2, u2, e);
+  return {
+    x: v.map(speed => speed * t), v,
+    momentum: m1 * v[0] + m2 * v[1],
+    kinetic: (m1 * v[0] ** 2 + m2 * v[1] ** 2) / 2,
+  };
+}

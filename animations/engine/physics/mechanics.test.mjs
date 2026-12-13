@@ -87,3 +87,15 @@ test('Atwood machine and rolling', () => {
   close(M.rollingAcceleration({ theta: th, g: 10, I: M.inertia.solidCylinder(2, 0.1), m: 2, r: 0.1 }), (10 * 0.5) / 1.5, 1e-12);
   close(M.rollingAcceleration({ theta: th, g: 10, I: M.inertia.solidSphere(2, 0.1), m: 2, r: 0.1 }), (10 * 0.5) / 1.4, 1e-12);
 });
+
+test('collision state agrees with center-of-mass motion and relative energy loss', () => {
+  for (const e of [0, 0.5, 1]) for (const t of [-1, 0, 1.5]) {
+    const { x, v, momentum, kinetic } = M.collisionState(t, 2, 3, 1, -3, e);
+    close((2 * x[0] + x[1]) / 3, t, 1e-12);
+    close(x[1] - x[0], t < 0 ? -6 * t : 6 * e * t, 1e-12);
+    close(momentum, 3, 1e-12);
+    // Relative kinetic energy = reduced mass times relative speed squared / 2.
+    close(kinetic, 1.5 + 12 * (t < 0 ? 1 : e ** 2), 1e-12);
+    if (t >= 0) close(v[1] - v[0], 6 * e, 1e-12);
+  }
+});

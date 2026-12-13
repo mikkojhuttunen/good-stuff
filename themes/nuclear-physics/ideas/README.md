@@ -5,5 +5,6 @@ One note per idea, from [`../../../courses/_idea-template.md`](../../../courses/
 | Idea | Course section it would sit in | Existing coverage | Status |
 |---|---|---|---|
 | [Radioactive decay: random events, exponential law](radioactive-decay.md) | decay | to be checked | drafted |
+| [Radon decay chain: secular equilibrium](radon-decay-chain.md) | decay | to be checked | drafted |
 | [Rutherford scattering](rutherford-scattering.md) | decay | to be checked | drafted |
 | [Binding energy per nucleon](binding-energy.md) | decay | to be checked | drafted |
