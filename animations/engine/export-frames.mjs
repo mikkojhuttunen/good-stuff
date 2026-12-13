@@ -21,7 +21,7 @@ for (const name of clips) {
   mkdirSync(dir, { recursive: true });
   for (let i = 0; i < count; i++) {
     const { svg } = M.frame({ ...o, t: i * dur / count });          // t in [0, dur): loops close exactly
-    if (/NaN|undefined|Infinity/.test(svg)) throw new Error(name + ': bad number in frame ' + i);
+    if (/NaN|undefined|Infinity/.test(svg.replace(/href="data:[^"]*"/g, ''))) throw new Error(name + ': bad number in frame ' + i);
     writeFileSync(dir + '/f_' + String(i).padStart(4, '0') + '.svg', svg);
   }
   writeFileSync(dir + '/frames.json', JSON.stringify({ clip: name, fps, count, duration: dur, style, palette, text, transparent, lang, font, set }, null, 1));
