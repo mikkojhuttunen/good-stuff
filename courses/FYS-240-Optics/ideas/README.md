@@ -9,3 +9,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [Interference from the ray tracer's phase](interference.md) | to be named | to be checked | drafted |
 | [Single and double slit diffraction](diffraction.md) | diffraction (section to be named) | to be checked | built (scene `diffraction`) |
 | [N slits, envelope and the rectangular aperture](grating-and-aperture.md) | diffraction (section to be named) | to be checked | built (scenes `grating`, `rect-aperture`) |
+| [Circular aperture, Airy pattern, Rayleigh limit](airy-pattern-and-resolution.md) | diffraction and resolution (section to be named) | to be checked | built (scene `airy`) |

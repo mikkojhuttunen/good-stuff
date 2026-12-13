@@ -25,3 +25,15 @@ test('minima, fringe spacing, central maximum and the envelope', () => {
 test('narrower slit gives a wider central lobe (first zero at lambda / a)', () => {
   assert.ok(slitMinima({ a: 3, lambda })[0] > slitMinima({ a: 10, lambda })[0]);
 });
+
+import { besselJ1, airy, airyDark, J1_ZEROS, RAYLEIGH, circleNumeric } from './diffraction.mjs';
+test('besselJ1: known values and zeros', () => {
+  assert.ok(Math.abs(besselJ1(1) - 0.4400505857) < 1e-9); assert.ok(Math.abs(besselJ1(5) - (-0.3275791376)) < 1e-9);
+  for (const j of J1_ZEROS) assert.ok(Math.abs(besselJ1(j)) < 1e-9);
+});
+test('airy: centre is 1, first dark ring at 1.22 lambda / D, matches the numeric disc integral', () => {
+  assert.equal(airy(0, { D: 5, lambda: 1 }), 1); assert.ok(Math.abs(RAYLEIGH - 1.2197) < 1e-3);
+  assert.ok(airy(airyDark({ D: 5, lambda: 1 })[0], { D: 5, lambda: 1 }) < 1e-12);
+  for (const s of [0.05, 0.12, 0.2, 0.31]) assert.ok(Math.abs(airy(s, { D: 5, lambda: 1 }) - circleNumeric(2.5, s, 1)) < 2e-3, 's=' + s);
+});
+test('airy: first ring peak is 1.75 % of the centre', () => { assert.ok(Math.abs(airy(5.1356 / (Math.PI * 5), { D: 5, lambda: 1 }) - 0.0175) < 5e-4); });

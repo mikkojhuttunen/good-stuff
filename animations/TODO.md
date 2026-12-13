@@ -20,7 +20,7 @@ Demo set (about nine clips, a day or two of work):
 
 | Area | Demo | Status |
 |---|---|---|
-| Optics | `lens-focusing` (focus, aberration, HG modes, beamsplitter), `interference` (Michelson, fringes), `diffraction` (single and double slit, Fraunhofer), `grating` (N slits, envelope × interference), `rect-aperture` (2D rectangular opening) | built, needs the checks above |
+| Optics | `lens-focusing` (focus, aberration, HG modes, beamsplitter), `interference` (Michelson, fringes), `diffraction` (single and double slit, Fraunhofer), `grating` (N slits, envelope × interference), `rect-aperture` (2D rectangular opening), `airy` (circular aperture, Rayleigh limit) | built, needs the checks above |
 | Laser physics | `gaussian-beam` (propagation, focus, cavity), `laser-threshold`, `laser-modes` | built, needs the checks above |
 | Music | `string-modes` (harmonics) | built, needs the checks above |
 | Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `phonon-2d` (2D square lattice: horizontal, vertical, oblique) | built, needs the checks above |
@@ -37,7 +37,8 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 - Done: ray tracing 1D/2D/3D, lenses, mirrors, beamsplitters, prisms, Gaussian beams, phase and interference, HG/LG rays.
 - Done: diffraction by single and double slits (`diffraction` scene, `diffraction.mjs`).
 - Done: N-slit grating with envelope × interference (`grating`), rectangular aperture in 2D (`rect-aperture`, image through `engine/png.mjs`).
-- Next: circular aperture (Airy), 2D arrays of apertures, grating resolving power and blaze, angular spectrum propagation, Fresnel diffraction, thin films and etalons, polarisation with Jones matrices (waveplates, polarisers), imaging with two lenses (4f, microscope), fibre modes and total internal reflection, dispersion and chromatic aberration scenes.
+- Done: circular aperture, Airy pattern and the Rayleigh limit (`airy`, `besselJ1` in `diffraction.mjs`).
+- Next: 2D arrays of apertures, grating resolving power and blaze, angular spectrum propagation, Fresnel diffraction, thin films and etalons, polarisation with Jones matrices (waveplates, polarisers), imaging with two lenses (4f, microscope), fibre modes and total internal reflection, dispersion and chromatic aberration scenes.
 - Modules: `diffraction.mjs` (exists), `jones.mjs`, aspheric and GRIN surfaces for the tracer.
 
 ### Laser physics (FYS-501)
