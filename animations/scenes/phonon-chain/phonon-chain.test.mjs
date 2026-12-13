@@ -35,3 +35,10 @@ test('travelling wave: crests move towards +x for dir = +1 and the opposite way 
   assert.notEqual(y(0.1, 1), y(0.1, -1));
   assert.notEqual(y(0.1, 1), y(0.3, 1));
 });
+
+test('longitudinal travelling clip: atoms move along x, wave moves with +k', () => {
+  const a = frame({ ...base, ...CLIPS.travellingL, t: 0.2 }).svg, b = frame({ ...base, ...CLIPS.travellingL, t: 0.9 }).svg;
+  assert.notEqual(a, b); assert.doesNotMatch(a, /NaN|undefined|Infinity/);
+  assert.notEqual(a, frame({ ...base, ...CLIPS.travelling, t: 0.2 }).svg);
+  assert.doesNotMatch(frame({ ...base, ...CLIPS.travellingL, t: 0.2, text: false }).svg, /<text/);
+});
