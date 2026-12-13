@@ -5,6 +5,7 @@ Topics that are not one numbered course but show up in several: music, kinematic
 | Folder | Theme | Physics modules it uses (`../animations/engine/physics/`) |
 |---|---|---|
 | `physics-of-music/` | Sound, harmonics, tuning, pipes | `waves`, `fourier`, `ode` |
+| [high-school-physics](high-school-physics/ideas/) | High-school video series | `mechanics`, `kinematics` |
 | `kinematics/` | Motion, projectiles, drag, motion graphs | `kinematics`, `ode` |
 | `statistical-physics/` | Random walks, gases, Ising model | planned: `stochastic`, `gas`, `ising` |
 | `nuclear-physics/` | Decay, scattering, binding energy | planned: `decay`, `scattering`, `nuclear` |
