@@ -7,6 +7,16 @@ import { drawLine, resample } from './line-styles.mjs';
 
 export const poly = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1])).join('');
 
+// The L-shaped axis pair (and any tick strokes) in the line style o.axisStyle; scenes with their own graph transform call this instead of drawing a path.
+// Returns an SVG string already wrapped at 60 % ink. ticks: [[[x1, y1], [x2, y2]], ...] extra strokes (px).
+export function lAxis(P, o, { x, y, w, h, k = 1, ticks = [], seed = 'ax' }) {
+  const sty = o.axisStyle || 'plain';
+  const stroke = (pts, width, sd) => drawLine(sty, { pts: sty === 'plain' ? pts : resample(pts, 8 * k), color: P.ink, ink: P.ink, width: width * k, t: o.t || 0, seed: (o.uid || 'u') + ':' + seed + ':' + sd, uid: (o.uid || 'u') + '-' + seed + sd, opts: o.axisOpts || {} });
+  let ln = stroke([[x, y + h], [x, y - 16 * k]], 3, 'y') + stroke([[x, y + h], [x + w + 16 * k, y + h]], 3, 'x');
+  ticks.forEach((t, i) => { ln += stroke(t, 2.5, 't' + i); });
+  return '<g opacity=".6">' + ln + '</g>';
+}
+
 export function plot(P, o, { x, y, w, h, xlim, ylim, xlabel = '', ylabel = '', k = 1, ticks = null }) {
   const tf = ([u, v]) => [x + (w * (u - xlim[0])) / (xlim[1] - xlim[0]), y + h - (h * (v - ylim[0])) / (ylim[1] - ylim[0])];
   // Axes and ticks are drawn in the line style o.axisStyle (default 'plain'); a look module (see look.mjs) can register others.
