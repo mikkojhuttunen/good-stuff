@@ -7,9 +7,12 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const topic = process.argv[2]; if (!topic || topic.startsWith('--')) { console.error('usage: node export-frames.mjs <topic.mjs> [options]'); process.exit(1); }
 const M = await import(pathToFileURL(resolve(topic)).href);
-// --look <module.mjs>: a look module (for example the private graphics-styles one) registers extra line styles, then pick one with --set axisStyle=<name> or line=<name>.
+// --look <module.mjs[,module2.mjs]>: a look module (for example the private graphics-styles one) registers extra line styles, then pick them with --set axisStyle=<name>, line=<name>, arrowTip=<name>.
 const lookArg = process.argv.indexOf('--look');
-if (lookArg > 0) { const L = await import(pathToFileURL(resolve(process.argv[lookArg + 1])).href); const LS = await import('./line-styles.mjs'); L.register({ registerLineStyle: LS.registerLineStyle, rng: LS.rng, dOf: LS.dOf, resample: LS.resample }); }
+if (lookArg > 0) {
+  const LS = await import('./line-styles.mjs'), AR = await import('./arrows.mjs');
+  for (const f of process.argv[lookArg + 1].split(',')) { const L = await import(pathToFileURL(resolve(f)).href); L.register({ registerLineStyle: LS.registerLineStyle, registerArrowTip: AR.registerArrowTip, drawLine: LS.drawLine, rng: LS.rng, dOf: LS.dOf, resample: LS.resample }); }
+}
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const clips = arg('clips', Object.keys(M.CLIPS).join(',')).split(',');
 const fps = +arg('fps', 25), style = arg('style', 'glow'), palette = arg('palette', 'nightlab');

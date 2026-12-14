@@ -33,11 +33,11 @@ if (existsSync(cm)) {
 
 if (existsSync(gs)) {
   const dst = join(gs, 'animation-look');
-  log('graphics-styles/animation-look <- STYLE-GUIDE.md, atoms.mjs, plot.mjs, vectors.mjs, surfaces.mjs, bodies.mjs, bars.mjs (commit ' + hash + ')');
+  log('graphics-styles/animation-look <- STYLE-GUIDE.md, atoms.mjs, plot.mjs, vectors.mjs, surfaces.mjs, bodies.mjs, bars.mjs, arrows.mjs (commit ' + hash + ')');
   if (!dry) {
     mkdirSync(dst, { recursive: true });
     cpSync(join(root, 'animations/STYLE-GUIDE.md'), join(dst, 'STYLE-GUIDE.md'));
-    for (const f of ['atoms.mjs', 'plot.mjs', 'vectors.mjs', 'surfaces.mjs', 'bodies.mjs', 'bars.mjs']) cpSync(join(root, 'animations/engine', f), join(dst, f));
+    for (const f of ['atoms.mjs', 'plot.mjs', 'vectors.mjs', 'surfaces.mjs', 'bodies.mjs', 'bars.mjs', 'arrows.mjs']) cpSync(join(root, 'animations/engine', f), join(dst, f));
     if (existsSync(join(dst, 'README.md'))) stamp(join(dst, 'README.md'));
   }
 } else console.warn('graphics-styles not found at ' + gs + ' (skipped)');

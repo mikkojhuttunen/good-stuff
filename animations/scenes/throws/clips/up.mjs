@@ -17,7 +17,7 @@ export function draw(e) {
   add(ballDefs([ATOM_RED]), surface(P, 120 * k, gy * k, 1800 * k, gy * k, { k }));
   for (let n = 0; n * 0.25 <= u && s > 0; n++) add(ghost(640 * k, y(m.x(n * 0.25)), r * k, ATOM_RED));
   if (flying) {
-    add(vector(330 * k, y(h), 330 * k, y(h) - 12 * v * k, { color: P.accent, k }), vector(510 * k, y(h), 510 * k, y(h) + 10 * G * k, { color: P.extra, k }));
+    add(vector(330 * k, y(h), 330 * k, y(h) - 12 * v * k, { color: P.accent, k, o }), vector(510 * k, y(h), 510 * k, y(h) + 10 * G * k, { color: P.extra, k, o }));
     W(292, y(h) / k + 10, 'v', 38, P.accent); W(530, y(h) / k + 10, 'a', 38, P.extra);
   }
   add(ball(420 * k, y(h), r * k, ATOM_RED));
