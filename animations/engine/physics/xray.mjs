@@ -82,3 +82,13 @@ export function laueSpots(basis, { kmin, kmax, hmax = 9, ax = 0, ay = 0, ff = (N
   }
   return out;
 }
+
+// ---- Glints: which grains reflect into a fixed direction (a sparkling powder, a snow field) ----
+// A flat face (or a set of lattice planes) with unit normal n reflects a beam of direction b specularly: o = b - 2 (b.n) n. The glancing angle between beam and face is asin|b.n|
+// and the scattering angle between b and o is twice that. For a flat mirror (snow crystal) every glancing angle reflects. For lattice planes the reflection must also be
+// constructive: glancing angle = Bragg angle, sin(theta_B) = lambda / (2 d). braggWeight is 1 there and falls off with a width sigma (radians; mosaic spread, finite size).
+const dot3 = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+export const specular = (b, n) => { const d = dot3(b, n); return b.map((v, i) => v - 2 * d * n[i]); };
+export const glancing = (b, n) => Math.asin(Math.min(1, Math.abs(dot3(b, n))));
+export const braggWeight = (theta, thetaB, sigma) => Math.exp(-(((theta - thetaB) / sigma) ** 2));
+export const angleBetween = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot3(a, b) / Math.hypot(...a) / Math.hypot(...b))));

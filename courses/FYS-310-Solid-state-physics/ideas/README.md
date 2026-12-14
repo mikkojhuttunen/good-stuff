@@ -10,3 +10,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [Ewald construction and powder diffraction](ewald-and-powder.md) | crystal structure and diffraction (section to be named) | to be checked | built (scene `ewald`) |
 | [Diamond and zinc blende](diamond-and-zincblende.md) | crystal structure and diffraction (section to be named) | to be checked | built (scene `diamond`) |
 | [Laue method](laue-method.md) | crystal structure and diffraction (section to be named) | to be checked | built (scene `laue`) |
+| [Why a powder sparkles](sparkle-powder-and-snow.md) | crystal structure and diffraction (section to be named) | to be checked | built (scene `sparkle`) |

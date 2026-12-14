@@ -7,6 +7,7 @@
 // Idealised beamsplitter: no extra phase shift between its two sides (see phiR in optics/parts.mjs).
 
 import { r1, seg, lerp, eio, eo, palette, style, poly, svgDoc, words, label, glowDot, opticsStyle } from '../../engine/core.mjs';
+import { lAxis } from '../../engine/plot.mjs';
 import { trace } from '../../engine/physics/optics/raytrace.mjs';
 import { plateBeamSplitter, flatMirror, surfacesOf } from '../../engine/physics/optics/parts.mjs';
 import { parallel } from '../../engine/physics/optics/rays2d.mjs';
@@ -93,7 +94,7 @@ export function frame(opts = {}) {
     body.push('<g opacity="' + r1(reach * 100) / 100 + '">' + glowDot(st, P, det[0], det[1], (10 + 24 * I) * k, P.main, 0.25 + 0.75 * I) + '<path d="M' + r1(det[0] - 70 * k) + ' ' + r1(det[1] + 40 * k) + ' h' + r1(140 * k) + '" stroke="' + P.ink + '" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/></g>');
     // intensity against mirror position, traced point by point
     const gx = 1180 * k, gy = 330 * k, gw = 560 * k, gh = 380 * k, curve = michelsonCurve(o.wl), g = ([u, v]) => [gx + gw * u, gy + gh * (1 - v)];
-    body.push('<path d="M' + r1(gx) + ' ' + r1(gy - 20 * k) + ' V' + r1(gy + gh) + ' H' + r1(gx + gw + 20 * k) + '" fill="none" stroke="' + P.ink + '" stroke-opacity=".6" stroke-width="' + r1(3 * k) + '"/>');
+    body.push(lAxis(P, o, { x: gx, y: gy, w: gw, h: gh, k, seed: 'mich' }));
     body.push('<path d="' + poly(curve.map(g)) + '" fill="none" stroke="' + P.accent + '" stroke-width="' + r1(5 * k) + '" stroke-linejoin="round"/>');
     const u = d / o.wl, mk = g([u, I]); body.push(glowDot(st, P, mk[0], mk[1], 11 * k, P.main));
     body.push('<path d="M' + r1(mk[0]) + ' ' + r1(mk[1]) + ' V' + r1(gy + gh) + '" stroke="' + P.main + '" stroke-opacity=".4" stroke-width="' + r1(2.5 * k) + '" ' + 'stroke-dasharray="' + r1(8 * k) + ' ' + r1(8 * k) + '"/>');
