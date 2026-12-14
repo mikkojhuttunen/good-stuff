@@ -37,7 +37,7 @@ export function arrow(o, P, x1, y1, x2, y2, { color = P && P.ink || '#1F2933', k
   const name = tip || o.arrowTip || 'stealth', T = ARROW_TIPS[name] || ARROW_TIPS.stealth, sz = Math.min((size || 24) * k, L * (both ? 0.4 : 0.6));
   const penName = o.arrowPen || (LINE_STYLES.marker ? 'marker' : 'plain'), uid = (o.uid || 'u') + '-' + seed;
   const w = width * k;
-  const stroke = (pts, ww, sd) => drawLine(penName, { pts: resample(pts, Math.max(2, 3 * k)).concat([pts[pts.length - 1]]), color, ink: P && P.ink, width: ww, t: o.t || 0, seed: seed + ':' + sd, uid: uid + sd, opts: { overshoot: 0.2, ...(o.arrowOpts || {}) } });
+  const stroke = (pts, ww, sd) => drawLine(penName, { pts: resample(pts, Math.max(2, 3 * k)).concat([pts[pts.length - 1]]), color, ink: P && P.ink, width: ww, t: o.t || 0, seed: seed + ':' + sd, uid: uid + sd, opts: { overshootStart: 0.2, overshootEnd: 0, ...(o.arrowOpts || {}) } });
   const pts = bend ? shaftPoints(a, b, bend) : [a, b];
   const dir = (p, q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / d, (q[1] - p[1]) / d]; };
   const mk = (end, from, id) => {                       // tip at `end`, arriving from `from`
@@ -51,5 +51,5 @@ export function arrow(o, P, x1, y1, x2, y2, { color = P && P.ink || '#1F2933', k
   let sp = cut(pts, t2.back, true); if (t1) sp = cut(sp, t1.back, false);
   const g = (s) => op === 1 ? s : '<g opacity="' + op + '">' + s + '</g>';
   const shaft = o.arrowLine || o.line || 'plain';
-  return g(drawLine(shaft, { pts: shaft === 'plain' ? sp : resample(sp, 8 * k).concat([sp[sp.length - 1]]), color, ink: P && P.ink, width: w, t: o.t || 0, seed, uid, opts: o.lineOpts || {} }) + t2.svg + (t1 ? t1.svg : ''));
+  return g(drawLine(shaft, { pts: shaft === 'plain' ? sp : resample(sp, 8 * k).concat([sp[sp.length - 1]]), color, ink: P && P.ink, width: w, t: o.t || 0, seed, uid, opts: { ...(o.lineOpts || {}), overshootEnd: 0, ...(both ? { overshootStart: 0 } : {}) } }) + t2.svg + (t1 ? t1.svg : ''));
 }
