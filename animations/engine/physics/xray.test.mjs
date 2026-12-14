@@ -76,3 +76,13 @@ test('powder lines: diamond loses N = 4, 12, 20 from the fcc sequence', () => {
   const l = (b) => powderShells(b, { lambdaOverA: 0.45, ff: () => 1 }).map((s) => s.N);
   assert.deepEqual(l(CUBIC.fcc), [3, 4, 8, 11, 12, 16, 19]); assert.deepEqual(l(CUBIC.zincblende(1)), [3, 8, 11, 16, 19]); assert.deepEqual(l(CUBIC.zincblende(0.6)), [3, 4, 8, 11, 12, 16, 19]);
 });
+
+test('glints: specular reflection keeps the length and turns the beam by twice the glancing angle', async () => {
+  const { specular, glancing, angleBetween, braggWeight } = await import('./xray.mjs');
+  const b = [1, 0, 0];
+  for (const n of [[0, 1, 0], [-0.6, 0.8, 0], [-0.3, 0.5, Math.sqrt(1 - 0.34)]]) {
+    const o = specular(b, n); assert.ok(Math.abs(Math.hypot(...o) - 1) < 1e-12);
+    assert.ok(Math.abs(angleBetween(b, o) - 2 * glancing(b, n)) < 1e-9 || Math.abs(angleBetween(b, o) - (Math.PI - 2 * glancing(b, n))) < 1e-9);
+  }
+  assert.equal(braggWeight(0.3, 0.3, 0.05), 1); assert.ok(braggWeight(0.4, 0.3, 0.05) < 0.02);
+});
