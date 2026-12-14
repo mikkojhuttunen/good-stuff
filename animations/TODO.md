@@ -23,6 +23,9 @@ Demo set (about nine clips, a day or two of work):
 | Optics | `lens-focusing` (focus, aberration, HG modes, beamsplitter), `interference` (Michelson, fringes), `diffraction` (single and double slit, Fraunhofer), `grating` (N slits, envelope × interference), `rect-aperture` (2D rectangular opening), `airy` (circular aperture, Rayleigh limit) | built, needs the checks above |
 | Laser physics | `gaussian-beam` (propagation, focus, cavity), `laser-threshold`, `laser-modes` | built, needs the checks above |
 | Music | `string-modes` (harmonics) | built, needs the checks above |
+| Music | `timbre` (harmonics one by one; sawtooth, square, triangle) | built, clips `build`, `shapes` in English and Finnish |
+| Music | `beats` (two close tones; just against equal temperament) | built, clips `beat`, `intervals` in English and Finnish |
+| Music | `pipes` (open pipe 1, 2, 3 × f1; closed pipe 1, 3, 5 × f1) | built, clips `open`, `closed` in English and Finnish |
 | High-school physics | `collisions` (elastic and perfectly inelastic, both mass orders) | built, clips `compare`, `mass2`, `mass10`, `mass100` in English and Finnish |
 | High-school physics | `throws` (straight up, dropped against sideways, 30° and 60° launches, 45° farthest) | built, clips `up`, `sideways`, `angle`, `maxrange` in English and Finnish |
 | High-school physics | `ramp` (blocks sliding down three paths with energy bars; cans with a thin and a thick liquid rolling down a slope) | built, clips `blocks`, `liquid` in English and Finnish |
@@ -69,6 +72,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 
 ### Music
 - Done: string modes.
+- Done: harmonics and timbre (`timbre`), beats and just against equal temperament (`beats`), open and closed pipes (`pipes`); physics in `music.mjs`.
 - Next: harmonic series and timbre (Fourier synthesis of a note from its harmonics, `fourier.mjs`), beats and interference of two tones, tuning systems (just intonation against equal temperament, ratios and cents), resonance in tubes and strings (open and closed pipes), the guitar and the violin string (plucked and bowed, `pluckedModes`), spectrum of a note (`spectrum`), room acoustics as rays (reuses the ray tracer), Chladni patterns.
 - Modules: `tuning.mjs`, `tubes.mjs`. Optional audio: a WAV written from the same additive synthesis so the sound matches the picture (audio files follow the same release-not-repo rule as video).
 

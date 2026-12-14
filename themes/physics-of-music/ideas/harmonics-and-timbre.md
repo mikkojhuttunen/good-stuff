@@ -1,7 +1,7 @@
 # Harmonics and timbre
 
 - **Course or theme:** Physics of music
-- **Status:** seed
+- **Status:** drafted (scene `timbre`, clips `build`, `shapes`)
 - **Date:** 2026-12-12
 
 ## Concept

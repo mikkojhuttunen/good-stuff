@@ -1,0 +1,23 @@
+# beats
+
+Physics of music. Two close tones beat; the piano scale is slightly off the pure ratios.
+
+| Clip | What it shows |
+|---|---|
+| `beat` | Two tones of 10 and 11 Hz, drawn slowed down (real tones are about 400 Hz), and their sum with its envelope: one beat per second, `|f2 - f1|`. The sum is drawn as time runs. |
+| `intervals` | The twelve intervals above the tonic: equal-tempered minus pure (just) interval in cents, one bar per interval, with the beat rate at 220 Hz (for example the major third, +13.7 cents, 2.2 beats per second). |
+
+Run: `node animations/engine/export-frames.mjs animations/scenes/beats/beats.mjs --palette bench --style plain`.
+
+## Structure
+
+`beats.mjs`, `text.mjs`, `clips/beat.mjs`, `clips/intervals.mjs`, `beats.test.mjs`. Physics: `engine/physics/music.mjs` (`twoTones`, `beatFrequency`, `JUST`, `centsError`, `tuningBeat`; closed-form tests). Drawing: `plot.mjs`, `trace.mjs`.
+
+## Course style
+
+Reference: the graph style of the existing scenes (grey L-axes, Kolumbus text, `bench` palette). The kit fonts have superscript digits only, so labels write `f1`, `f2` plain (subscripts are on the TODO list).
+
+## Notes
+
+- Idea note: `themes/physics-of-music/ideas/tuning-and-beats.md`.
+- Pure ratios are five-limit just intonation; the choice of one tuning is written into `JUST` in `music.mjs`.
