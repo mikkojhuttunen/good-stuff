@@ -1,7 +1,7 @@
 # Animation to-do
 
 Focus areas, in this order of attention: **optics, laser physics, solid-state physics, statistical physics, nuclear physics, music.**
-The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) are built; next up are forces and motion, energy on a ramp, and the water-wave particle paths.
+The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; next up are forces and motion and the water-wave particle paths.
 
 ## Gate: test the framework with a few demos first
 
@@ -25,6 +25,7 @@ Demo set (about nine clips, a day or two of work):
 | Music | `string-modes` (harmonics) | built, needs the checks above |
 | High-school physics | `collisions` (elastic and perfectly inelastic, both mass orders) | built, clips `compare`, `mass2`, `mass10`, `mass100` in English and Finnish |
 | High-school physics | `throws` (straight up, dropped against sideways, 30° and 60° launches, 45° farthest) | built, clips `up`, `sideways`, `angle`, `maxrange` in English and Finnish |
+| High-school physics | `ramp` (blocks sliding down three paths with energy bars; cans with a thin and a thick liquid rolling down a slope) | built, clips `blocks`, `liquid` in English and Finnish |
 | High-school physics | `water-waves` (gravity waves, long-wave limit and tsunami) | built, clips `speed`, `limit`, `tsunami`, `volume`, `runup` in English and Finnish. Particle paths remain open. |
 | Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `xray-diffraction` (Bragg, basis, structure factor), `ewald` (Ewald construction, powder patterns), `phonon-2d` (2D square lattice: horizontal, vertical, oblique) | built, needs the checks above |
 | Statistical physics | `random-walk`: diffusion of many seeded walkers, width grows as sqrt(t) | built (clips diffusion, histogram) |
