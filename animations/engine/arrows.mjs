@@ -4,7 +4,7 @@
 //
 //   arrow(o, P, x1, y1, x2, y2, { color, k, width, tip, bend, both, seed, op, shorten, size }) -> SVG
 //     tail (x1,y1) to tip (x2,y2); bend curves the shaft (fraction of the length, sign = side); both puts a tip at the tail too.
-//     Tip: o.arrowTip (default 'stealth'). Shaft line style: o.arrowLine, else o.line, else 'plain'.
+//     Tip: o.arrowTip, else the look's default (setArrowDefaults), else 'stealth'. Shaft line style: o.arrowLine, else o.line, else the look's default, else 'plain'.
 //   registerArrowTip(name, fn)    fn(ctx) -> { svg, back }
 //     ctx = { x, y, ux, uy, nx, ny, size, width, color, ink, seed, k, op, opts, stroke }   (x, y) is the tip point, (ux, uy) points along the arrow,
 //     stroke(pts, width, seed) draws a stroke in the look's pen (the registered line style `o.arrowPen`, default 'marker' if present, else 'plain').
@@ -21,6 +21,11 @@ export const ARROW_TIPS = {
   },
 };
 export function registerArrowTip(name, fn) { ARROW_TIPS[name] = fn; return fn; }
+// Defaults when a scene sets no option. A look module (the private graphics-styles one) calls setArrowDefaults({ tip: 'open', line: 'marker' }) so that
+// loading the look is enough: every arrow and vector turns hand-drawn without a scene or option change. Options still win.
+export const ARROW_DEFAULTS = { tip: 'stealth', line: null };
+export function setArrowDefaults(d) { Object.assign(ARROW_DEFAULTS, d); }
+export const arrowRestyled = (o) => !!(o && (o.arrowTip || o.arrowLine)) || ARROW_DEFAULTS.tip !== 'stealth' || !!ARROW_DEFAULTS.line;
 
 // Quadratic shaft from a to b; control point to the side by bend * length.
 function shaftPoints(a, b, bend, n = 28) {
@@ -34,7 +39,7 @@ export function arrow(o, P, x1, y1, x2, y2, { color = P && P.ink || '#1F2933', k
   const ux0 = (x2 - x1) / L0, uy0 = (y2 - y1) / L0, sh = shorten * k;
   let a = [x1 + ux0 * sh, y1 + uy0 * sh], b = [x2 - ux0 * sh, y2 - uy0 * sh];
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 4 * k) return '';
-  const name = tip || o.arrowTip || 'stealth', T = ARROW_TIPS[name] || ARROW_TIPS.stealth, sz = Math.min((size || 24) * k, L * (both ? 0.4 : 0.6));
+  const name = tip || o.arrowTip || ARROW_DEFAULTS.tip, T = ARROW_TIPS[name] || ARROW_TIPS.stealth, sz = Math.min((size || 24) * k, L * (both ? 0.4 : 0.6));
   const penName = o.arrowPen || (LINE_STYLES.marker ? 'marker' : 'plain'), uid = (o.uid || 'u') + '-' + seed;
   const w = width * k;
   const stroke = (pts, ww, sd) => drawLine(penName, { pts: resample(pts, Math.max(2, 3 * k)).concat([pts[pts.length - 1]]), color, ink: P && P.ink, width: ww, t: o.t || 0, seed: seed + ':' + sd, uid: uid + sd, opts: { overshootStart: 0.2, overshootEnd: 0, ...(o.arrowOpts || {}) } });
@@ -50,6 +55,6 @@ export function arrow(o, P, x1, y1, x2, y2, { color = P && P.ink || '#1F2933', k
   const cut = (arr, back, atEnd) => { if (!back) return arr; const out = atEnd ? arr.slice() : arr.slice().reverse(); let rem = back; while (out.length > 2 && rem > 0) { const p = out[out.length - 1], q = out[out.length - 2], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d <= rem) { out.pop(); rem -= d; } else { out[out.length - 1] = [p[0] + (q[0] - p[0]) * rem / d, p[1] + (q[1] - p[1]) * rem / d]; rem = 0; } } return atEnd ? out : out.reverse(); };
   let sp = cut(pts, t2.back, true); if (t1) sp = cut(sp, t1.back, false);
   const g = (s) => op === 1 ? s : '<g opacity="' + op + '">' + s + '</g>';
-  const shaft = o.arrowLine || o.line || 'plain';
+  const shaft = o.arrowLine || o.line || ARROW_DEFAULTS.line || 'plain';
   return g(drawLine(shaft, { pts: shaft === 'plain' ? sp : resample(sp, 8 * k).concat([sp[sp.length - 1]]), color, ink: P && P.ink, width: w, t: o.t || 0, seed, uid, opts: { ...(o.lineOpts || {}), overshootEnd: 0, ...(both ? { overshootStart: 0 } : {}) } }) + t2.svg + (t1 ? t1.svg : ''));
 }

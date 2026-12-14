@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arrow, registerArrowTip, ARROW_TIPS } from './arrows.mjs';
+import { arrow, registerArrowTip, setArrowDefaults, ARROW_DEFAULTS, ARROW_TIPS } from './arrows.mjs';
 import { vector } from './vectors.mjs';
 import { PALETTES } from './core.mjs';
 
@@ -31,4 +31,15 @@ test('vector: unchanged without options, restyled with the scene options', () =>
   assert.equal(plain, vector(0, 0, 200, 0, { color: '#000', o: {} }));
   registerArrowTip('t2', () => ({ svg: '<g class="t2"/>', back: 0 }));
   assert.match(vector(0, 0, 200, 0, { color: '#000', o: { arrowTip: 't2' } }), /class="t2"/);
+});
+
+test('arrow: look defaults apply without options, options still win', () => {
+  registerArrowTip('dflt', () => ({ svg: '<g class="dflt"/>', back: 0 }));
+  registerArrowTip('own', () => ({ svg: '<g class="own"/>', back: 0 }));
+  const old = { ...ARROW_DEFAULTS };
+  try {
+    setArrowDefaults({ tip: 'dflt' });
+    assert.match(vector(0, 0, 200, 0, { color: '#000', o: {} }), /class="dflt"/);
+    assert.match(arrow({ arrowTip: 'own' }, P, 0, 0, 200, 0), /class="own"/);
+  } finally { setArrowDefaults(old); }
 });

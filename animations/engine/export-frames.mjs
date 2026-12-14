@@ -11,7 +11,7 @@ const M = await import(pathToFileURL(resolve(topic)).href);
 const lookArg = process.argv.indexOf('--look');
 if (lookArg > 0) {
   const LS = await import('./line-styles.mjs'), AR = await import('./arrows.mjs');
-  for (const f of process.argv[lookArg + 1].split(',')) { const L = await import(pathToFileURL(resolve(f)).href); L.register({ registerLineStyle: LS.registerLineStyle, registerArrowTip: AR.registerArrowTip, drawLine: LS.drawLine, rng: LS.rng, dOf: LS.dOf, resample: LS.resample }); }
+  for (const f of process.argv[lookArg + 1].split(',')) { const L = await import(pathToFileURL(resolve(f)).href); L.register({ registerLineStyle: LS.registerLineStyle, registerArrowTip: AR.registerArrowTip, setArrowDefaults: AR.setArrowDefaults, drawLine: LS.drawLine, rng: LS.rng, dOf: LS.dOf, resample: LS.resample }); }
 }
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const clips = arg('clips', Object.keys(M.CLIPS).join(',')).split(',');
