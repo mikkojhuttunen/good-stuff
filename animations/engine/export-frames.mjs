@@ -1,12 +1,18 @@
 // Export SVG frames of a topic's clips (+ frames.json, + clips.tex for beamer).
 //   node export-frames.mjs <topic.mjs> [--clips a,b] [--style glow] [--palette nightlab] [--text 0|1] [--font Kolumbus]
-//        [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames] [--set key=value,...]
+//        [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames] [--set key=value,...] [--look module.mjs]
 // Then: render.sh frames/<dir> pdf png webm mp4
 import { mkdirSync, writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const topic = process.argv[2]; if (!topic || topic.startsWith('--')) { console.error('usage: node export-frames.mjs <topic.mjs> [options]'); process.exit(1); }
 const M = await import(pathToFileURL(resolve(topic)).href);
+// --look <module.mjs[,module2.mjs]>: a look module (for example the private graphics-styles one) registers extra line styles, then pick them with --set axisStyle=<name>, line=<name>, arrowTip=<name>.
+const lookArg = process.argv.indexOf('--look');
+if (lookArg > 0) {
+  const LS = await import('./line-styles.mjs'), AR = await import('./arrows.mjs');
+  for (const f of process.argv[lookArg + 1].split(',')) { const L = await import(pathToFileURL(resolve(f)).href); L.register({ registerLineStyle: LS.registerLineStyle, registerArrowTip: AR.registerArrowTip, setArrowDefaults: AR.setArrowDefaults, drawLine: LS.drawLine, rng: LS.rng, dOf: LS.dOf, resample: LS.resample }); }
+}
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const clips = arg('clips', Object.keys(M.CLIPS).join(',')).split(',');
 const fps = +arg('fps', 25), style = arg('style', 'glow'), palette = arg('palette', 'nightlab');

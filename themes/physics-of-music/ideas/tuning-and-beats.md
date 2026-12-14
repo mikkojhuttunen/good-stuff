@@ -1,7 +1,7 @@
 # Tuning, beats and intervals
 
 - **Course or theme:** Physics of music
-- **Status:** seed
+- **Status:** drafted (scene `beats`, clips `beat`, `intervals`)
 - **Date:** 2026-12-12
 
 ## Concept

@@ -40,10 +40,23 @@ This reproduces the FYS-310 TikZ figures (`atom`, `atom*`, `spring` in `FYS-310_
 
 ## 5. Graphs (`engine/plot.mjs`)
 
-- `plot(P, o, {x, y, w, h, xlim, ylim, xlabel, ylabel, k, ticks})` returns `{tf, axes, box}`. Axes: one L-shaped path, ink at 60 % opacity, 3 px, round ends. Tick labels size 28, axis labels size 32, y-label above the axis top, x-label under the tick labels. Ticks only where they say something (`0`, `pi/a`, a half-life), never a full grid.
+- `plot(P, o, {x, y, w, h, xlim, ylim, xlabel, ylabel, k, ticks})` returns `{tf, axes, box}`. Axes: one L-shaped path, ink at 60 % opacity, 3 px, round ends. Tick labels size 28, axis labels size 32, y-label above the axis top, x-label under the tick labels. Ticks only where they say something (`0`, `pi/a`, a half-life), never a full grid. Axes and ticks use the line style `o.axisStyle` (default `plain`), so polishing only changes an option: `--look ../graphics-styles/animation-look/marker-axes.mjs --set axisStyle=marker`. Never draw a graph axis by hand in a scene; call `plot()`, or `lAxis()` (same file) when the scene has its own graph transform (`interference` does).
 - Curves with `curve(points, tf, colour, width = 4)`. The curve that matters is the main colour; a second curve gets its own colour; the inactive one drops to 55 % opacity.
 - The marker that follows the animation: `glowDot` in the extra colour (orange), radius 11. Rest-state markers (all allowed modes) are small ink dots at 40 % opacity.
 - Dispersion plots: x from 0 to pi/a for standing modes, from -pi/a to pi/a for travelling waves (so +k and -k are visible), a faint grey band for a gap, y without tick labels.
+
+## 5b. Mechanics drawings (`vectors`, `surfaces`, `bodies`, `bars`, `trace`)
+
+For throws, slopes, blocks and cans (the high-school series). Same family as the atoms and graphs; each piece follows a course TikZ style.
+
+- **Arrows** `vectors.mjs`: `vector(...)` is the course `vector` style (`thick, ->, shorten, >=stealth`): a 4 px line with a stealth head whose back is cut in. Velocity in the accent colour, acceleration and force in the extra (orange) colour, one colour per kind of quantity. A zero vector draws nothing, so an arrow that shrinks to nothing at the top of a throw simply disappears. `guide(...)` is the dotted `atom connector` line for level lines and launch directions.
+- **Ground and slopes** `surfaces.mjs`: the TikZ `interface` style, a 4 px ink line at 70 % with short 45 degree ticks on the solid side (pitch 18 px, length 16 px). Use it for every floor, slope and wall. Curves that are paths of a body (not solids) are plain lines through `trace.mjs`.
+- **Bodies** `bodies.mjs`: `block(...)` shades a block like the atom ball (body colour at 60 % over white, rim darkened to 55 % black, highlight up and left); `can(...)` is a ring with a half-full pool, light-blue fill with a darker edge (the optics figures' lens colours) for a thin liquid and the palette's orange (50 % over white) with a dark edge for a thick one. Red and ink tick marks on the wall make the turning visible. Call `blockDefs` or `ballDefs` once per picture.
+- **Arrows** `arrows.mjs`: `arrow(o, P, x1, y1, x2, y2, {bend, both, tip})`; `vector(..., {o})` uses it when a look option is set. Tip and shaft pen are options (`arrowTip`, `arrowLine`), so hand-drawn arrows come from the private look (`graphics-styles/animation-look/ARROWTIPS.md`), not from the scene. Pass `o` to every `vector`.
+- **Energy bars** `bars.mjs`: stacked bars on a grey baseline (the plot axis look), a dotted level for the total that never changes. Colours: potential light blue with a darker edge, kinetic grey, heat dark grey, moving can wall navy, moving liquid red. Bars never use the colour of a body they describe.
+- **Curves** `trace.mjs`: every path and trace goes through `trace(o, P, pts, ...)`, so `--set line=pencil` (or `nib`, `beads`, `grain`) restyles a whole scene with the kit's hand-drawn line styles. Graph curves in `plot.mjs` stay plain.
+- **Slow motion**: mechanics scenes show their physics slowed so nothing exceeds the speed rule; the factor is printed bottom left (`scene-kit.mjs`), and clocks and speeds are physical seconds and m/s.
+- **Scenes are made of clip modules**: see section 8.
 
 ## 6. Motion
 
@@ -60,7 +73,7 @@ This reproduces the FYS-310 TikZ figures (`atom`, `atom*`, `spring` in `FYS-310_
 ## 8. Recipe for a new scene
 
 1. Read this page and the idea note (`courses/*/ideas/`, `themes/*/ideas/`). Look at a rendered frame of the closest scene and decide which existing scene it should resemble.
-2. Copy `scenes/_template/` to `scenes/<name>/` and rename the files. Put new physics into `engine/physics/` with a test first.
+2. Copy `scenes/_template-modular/` to `scenes/<name>/` and rename the files: the scene file (`makeScene` from `engine/scene-kit.mjs`), `text.mjs` (English and Finnish) and one module per clip in `clips/` (`spec`, `params`, `draw(e)`). The older single-file `scenes/_template/` still works. Put new physics into `engine/physics/` with a test first.
 3. Draw with the helpers above. Add clips to `CLIPS`; give each clip text in `TXT.en` and `TXT.fi`.
 4. Test: `node --test "animations/**/*.test.mjs"`.
 5. Render and look:
@@ -98,5 +111,6 @@ animations/engine/contact-sheet.sh DIR/<clip>-plain-bench sheet.png 2
 | Atom and spring look | FYS-310 SSP booklet and slides (Course-materials: `FYS-310_SSP_booklet/Tikz_preamble/`, Chapter IV figures) |
 | Fonts, tokens | `kit/` (from graphics-styles) |
 | Optics parts (lens light blue with darker edge, red rays) | `engine/optics/parts.mjs`, `bench` palette |
+| Arrows, hatched surfaces, shaded bodies | `engine/vectors.mjs` and `surfaces.mjs` follow `vector` and `interface` in Course-materials `FYS-310_SSP_booklet/Tikz_preamble/KOF_tikz_styles.tex` and `Custom_tikz_style2.tex`; `bodies.mjs` carries the `atom` shading to blocks; the can's liquid uses the optics figures' lens colours; scenes `throws`, `ramp` |
 | Layout and graph style | scenes `phonon-chain`, `phonon-polarisations`, `phonon-diatomic`, `random-walk`, `decay` |
 | A snapshot of this guide and the style modules | graphics-styles `animation-look/`; the whole animation database in Course-materials `Animations/` |
