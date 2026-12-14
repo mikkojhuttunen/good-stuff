@@ -4,7 +4,7 @@ Physics of music. Two close tones beat; the piano scale is slightly off the pure
 
 | Clip | What it shows |
 |---|---|
-| `beat` | Two tones of 10 and 11 Hz, drawn slowed down (real tones are about 400 Hz), and their sum with its envelope: one beat per second, `|f2 - f1|`. The sum is drawn as time runs. |
+| `beat` | Two tones of 10 and 11 Hz, drawn slowed down (real tones are about 400 Hz), and their sum with its envelope: one beat per second, `|f₂ - f₁|`. The sum is drawn as time runs. |
 | `intervals` | The twelve intervals above the tonic: equal-tempered minus pure (just) interval in cents, one bar per interval, with the beat rate at 220 Hz (for example the major third, +13.7 cents, 2.2 beats per second). |
 
 Run: `node animations/engine/export-frames.mjs animations/scenes/beats/beats.mjs --palette bench --style plain`.
@@ -15,7 +15,7 @@ Run: `node animations/engine/export-frames.mjs animations/scenes/beats/beats.mjs
 
 ## Course style
 
-Reference: the graph style of the existing scenes (grey L-axes, Kolumbus text, `bench` palette). The kit fonts have superscript digits only, so labels write `f1`, `f2` plain (subscripts are on the TODO list).
+Reference: the graph style of the existing scenes (grey L-axes, Kolumbus text, `bench` palette). The kit fonts have superscript digits only, so labels use the real subscripts `f₁`, `f₂` of the Kolumbus fonts.
 
 ## Notes
 

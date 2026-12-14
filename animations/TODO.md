@@ -79,7 +79,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 
 ## Cross-cutting
 
-- Subscript digits: added to the Kolumbus fonts in Course-materials and graphics-styles (`mkSubscripts.py`); they reach `kit/` once the font rights record is renewed and `tools/sync-kit.mjs` is run. Then write `f₁` instead of `f1` in the scene words (the `beats` scene first).
+- Done: subscript digits, signs and letters in the Kolumbus fonts (`mkSubscripts.py`, kit updated); the `beats` words use them. Other scenes can write `f₁`, `H₂O` the same way.
 - A shared title and caption layout helper so all scenes line up (part of the gate's consistency check).
 - Catalog records for the first published renders (`catalog/`), with the spec hash and the render command.
 - Course folders for statistical physics, nuclear physics and music under `courses/` when the first idea notes exist (not created yet; ask first).
