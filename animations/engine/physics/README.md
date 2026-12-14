@@ -5,7 +5,7 @@ Small pure modules that scenes call for the physics, so a scene only draws. Depe
 | Module | Contents |
 |---|---|
 | `waves.mjs` | Standing modes, plucked-string mode amplitudes, travelling waves, dispersion relations, group and phase velocity, Gaussian wave packets, beats, sampling |
-| `water.mjs` | Surface gravity wave speed, long-wave limit, staggered linear shallow-water solver with moving bed and an offshore tsunami example, raised cosine volume integral, nonlinear wetting and drying on a plane beach |
+| `water.mjs` | Surface gravity wave speed, finite-depth particle orbits, Stokes drift, long-wave limit, staggered linear shallow-water solver with moving bed and an offshore tsunami example, raised cosine volume integral, nonlinear wetting and drying on a plane beach |
 | `kinematics.mjs` | Constant and varying acceleration, free fall with drag and terminal velocity, projectiles (with and without drag), circular motion, motion-graph sampling |
 | `mechanics.mjs` | Vector helpers, force-field particle simulation, 1D collisions with restitution and impact-relative states (`collisionState`), incline with friction, Atwood machine, moments of inertia, rolling, energies |
 | `fourier.mjs` | Real Fourier series (numeric and closed-form square, triangle, sawtooth), partial sums and single terms, DFT and FFT, windows, amplitude spectrum, epicycles for closed curves |

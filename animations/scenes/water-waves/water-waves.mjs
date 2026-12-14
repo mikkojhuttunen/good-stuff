@@ -1,6 +1,7 @@
 import { palette, style, svgDoc, words, label, glowDot } from '../../engine/core.mjs';
 import { plot, curve, poly } from '../../engine/plot.mjs';
-import { offshore, phaseSpeed, longSpeed, beachRun, pulseArea, pulseHeight, pulseLength } from '../../engine/physics/water.mjs';
+import { ballDefs, ball, ATOM_RED, ATOM_BLUE } from '../../engine/atoms.mjs';
+import { driftPerPeriod, orbit, offshore, phaseSpeed, longSpeed, beachRun, pulseArea, pulseHeight, pulseLength } from '../../engine/physics/water.mjs';
 
 export const DEFAULTS = {
   clip: 'speed', t: 0, style: 'plain', palette: 'bench', font: 'Kolumbus', text: true,
@@ -18,10 +19,17 @@ function beachAt(t) {
   return { index, peak, ...beach[index] };
 }
 
-export const CLIPS = { volume: { clip: 'volume' }, runup: { clip: 'runup' }, speed: { clip: 'speed' }, limit: { clip: 'limit' }, tsunami: { clip: 'tsunami' } };
+export const CLIPS = { drift: { clip: 'drift' }, orbits: { clip: 'orbits' }, ellipses: { clip: 'ellipses' }, volume: { clip: 'volume' }, runup: { clip: 'runup' }, speed: { clip: 'speed' }, limit: { clip: 'limit' }, tsunami: { clip: 'tsunami' } };
 export const duration = o => o?.clip === 'runup' ? 17 : o?.clip === 'tsunami' ? 14 : 12;
 const TXT = {
   fi: {
+    drift: ['Stokesin ajautuminen', 'Pisteet näyttävät paikat jakson välein. λ = 16 m'],
+    perCycle: 'Siirtymä jaksossa', completed: 'Jaksoja',
+    orbits: ['Miten vesi liikkuu aallossa?', 'Seuraa punaista kohoa ja kahta vedenalaista hiukkasta.'],
+    ellipses: ['Pitkä aalto tuntuu pohjan lähellä', 'Vertaa vaakasuoraa ja pystysuoraa liikettä.'],
+    paths: 'Radat suurennettuina', cork: 'Koho',
+    deepNote: 'Aalto etenee oikealle. Hiukkasten radat pienenevät syvemmällä.',
+    longNote: 'Lähellä pohjaa vesi liikkuu pääasiassa edestakaisin.',
     volume: ['Kuinka paljon vettä aallossa on?', 'Mittaamme lisäveden metrin levyisellä kaistalla.'],
     runup: ['Tsunami nousee rannalle', 'Vesimäärät yhtä rantametriä kohti.'],
     length: 'Aallon leveys', height: 'Huipun korkeus', mean: 'Keskikorkeus', measured: 'Mitattu lisävesi',
@@ -36,6 +44,13 @@ const TXT = {
     estimate: 'Arvio', error: 'Virhe', exact: 'Tarkka',
   },
   en: {
+    drift: ['Stokes drift', 'Dots mark positions one period apart. λ = 16 m'],
+    perCycle: 'Drift per period', completed: 'Periods completed',
+    orbits: ['How does water move in a wave?', 'Follow the red float and two submerged tracers.'],
+    ellipses: ['Long waves reach down to the bed', 'Compare horizontal and vertical motion.'],
+    paths: 'Magnified paths', cork: 'Float',
+    deepNote: 'The wave travels right. Particle orbits shrink with depth.',
+    longNote: 'Near the bed the water moves mostly back and forth.',
     volume: ['How much water is in a wave?', 'Measure the excess in a strip one metre wide.'],
     runup: ['A tsunami reaches the beach', 'Water volumes per metre of coastline.'],
     length: 'Pulse length', height: 'Peak height', mean: 'Mean elevation', measured: 'Excess measured',
@@ -71,12 +86,85 @@ export function frame(opts = {}) {
     write(x+42, y, s, 40, color);
   }
   const single = !['speed','limit'].includes(o.clip), local = single ? t : t % 4;
-  const opacity = Math.min(1, local * 3, ((single ? dur : 4) - local) * 3);
+  const paths = o.clip === 'orbits' || o.clip === 'ellipses';
+  const opacity = paths ? 1 : Math.min(1, local * 3, ((single ? dur : 4) - local) * 3);
   body.push(`<g opacity="${opacity}">`);
   const dashed = 'stroke-dasharray="8 9" opacity=".65"';
   const litres = v => (Math.round(v)*1000).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' l';
   const shade = (top,base) => body.push(`<path d="${poly([...top,...base.slice().reverse()].map(xy))}Z" fill="${P.extra}" opacity=".72"/>`);
-  if (o.clip === 'volume') {
+  if (o.clip === 'drift') {
+    const cycles = Math.min(3,Math.max(0,(t-0.8)/3));
+    counts.cycles = cycles;
+    body.push(ballDefs([ATOM_RED,ATOM_BLUE]));
+    for (const [d,y,color] of [[0,435,ATOM_RED],[3,826,ATOM_BLUE]]) {
+      const drift = driftPerPeriod(10,16,0.5,d);
+      const at = u => {
+        const { dx, dz } = orbit(10,16,0.5,d,2*Math.PI*u);
+        return [600+268*(dx+u*drift), y-268*dz];
+      };
+      write(120,y+10,d === 0 ? T.cork : '3 m',45,color);
+      line([[600,y-163],[600,y+163]],P.ink,2,dashed);
+      line([[405,y],[1290,y]],P.ink,2,dashed);
+      line(sample(300,u => at(cycles*u)),color,4);
+      for (let i=0;i<=Math.floor(cycles);i++) {
+        const [x0,y0] = at(i);
+        body.push(ball(x0*k,y0*k,8*k,color,0.65));
+      }
+      const [x,yNow] = at(cycles);
+      body.push(ball(x*k,yNow*k,18*k,color));
+      write(1350,y-18,T.perCycle,34);
+      write(1350,y+54,fmt(drift*100,1)+' cm',48,color);
+    }
+    write(120,995,T.completed + ' ' + Math.floor(cycles) + ' / 3',34);
+  } else if (paths) {
+    const short = o.clip === 'orbits', L = short ? 16 : 60;
+    const phase = 2*Math.PI*t/(short ? 3 : 6), scale = 56;
+    const centre = 680, level = 355;
+    const state = (x,d) => orbit(10,L,0.5,d,phase-2*Math.PI*x/L);
+    const point = (x,d) => {
+      const p = state(x,d);
+      return [centre+scale*(x+p.dx),level+scale*(d-p.dz)];
+    };
+    // Intersect the displaced surface with the two edges of the viewing window.
+    const surface = sample(480,u => point(24*u-12,0));
+    const boundary = x => {
+      const j = surface.findIndex(p => p[0] >= x);
+      const [x0,y0] = surface[j-1], [x1,y1] = surface[j];
+      return [x,y0+(x-x0)*(y1-y0)/(x1-x0)];
+    };
+    water([boundary(120),...surface.filter(([x]) => x>120 && x<1240),boundary(1240)],
+      [[120,915],[1240,915]]);
+    line([[120,level],[1240,level]],P.ink,2,dashed);
+    write(120,263,'λ = ' + L + ' m',36,P.accent);
+    write(495,263,'h = 10 m',36,P.accent);
+    write(855,263,'T = ' + fmt(L/phaseSpeed(10,L),1) + ' s',36,P.accent);
+    write(1380,258,T.paths,36);
+    body.push(ballDefs([ATOM_RED,ATOM_BLUE,P.extra]));
+    const sphere = (x,y,r,c) => body.push(ball(x*k,y*k,r*k,c));
+    const depths = [0,3,8];
+    counts.markers = depths.map(d => state(0,d));
+    depths.forEach((d,i) => {
+      const color = [ATOM_RED,ATOM_BLUE,P.extra][i], p = counts.markers[i];
+      // Faint neighbours make the difference in phase visible.
+      for (let j = -4; j <= 4; j++) if (j) {
+        const [x,y] = point(j*2.1,d);
+        body.push(ball(x*k,y*k,7*k,color,0.45));
+      }
+      const drawPath = (x,y,s,r) => {
+        const move = a => [x+s*p.a*Math.sin(a),y-s*p.b*Math.cos(a)];
+        line(sample(96,u => move(u*2*Math.PI)),color,2,'opacity=".55"');
+        line(sample(24,u => move(phase-(1-u)*1.5)),color,5);
+        sphere(...move(phase),r,color);
+      };
+      drawPath(centre,level+d*scale,scale,14);
+      const y = 380+i*224;
+      line([[1390,y],[1650,y]],P.ink,1.8,dashed);
+      line([[1520,y-76],[1520,y+76]],P.ink,1.8,dashed);
+      drawPath(1520,y,140,11);
+      write(1650,y+12,i === 0 ? T.cork : d+' m',33,color);
+    });
+    write(120,1005,short ? T.deepNote : T.longNote,36);
+  } else if (o.clip === 'volume') {
     const f = Math.max(0, Math.min(1, (t-1)/7)), area = pulseArea(f);
     const top = u => [210+1500*u, 534-190*pulseHeight((u-0.5)*pulseLength)];
     water(sample(300,top), [[210,610],[1710,610]]);

@@ -1,6 +1,6 @@
 # Water waves
 
-Five clips for high-school physics, in viewing order. Use the frame exporter with `--clips speed,limit,tsunami,volume,runup --lang fi --palette bench --style plain --fps 25`. English is the default. Standard text, kit font, transparency and size options apply.
+Eight clips for high-school physics. Use the frame exporter with `--clips speed,limit,tsunami,volume,runup,orbits,ellipses,drift --lang fi --palette bench --style plain --fps 25`. English is the default. Standard text, kit font, transparency and size options apply.
 
 * **speed** holds depth at 10 m and compares three wavelengths. The red curve is the phase speed of a small surface gravity wave in still water, c² = (gλ/2π) tanh(2πh/λ). The orange dot locates each example. Watch the crest spacing and speed.
 * **limit** fixes wavelength at 100 m. As 2πh/λ becomes small, tanh(x) approaches x and c approaches √(gh). Compare the blue long-wave estimate with the red curve. The percentage is the overestimate relative to the full phase speed.
@@ -26,3 +26,13 @@ Two follow-up clips use the same illustrative incident wave. This is a separate 
 The nonlinear, depth-averaged model starts with a right-going simple wave centred 5 km offshore in 10 m of water. A plane beach rises 1 m per 200 m starting 2 km offshore. The finite volume solver uses Rusanov fluxes and hydrostatic reconstruction on a 4 m grid with 0.125 s steps. Closed ends, no infiltration, bottom friction, buildings or lateral spreading. Vertical distances are exaggerated. Neither the peak flooded volume nor the pulse size is a measured average or a site forecast.
 
 The 12 s volume sweep and 17 s beach clip use the same palette and labels as the offshore view. The beach window spans 1000 m seaward and 800 m inland. The model runs from minute 5 to 16 on screen, pausing at peak storage (626 s). The front marker uses 1 cm depth as its cutoff. Volume includes even thinner layers. The 4 m calculation gives about 674 m³ on land per metre of coast, compared with about 679 m³ on a 2 m grid. That comparison checks numerical resolution only.
+
+## What moves with the wave?
+
+Play `orbits` then `ellipses`. Both show a 0.5 m amplitude wave in 10 m of still water. The wavelength changes from 16 to 60 m. The ideal red float follows the surface without inertia. The other markers follow water at mean depths of 3 and 8 m. The enlarged views share a scale. The silhouettes and marker sizes are illustrative. Time is rescaled uniformly within each clip.
+
+Linear theory gives horizontal and upward displacements a sin(φ) and b cos(φ), where φ = ωt − kx, k = 2π/λ, a = A cosh(k(h−d))/sinh(kh) and b = A sinh(k(h−d))/sinh(kh). The free surface connects displaced surface particles. At the bed the vertical excursion vanishes. The wave travels right while the highlighted markers loop clockwise. The local velocity field has zero curl. A circular trajectory alone does not imply a vortex. These closed paths neglect higher-order drift, currents, wind and buoy dynamics. The markers use the course balls from `atoms.mjs`.
+
+## Drift
+
+`drift` zooms into the first example. Compare three cycles at the surface and at 3 m depth. In a progressive wave with no mean Eulerian current the leading Stokes displacement per period is πk(a²+b²). The diagram adds this steady drift to the linear orbit, omitting second-harmonic corrections. Dotted lines mark start positions. Small spheres record each completed cycle at the same phase. Both rows share a scale and the readout gives the drift per cycle, not the instantaneous displacement. Real floats can also be affected by wind, return currents and inertia.

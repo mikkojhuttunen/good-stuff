@@ -56,3 +56,25 @@ test('volume sweep and runup show the same water budget through retreat', () => 
   assert.match(at(8).svg, /3 000 000 l/);
   assert.match(frame({ clip: 'runup', lang: 'fi', t: 8 }).svg, /Maalla on nyt eniten vettä/);
 });
+
+test('float and tracers move clockwise, close after one cycle and flatten near the bed', () => {
+  for (const [clip, period] of [['orbits',3], ['ellipses',6]]) {
+    const at = t => frame({ clip, t }).counts.markers;
+    assert.equal(at(0)[0].dz, 0.5);
+    for (let i=0; i<3; i++) {
+      assert.ok(at(period/4)[i].dx > 0);
+      assert.ok(at(period/2)[i].dz < 0);
+      assert.ok(Math.abs(at(period)[i].dx) < 1e-12);
+    }
+    const [surface, middle, deep] = at(0);
+    assert.ok(surface.b > middle.b && middle.b > deep.b);
+    if (clip === 'ellipses') assert.ok(deep.b/deep.a < 0.22);
+    else assert.ok(deep.a/surface.a < 0.06);
+  }
+});
+test('drift labels give the net advance per cycle at both depths', () => {
+  const { counts, svg } = frame({ clip: 'drift', lang: 'fi', t: 11 });
+  assert.equal(counts.cycles, 3);
+  assert.match(svg,/61,7 cm/);
+  assert.match(svg,/5,9 cm/);
+});

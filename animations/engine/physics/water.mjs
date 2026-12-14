@@ -91,3 +91,19 @@ export function beachRun(dx = 4, amplitude = 1) {
   }
   return frames;
 }
+
+// Linear Airy wave. Depth d is measured downward from the mean surface.
+// Phase increases in time at a fixed particle, starting under a crest.
+export function orbit(h, wavelength, amplitude, d, phase) {
+  const k = 2 * Math.PI / wavelength;
+  const scale = amplitude / Math.sinh(k*h);
+  const a = scale * Math.cosh(k*(h-d)), b = scale * Math.sinh(k*(h-d));
+  return { a, b, dx: a*Math.sin(phase), dz: b*Math.cos(phase) };
+}
+
+// Leading Stokes drift per period in a progressive wave with zero Eulerian mean.
+// Integrate the wave velocity gradient sampled by the first-order orbit.
+export function driftPerPeriod(h, wavelength, amplitude, d) {
+  const { a, b } = orbit(h, wavelength, amplitude, d, 0);
+  return Math.PI * (2*Math.PI/wavelength) * (a*a+b*b);
+}
