@@ -30,3 +30,14 @@ export function arrow(x1, y1, x2, y2, color, w, k, op = 1) {
   return '<path d="M' + r1(x1) + ' ' + r1(y1) + ' L' + r1(x2 - ux * hl * 0.6) + ' ' + r1(y2 - uy * hl * 0.6) + '" stroke="' + color + '" stroke-opacity="' + op + '" stroke-width="' + r1(w * k) + '" stroke-linecap="round" fill="none"/>' +
     '<path d="M' + r1(x2) + ' ' + r1(y2) + ' L' + r1(x2 - ux * hl - uy * hw) + ' ' + r1(y2 - uy * hl + ux * hw) + ' L' + r1(x2 - ux * hl + uy * hw) + ' ' + r1(y2 - uy * hl - ux * hw) + ' Z" fill="' + color + '" fill-opacity="' + op + '"/>';
 }
+
+// Atom sites in the conventional cell [x, y, z, 'A' | 'B'] from a basis [{ f, x, y, z }] (fractions of the cell edge): every site in 0..1 on all faces, B for f < 1.
+export function cellSites(basis) {
+  const seen = new Map();
+  for (const { f, x, y, z } of basis) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) for (const dz of [-1, 0, 1]) {
+    const q = [x + dx, y + dy, z + dz].map((v) => Math.round(v * 1e6) / 1e6);
+    if (q.some((v) => v < -1e-9 || v > 1 + 1e-9)) continue;
+    seen.set(q.join() + (f < 1 ? 'B' : 'A'), [...q, f < 1 ? 'B' : 'A']);
+  }
+  return [...seen.values()];
+}

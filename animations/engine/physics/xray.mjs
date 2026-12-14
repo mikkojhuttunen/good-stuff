@@ -60,3 +60,25 @@ export const ewaldDistance = (G, k) => Math.abs(Math.hypot(G[0] + k, G[1]) - k);
 export const rotate = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
 // Angles at which a point of length g sits exactly on the circle: cos(alpha) = -g / (2k) with alpha measured from the point's own direction... returns the two lab angles.
 export const ewaldAngles = (g, k) => (g > 0 && g <= 2 * k ? [Math.acos(-g / (2 * k)), -Math.acos(-g / (2 * k))] : []);
+
+// ---- Laue method: a white beam (wave numbers kmin..kmax) on a fixed crystal ----
+// Beam along bhat. A reciprocal lattice point G reflects the wave number k for which G lies on that wave's Ewald sphere: |k bhat + G| = k, i.e. k = -|G|^2 / (2 G . bhat),
+// which needs G . bhat < 0. Returns null when the point never reflects. Units: any, k and G in the same unit (for example 2 pi / a).
+export const laueK = (G, bhat) => { const d = G.reduce((s, g, i) => s + g * bhat[i], 0); return d < -1e-12 ? -G.reduce((s, g) => s + g * g, 0) / (2 * d) : null; };
+// Rotate a 3D vector by ay about y, then by ax about x.
+export const rotate3 = ([x, y, z], ax = 0, ay = 0) => {
+  const x1 = x * Math.cos(ay) + z * Math.sin(ay), z1 = -x * Math.sin(ay) + z * Math.cos(ay);
+  return [x1, y * Math.cos(ax) - z1 * Math.sin(ax), y * Math.sin(ax) + z1 * Math.cos(ax)];
+};
+// Laue spots of a cubic crystal for a beam along +z (k in units of 2 pi / a). Every (h k l) in -hmax..hmax with a structure factor and a wave number in [kmin, kmax]
+// gives { hkl, G, k, kp, I }: kp = k zhat + G is the scattered wave vector (|kp| = k). ff(N) is an optional falling form factor. Tilts ax, ay rotate the crystal.
+export function laueSpots(basis, { kmin, kmax, hmax = 9, ax = 0, ay = 0, ff = (N) => Math.exp(-N / 40) }) {
+  const out = [];
+  for (let h = -hmax; h <= hmax; h++) for (let k = -hmax; k <= hmax; k++) for (let l = -hmax; l <= hmax; l++) {
+    const N = h * h + k * k + l * l; if (!N) continue;
+    const I = structureFactor3(h, k, l, basis) * ff(N); if (I < 1e-9) continue;
+    const G = rotate3([h, k, l], ax, ay), kk = laueK(G, [0, 0, 1]); if (kk == null || kk < kmin || kk > kmax) continue;
+    out.push({ hkl: [h, k, l], G, k: kk, kp: [G[0], G[1], G[2] + kk], I });
+  }
+  return out;
+}
