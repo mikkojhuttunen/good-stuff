@@ -6,4 +6,4 @@ One note per idea, from [`../../../courses/_idea-template.md`](../../../courses/
 |---|---|---|---|
 | [Harmonics and timbre](harmonics-and-timbre.md) | to be named | to be checked | drafted: scene `timbre` |
 | [Tuning, beats and intervals](tuning-and-beats.md) | to be named | to be checked | drafted: scene `beats` |
-| [Resonance in open and closed pipes](resonance-in-pipes.md) | to be named | to be checked | drafted: scene `pipes` (displacement view) |
+| [Resonance in open and closed pipes](resonance-in-pipes.md) | to be named | to be checked | drafted: scene `pipes` (displacement and pressure) |

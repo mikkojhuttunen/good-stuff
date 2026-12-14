@@ -36,3 +36,11 @@ test('air dots stay still at a displacement node and move at an antinode', () =>
   const a = frame({ ...CLIPS.open, t: SPEC.open.t0 + 0.2 }).svg, b = frame({ ...CLIPS.open, t: SPEC.open.t0 + 1.5 }).svg;
   assert.notEqual(a, b);
 });
+
+test('pressure clip: both pipes labelled, tinted both ways over a period, pressure and motion a quarter period apart', () => {
+  const c = CLIPS.pressure, t0 = SPEC.pressure.t0, f = (s) => frame({ ...c, t: t0 + s / SPEC.pressure.slow }).svg;
+  assert.match(f(1), /open pipe/); assert.match(f(1), /closed pipe/); assert.match(frame({ ...c, t: 4, lang: 'fi' }).svg, /avoin putki/);
+  const period = (2 * Math.PI) / (2 * Math.PI * 0.3 * 1.4);          // picture period in simulated seconds
+  assert.match(f(period / 4), /fill="#D62F2F" fill-opacity="0\.[1-6]/);      // compression tint (red)
+  assert.match(f(3 * period / 4), /fill="#1F5F99" fill-opacity="0\.[1-6]/);  // thinning tint (navy)
+});
