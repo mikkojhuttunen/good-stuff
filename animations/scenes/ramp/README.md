@@ -27,6 +27,14 @@ Two identical cans (radius 12 cm, wall 0.5 kg, liquid 1.5 kg, half full) roll wi
 
 Left out: the free surface (the pool is always drawn as a half disc whose edge passes through the axis, turned to the lump's direction), waves and splashing, the thin film of liquid that a real thick liquid leaves on the wall, spreading with the speed, and rolling resistance. A frozen can (c very large) is a rigid body with an off-centre weight and the model gives it correctly; the thick liquid here is close to that for the first second. The drawing of the pool follows the model, not a fluid calculation.
 
+## Structure
+
+Built from clip modules with `engine/scene-kit.mjs`: `ramp.mjs` (the scene), `text.mjs` (English and Finnish), `clips/blocks.mjs`, `clips/liquid.mjs`. Each clip has `spec` and `draw(e)` and only draws; the drawing comes from `engine/bodies.mjs`, `surfaces.mjs`, `bars.mjs`, `plot.mjs` and `trace.mjs`. Option `line` (`--set line=pencil`, `nib`, `beads`, `grain`) restyles the paths and speed curves with the kit's hand-drawn line styles.
+
 ## Course style followed
 
-`bench` palette, title and subtitle top left, one idea per picture, graph from `engine/plot.mjs`, Kolumbus lettering. The course atom ball is not used (no atoms here); blocks are palette-coloured squares. The can is drawn like the lens in the optics figures: light blue fill with a darker edge for the thin liquid, the amber of the palette's orange for the thick one. The tick marks on the can wall (red, grey) are fixed to the wall so that the turning can be seen.
+* Blocks: shaded like the FYS-310 `atom` ball (body colour at 60 % over white, darkened rim, highlight up left), `engine/bodies.mjs`. Colours from the palette roles.
+* Floor, slopes: the TikZ `interface` style, a line with slanted ticks on the solid side, `engine/surfaces.mjs`. Paths of the blocks are plain curves.
+* Can: a ring with a half-full pool; thin liquid in the optics figures' lens colours (light blue fill, darker edge), thick liquid in the palette's orange. Tick marks on the wall show the turning.
+* Graph and axes: `engine/plot.mjs`; bars: `engine/bars.mjs` on the same grey axis look. Text: Kolumbus; a PDF frame checked with `pdffonts` lists only Kolumbus.
+* Sources: Course-materials `FYS-310_SSP_booklet/Tikz_preamble/KOF_tikz_styles.tex` and `Custom_tikz_style2.tex`; FYS-240 optics figure colours.

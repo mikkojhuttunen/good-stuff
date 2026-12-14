@@ -11,4 +11,16 @@ All motion is free flight in vacuum with g = 9.81 m/s². The clips run in slow m
 
 Physics: `engine/physics/kinematics.mjs` (`constantAccel`, `projectile`), tested in `mechanics.test.mjs` and in `throws.test.mjs` (apex, symmetry, equal height and landing time, v² sin 2θ / g, complementary angles). Nothing drawn comes from outside those functions.
 
-Course style followed: the FYS-310 ball (`engine/atoms.mjs`, red and blue, faded copies as rest positions with dotted guide lines) and the bench layout of `collisions`: title and subtitle top left, one idea per picture. The graph in `up` is `engine/plot.mjs`. Velocity arrows use the accent colour and gravity the orange `extra`. The 45° ball is orange because the courses fix only red and blue; it is the same hue as the gravity arrow in `up`, which does not appear in the angle clips. Left out or changed: air resistance; the balls in `angle` differ slightly in radius (steepest largest) only so that the two balls sharing the landing point both stay visible; the arrow helper is local to the scene, as in `ewald`.
+## Structure
+
+Built from clip modules with `engine/scene-kit.mjs`: `throws.mjs` (the scene), `text.mjs` (English and Finnish), `clips/up.mjs`, `clips/sideways.mjs`, `clips/angles.mjs` (`angle` and `maxrange`). Each clip has `spec` (length, release time, slow-motion factor) and `draw(e)`. Option `line` (`--set line=pencil`, `nib`, `beads`, `grain`) restyles the trails with the kit's hand-drawn line styles.
+
+## Course style followed
+
+* Balls and faded copies: the FYS-310 `atom` shading and rest-position ghosts (`engine/atoms.mjs`). Red and blue are the fixed course colours; the 45° ball is orange (the palette's `extra`) because the courses fix only red and blue.
+* Arrows: the TikZ `vector` style (thick line, stealth head), `engine/vectors.mjs`; dotted guides are the `atom connector` style. Velocity in the accent colour, gravity in orange.
+* Ground: the TikZ `interface` style (line with slanted ticks on the solid side), `engine/surfaces.mjs`.
+* Graph: `engine/plot.mjs`. Text: Kolumbus through `label` and `words`; checked on a PDF frame with `pdffonts` (only Kolumbus in the file).
+* Sources: Course-materials `FYS-310_SSP_booklet/Tikz_preamble/KOF_tikz_styles.tex` and `Custom_tikz_style2.tex`.
+
+Left out or changed: air resistance; in `angle` the balls differ slightly in radius (steepest largest) only so that the two balls sharing the landing point both stay visible, which carries no physical meaning.
