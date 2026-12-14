@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Copy the animation database from this repository into the two private sister repositories (one-way, by hand, after a push):
 //   Course-materials/Animations/        <- animations/, courses/, themes/, CLAUDE.md
-//   graphics-styles/animation-look/     <- animations/STYLE-GUIDE.md, animations/engine/atoms.mjs, animations/engine/plot.mjs
+//   graphics-styles/animation-look/     <- animations/STYLE-GUIDE.md, animations/engine/{atoms,plot,vectors,surfaces,bodies,bars}.mjs
 // The README of each target names the good-stuff commit it was copied from; this script rewrites that commit and date.
 // It copies and edits files only; it never commits or pushes. Run it AFTER committing and pushing good-stuff, so the commit exists.
 //   node tools/sync-sister-repos.mjs [--course-materials ../Course-materials] [--graphics-styles ../graphics-styles] [--dry-run]
@@ -33,11 +33,11 @@ if (existsSync(cm)) {
 
 if (existsSync(gs)) {
   const dst = join(gs, 'animation-look');
-  log('graphics-styles/animation-look <- STYLE-GUIDE.md, atoms.mjs, plot.mjs (commit ' + hash + ')');
+  log('graphics-styles/animation-look <- STYLE-GUIDE.md, atoms.mjs, plot.mjs, vectors.mjs, surfaces.mjs, bodies.mjs, bars.mjs (commit ' + hash + ')');
   if (!dry) {
     mkdirSync(dst, { recursive: true });
     cpSync(join(root, 'animations/STYLE-GUIDE.md'), join(dst, 'STYLE-GUIDE.md'));
-    for (const f of ['atoms.mjs', 'plot.mjs']) cpSync(join(root, 'animations/engine', f), join(dst, f));
+    for (const f of ['atoms.mjs', 'plot.mjs', 'vectors.mjs', 'surfaces.mjs', 'bodies.mjs', 'bars.mjs']) cpSync(join(root, 'animations/engine', f), join(dst, f));
     if (existsSync(join(dst, 'README.md'))) stamp(join(dst, 'README.md'));
   }
 } else console.warn('graphics-styles not found at ' + gs + ' (skipped)');

@@ -17,6 +17,7 @@ Proposed by the earlier animation work, where these choices were tried in practi
 - Frames become images with `rsvg-convert`, then ffmpeg encodes them. One render gives three outputs: PDF frames for beamer `animate`, transparent WebM for OBS overlays, and MP4. System tools needed: librsvg and ffmpeg.
 - The engine is Node and dependency-free (no npm packages).
 - Look: "glowing wire" line style, with text that can be removed (a text-free variant for overlays).
+- A scene is assembled from clip modules (`engine/scene-kit.mjs`, `makeScene`): a scene file, a words file with English and Finnish, and one module per clip with `spec` and `draw(e)`; the drawing comes from shared engine modules. Tried in `throws` and `ramp` (2026-12-14).
 - Speed rule: nothing moves faster than about 650 px/s on a 1920 px wide frame.
 - Fonts come from `kit/fonts` only. librsvg ignores `@font-face`, so the renderer must point fontconfig at `kit/fonts` alone (a `font=` option plus a private fontconfig file); system fonts such as Inter or Helvetica are not allowed. Implemented in `engine/render.sh` (private fontconfig) and the scenes' `font` option (default Kolumbus).
 - Provenance: engine code and first scenes are original work written for the owner; they were added here with a register entry (MIT for code, CC BY 4.0 for text), not synced from graphics-styles.

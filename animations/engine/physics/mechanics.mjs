@@ -84,3 +84,25 @@ export function collisionState(t, m1, u1, m2, u2, e = 1) {
     kinetic: (m1 * v[0] ** 2 + m2 * v[1] ** 2) / 2,
   };
 }
+
+// Frictionless slide of a body released from rest along a path given as points [[x, y], ...] (y up), g in m/s^2.
+// On each straight piece the acceleration is constant, so the time follows exactly from the mean speed: dt = 2 ds / (v0 + v1).
+// Returns { length, duration, at(t) -> { s, x, y, v, angle, height } } where angle is the slope direction of the path (radians, downhill positive).
+// The first piece must slope downhill. Speed is sqrt(2 g (y0 - y)): it depends only on the drop, never on the shape of the path.
+export function slideAlong(points, g = 9.81) {
+  const n = points.length, s = [0], T = [0], V = [0];
+  for (let i = 1; i < n; i++) {
+    const ds = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]), v = Math.sqrt(Math.max(0, 2 * g * (points[0][1] - points[i][1])));
+    s.push(s[i - 1] + ds); V.push(v); T.push(T[i - 1] + (V[i - 1] + v > 0 ? (2 * ds) / (V[i - 1] + v) : Infinity));
+  }
+  const find = (arr, q) => { let lo = 0, hi = arr.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (arr[mid] <= q) lo = mid; else hi = mid; } return lo; };
+  return {
+    length: s[n - 1], duration: T[n - 1],
+    at(t) {
+      const tt = Math.max(0, Math.min(T[n - 1], t)), i = find(T, tt), ds = s[i + 1] - s[i], dt = T[i + 1] - T[i], v0 = V[i], a = (V[i + 1] - V[i]) / dt;
+      const u = tt - T[i], run = v0 * u + 0.5 * a * u * u, f = ds > 0 ? run / ds : 0, p = points[i], q = points[i + 1];
+      const x = p[0] + f * (q[0] - p[0]), y = p[1] + f * (q[1] - p[1]);
+      return { s: s[i] + run, x, y, v: Math.sqrt(Math.max(0, 2 * g * (points[0][1] - y))), angle: Math.atan2(p[1] - q[1], q[0] - p[0]), height: y };
+    },
+  };
+}
