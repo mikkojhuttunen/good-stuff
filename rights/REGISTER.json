@@ -57,6 +57,18 @@
       "note": "Original notes and specs only. They must not quote third-party or course material; reviewed when added."
     },
     {
+      "id": "video-ideas",
+      "paths": [
+        "animations/Videoideat.md"
+      ],
+      "origin": "original",
+      "rightsStatus": "cleared",
+      "license": "CC-BY-4.0",
+      "attribution": "good-stuff project (mikkojhuttunen), CC BY 4.0",
+      "decisionDate": "2026-12-14",
+      "note": "List of ideas and materials for educational videos, written by the project owner. Converted from the owner's spreadsheet to Markdown; original text only."
+    },
+    {
       "id": "tools",
       "paths": [
         "tools/**",
