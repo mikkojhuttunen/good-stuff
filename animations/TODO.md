@@ -25,7 +25,7 @@ Demo set (about nine clips, a day or two of work):
 | Music | `string-modes` (harmonics) | built, needs the checks above |
 | Music | `timbre` (harmonics one by one; sawtooth, square, triangle) | built, clips `build`, `shapes` in English and Finnish |
 | Music | `beats` (two close tones; just against equal temperament) | built, clips `beat`, `intervals` in English and Finnish |
-| Music | `pipes` (open pipe 1, 2, 3 × f1; closed pipe 1, 3, 5 × f1) | built, clips `open`, `closed` in English and Finnish |
+| Music | `pipes` (open pipe 1, 2, 3 × f1; closed pipe 1, 3, 5 × f1) | built, clips `open`, `closed`, `pressure` in English and Finnish |
 | High-school physics | `collisions` (elastic and perfectly inelastic, both mass orders) | built, clips `compare`, `mass2`, `mass10`, `mass100` in English and Finnish |
 | High-school physics | `throws` (straight up, dropped against sideways, 30° and 60° launches, 45° farthest) | built, clips `up`, `sideways`, `angle`, `maxrange` in English and Finnish |
 | High-school physics | `ramp` (blocks sliding down three paths with energy bars; cans with a thin and a thick liquid rolling down a slope) | built, clips `blocks`, `liquid` in English and Finnish |
@@ -80,7 +80,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 
 ## Cross-cutting
 
-- Subscript digits for the kit fonts (labels such as w0 are written plain today); the superscript tool can be extended the same way.
+- Done: subscript digits, signs and letters in the Kolumbus fonts (`mkSubscripts.py`, kit updated); the `beats` words use them. Other scenes can write `f₁`, `H₂O` the same way.
 - A shared title and caption layout helper so all scenes line up (part of the gate's consistency check).
 - Catalog records for the first published renders (`catalog/`), with the spec hash and the render command.
 - Course folders for statistical physics, nuclear physics and music under `courses/` when the first idea notes exist (not created yet; ask first).

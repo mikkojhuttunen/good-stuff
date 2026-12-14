@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { harmonicAmps, toneAt, cents, equalRatio, JUST, centsError, tuningBeat, beatFrequency, twoTones, pipeFrequency, pipeShape, pipeHarmonic, pipeLength } from './music.mjs';
+import { harmonicAmps, toneAt, cents, equalRatio, JUST, centsError, tuningBeat, beatFrequency, twoTones, pipeFrequency, pipeShape, pipePressureShape, pipeHarmonic, pipeLength } from './music.mjs';
 import { waves, synthesize } from './fourier.mjs';
 
 const close = (a, b, tol = 1e-9, m = '') => assert.ok(Math.abs(a - b) <= tol, m + ' ' + a + ' vs ' + b);
@@ -44,4 +44,12 @@ test('pipes: open 1,2,3 f1; closed 1,3,5 f1 an octave lower; end correction lowe
 test('pipe shape: open has antinodes at both ends; closed has a node at the closed end and antinode at the open end', () => {
   for (const m of [1, 2, 3]) { close(Math.abs(pipeShape(true, m, 0)), 1); close(Math.abs(pipeShape(true, m, 1)), 1); close(pipeShape(false, m, 0), 1); close(pipeShape(false, m, 1), 0, 1e-9); }
   close(pipeShape(true, 1, 0.5), 0, 1e-9);
+});
+test('pipe pressure is minus the slope of the displacement (up to a constant) and swaps nodes and antinodes', () => {
+  for (const open of [true, false]) for (const m of [1, 2, 3]) {
+    const n = open ? m : (2 * m - 1) / 2, h = 1e-6;
+    for (const u of [0.1, 0.37, 0.8]) close(pipePressureShape(open, m, u), -(pipeShape(open, m, u + h) - pipeShape(open, m, u - h)) / (2 * h) / (n * Math.PI), 1e-6, 'm=' + m);
+  }
+  close(pipePressureShape(true, 1, 0), 0); close(pipePressureShape(true, 1, 1), 0, 1e-9); close(Math.abs(pipePressureShape(true, 1, 0.5)), 1);   // open pipe: pressure node at the ends, antinode in the middle
+  close(pipePressureShape(false, 1, 0), 0); close(pipePressureShape(false, 1, 1), 1, 1e-9);                                                       // closed pipe: pressure antinode at the closed end
 });

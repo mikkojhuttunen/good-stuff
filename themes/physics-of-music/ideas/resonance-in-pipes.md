@@ -1,7 +1,7 @@
 # Resonance in open and closed pipes
 
 - **Course or theme:** Physics of music
-- **Status:** drafted (scene `pipes`, clips `open`, `closed`)
+- **Status:** drafted (scene `pipes`, clips `open`, `closed`, `pressure`)
 - **Date:** 2026-12-12
 
 ## Concept

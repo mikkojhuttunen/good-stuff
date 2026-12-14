@@ -7,30 +7,30 @@
       "gate": "passed",
       "rightsLicense": "CC-BY-4.0",
       "sourceRepo": "graphics-styles",
-      "sourceRevision": "b2f045bf40399906ca2648a678cbdf944ebf0afc",
-      "reviewedRevision": "b2f045bf40399906ca2648a678cbdf944ebf0afc",
+      "sourceRevision": "b39b5a32c25c93c4a4b12d69bcc4c3545f3c5d16",
+      "reviewedRevision": "b39b5a32c25c93c4a4b12d69bcc4c3545f3c5d16",
       "files": [
         {
           "path": "fonts/kolumbus/Kolumbus_bold_variable-Regular.otf",
           "repoPath": "kit/fonts/kolumbus/Kolumbus_bold_variable-Regular.otf",
-          "sha256": "a4ca54e2e7b007553436d283c74cba14ca2c3f62111ece00143eb74eaac10cb0",
-          "bytes": 101260,
+          "sha256": "80043c799eec596cfa9ab6e1453dbbe85df3739fef711e59477d4e5e31b8cdc2",
+          "bytes": 106880,
           "license": "CC-BY-4.0",
           "source": "fonts/kolumbus/Kolumbus_bold_variable-Regular.otf"
         },
         {
           "path": "fonts/kolumbus/Kolumbus_bold_vec-Regular.otf",
           "repoPath": "kit/fonts/kolumbus/Kolumbus_bold_vec-Regular.otf",
-          "sha256": "6975276aff17f4bccf79ec223f048a0a79cf413bb664818efc88960e833c4373",
-          "bytes": 42128,
+          "sha256": "36d72c8f3178b32b8d842a1d8260a02a6c6fada70701294728526f184c7f3a97",
+          "bytes": 48576,
           "license": "CC-BY-4.0",
           "source": "fonts/kolumbus/Kolumbus_bold_vec-Regular.otf"
         },
         {
           "path": "fonts/kolumbus/Kolumbus_variable-Regular.otf",
           "repoPath": "kit/fonts/kolumbus/Kolumbus_variable-Regular.otf",
-          "sha256": "73a8c1f95bed2cdc9b723f3e4a6d92f23262fed2d19872eedb57eba355b74b44",
-          "bytes": 300192,
+          "sha256": "07c7a2578b199905a89cdaa1602b8909a7ebb88423563ea0158ebdf418bd21b2",
+          "bytes": 305664,
           "license": "CC-BY-4.0",
           "source": "fonts/kolumbus/Kolumbus_variable-Regular.otf"
         },
@@ -45,8 +45,8 @@
         {
           "path": "fonts/kolumbus/Kolumbus_variable_bold-Regular.otf",
           "repoPath": "kit/fonts/kolumbus/Kolumbus_variable_bold-Regular.otf",
-          "sha256": "4adcb9c4aa9408c45695682121f5dfec56ca380ee4df414f134c9e8e01a5bdec",
-          "bytes": 40396,
+          "sha256": "bc7ebb4eb2636d4403e79c8fa6f22834124e8468101db3f55902ba8b247cf113",
+          "bytes": 45972,
           "license": "CC-BY-4.0",
           "source": "fonts/kolumbus/Kolumbus_variable_bold-Regular.otf"
         }

@@ -61,3 +61,7 @@ export const pipeHarmonic = (open, m) => (open ? m : 2 * m - 1);
 export const pipeShape = (open, m, u) => (open ? Math.cos(m * Math.PI * u) : Math.cos(((2 * m - 1) * Math.PI * u) / 2));
 // Number of displacement nodes strictly inside the pipe: open m - 1; closed m - 1 inside plus the closed end itself.
 export const pipeNodes = (open, m) => m - 1;
+// Pressure shape at u = x / L for the same resonance: p ~ -d(displacement)/dx, so it is a sine where the displacement is a cosine.
+// Open: sin(n pi u) (zero at both open ends: the air there is at atmospheric pressure). Closed at u = 1: sin((2m - 1) pi u / 2) (zero at the open end, largest at the closed end).
+// Time: displacement ~ shape * cos(w t), pressure ~ pressureShape * sin(w t): a quarter of a period apart.
+export const pipePressureShape = (open, m, u) => (open ? Math.sin(m * Math.PI * u) : Math.sin(((2 * m - 1) * Math.PI * u) / 2));
