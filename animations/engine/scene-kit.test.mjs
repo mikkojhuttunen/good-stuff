@@ -57,3 +57,10 @@ for (const [name, S] of Object.entries({ throws, ramp })) {
     }
   });
 }
+
+test('wrapCaption breaks at spaces and keeps every word', async () => {
+  const { wrapCaption } = await import('./scene-kit.mjs');
+  const s = 'At the very top the speed is zero, but the acceleration is still 9.81 m/s² down. Coming down it speeds up again, the same way, and lands.';
+  const lines = wrapCaption(s); assert.ok(lines.length >= 1 && lines.every((l) => l.length <= 78)); assert.equal(lines.join(' '), s);
+  assert.deepEqual(wrapCaption('short'), ['short']);
+});

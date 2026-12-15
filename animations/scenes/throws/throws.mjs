@@ -11,4 +11,4 @@ export { G, V_UP } from './clips/up.mjs';
 export { V_ANGLE } from './clips/angles.mjs';
 const clips = { up, sideways, angle, maxrange };
 export const SPEC = Object.fromEntries(Object.entries(clips).map(([n, c]) => [n, c.spec]));
-export const { DEFAULTS, CLIPS, duration, frame } = makeScene({ uid: 'throws', clips, txt: TXT });
+export const { DEFAULTS, CLIPS, duration, frame, keyCount } = makeScene({ uid: 'throws', clips, txt: TXT });

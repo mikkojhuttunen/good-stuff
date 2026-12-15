@@ -79,3 +79,17 @@ test('speeds stay under the 650 px/s rule on screen', () => {
   assert.ok(px(Math.hypot(10, 9.9), 90, SPEC.sideways.slow) < 650);
   assert.ok(px(V_ANGLE, 36, SPEC.angle.slow) < 650);
 });
+
+test('key frames: every clip has five key moments with captions in both languages, and a key frame is a pure function of the key', async () => {
+  const { keyCount } = await import('./throws.mjs');
+  for (const [name, c] of Object.entries(CLIPS)) {
+    assert.equal(keyCount(name), 5, name);
+    for (const lang of ['en', 'fi']) for (let i = 0; i < 5; i++) {
+      const a = frame({ ...c, key: i, lang }).svg; assert.equal(a, frame({ ...c, key: i, lang }).svg);
+      assert.doesNotMatch(a, /NaN|undefined|Infinity/); assert.doesNotMatch(a, /Slow motion|Hidastettu/);   // no slow-motion note on slides
+      assert.match(a, /opacity="1"/);
+    }
+    assert.notEqual(frame({ ...c, key: 0 }).svg, frame({ ...c, key: 4 }).svg);
+  }
+  assert.match(frame({ ...CLIPS.up, key: 2 }).svg, /At the very top the speed is zero/);
+});

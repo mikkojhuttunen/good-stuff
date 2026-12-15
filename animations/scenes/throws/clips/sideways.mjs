@@ -7,6 +7,7 @@ import { projectile } from '../../../engine/physics/kinematics.mjs';
 
 export const G = 9.81, H_SIDE = 5, V_SIDE = 10;
 export const spec = { dur: 7, t0: 0.6, slow: 0.4 };
+export const keys = [0.05, 0.3, 0.6, 0.9, Math.sqrt(2 * 5 / 9.81)];   // key moments (s since release): leaving, early, middle, late, landed (H = 5 m)
 
 export function draw(e) {
   const { o, P, k, T, s, add, W, fmt, clamp } = e, sc = 90, gy = 960, r = 24, xd = 250, xt = 340;
