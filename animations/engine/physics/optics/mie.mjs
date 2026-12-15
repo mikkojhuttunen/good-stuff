@@ -45,3 +45,5 @@ export function intensity(co, thetaDeg) {
 }
 // Intensity at many angles, one call; the coefficients are made once per (m, x)
 export function intensityCurve(m, x, anglesDeg) { const co = mieCoefficients(m, x); return anglesDeg.map((t) => intensity(co, t)); }
+// Intensities of the two polarisations: i1 = |S1|^2 (electric field perpendicular to the scattering plane: along the tangent of the bow) and i2 = |S2|^2 (parallel to the scattering plane: along the radius of the bow)
+export function polarised(co, thetaDeg) { const [[a, b], [c, d]] = amplitudes(co, thetaDeg); return [a * a + b * b, c * c + d * d]; }

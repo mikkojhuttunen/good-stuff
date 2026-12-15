@@ -73,3 +73,17 @@ export function airyIntensity(theta, n, k, a, wl) {
 export function geometricIntensity(theta, n, k, a, wl) {
   const t = airyT(theta, n, k, a, wl); return t < 0 ? 1 / Math.sqrt(-t) : 0;
 }
+
+// ---- Polarisation of the bow ----
+// Brewster angle (degrees) for light going from air into a medium of index n; for the internal reflection in the drop the matching angle is atan(1 / n), 36.9 degrees for water.
+export const brewster = (n) => Math.atan(n) / D2R;
+// Fresnel reflectance for light polarised perpendicular (s) and parallel (p) to the plane of incidence, air to water, incidence i (radians). The internal reflection at the matching angle r has the same values (reciprocity).
+export function fresnelSP(i, n) {
+  const r = Math.asin(Math.sin(i) / n), ci = Math.cos(i), cr = Math.cos(r), rs = (ci - n * cr) / (ci + n * cr), rp = (n * ci - cr) / (n * ci + cr);
+  return { rs: rs * rs, rp: rp * rp };
+}
+// Brightness of a ray with impact parameter b after k internal reflections, for the two polarisations (two transmissions and k reflections each), and the degree of polarisation (s - p) / (s + p).
+export function polarisedWeight(b, n, k = 1) {
+  const { rs, rp } = fresnelSP(Math.asin(b), n), s = (1 - rs) * (1 - rs) * Math.pow(rs, k), p = (1 - rp) * (1 - rp) * Math.pow(rp, k);
+  return { s, p, degree: (s - p) / (s + p), rs, rp };
+}
