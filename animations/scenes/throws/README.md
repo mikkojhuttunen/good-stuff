@@ -11,6 +11,10 @@ All motion is free flight in vacuum with g = 9.81 m/s². The clips run in slow m
 
 Physics: `engine/physics/kinematics.mjs` (`constantAccel`, `projectile`), tested in `mechanics.test.mjs` and in `throws.test.mjs` (apex, symmetry, equal height and landing time, v² sin 2θ / g, complementary angles). Nothing drawn comes from outside those functions.
 
+## Key frames for click-through slides
+
+Each clip also has five key moments (`keys` in the clip module, physical seconds; `text.mjs` `keys` holds one caption per moment, English and Finnish). Frame exporter: `export-frames.mjs scenes/throws/throws.mjs --steps --palette bench --style plain --out <dir>` writes `<clip>-steps-plain-bench/f_000i.svg` plus `steps.tex` (beamer `\only<i>` lines). `engine/render.sh <dir>/<clip>-steps-plain-bench png deck` makes the PNGs and one multi-page PDF (one page per key moment) to click through full screen, so the speaker sets the pace. Key frames have no loop fade and no slow-motion note; the caption sits below the ground line.
+
 ## Structure
 
 Built from clip modules with `engine/scene-kit.mjs`: `throws.mjs` (the scene), `text.mjs` (English and Finnish), `clips/up.mjs`, `clips/sideways.mjs`, `clips/angles.mjs` (`angle` and `maxrange`). Each clip has `spec` (length, release time, slow-motion factor) and `draw(e)`. Option `line` (`--set line=pencil`, `nib`, `beads`, `grain`) restyles the trails with the kit's hand-drawn line styles.

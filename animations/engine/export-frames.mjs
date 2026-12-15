@@ -1,6 +1,6 @@
 // Export SVG frames of a topic's clips (+ frames.json, + clips.tex for beamer).
 //   node export-frames.mjs <topic.mjs> [--clips a,b] [--style glow] [--palette nightlab] [--text 0|1] [--font Kolumbus]
-//        [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames] [--set key=value,...] [--look module.mjs]
+//        [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames] [--set key=value,...] [--look module.mjs] [--steps]
 // Then: render.sh frames/<dir> pdf png webm mp4
 import { mkdirSync, writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -19,8 +19,21 @@ const fps = +arg('fps', 25), style = arg('style', 'glow'), palette = arg('palett
 const text = arg('text', '1') !== '0', transparent = arg('transparent', '0') !== '0', lang = arg('lang', 'en'), font = arg('font', 'Kolumbus');
 const width = +arg('w', 1920), height = +arg('h', 1080), out = arg('out', 'frames');
 const set = Object.fromEntries(arg('set', '').split(',').filter(Boolean).map((kv) => { const [k, v] = kv.split('='); return [k, isNaN(+v) ? v : +v]; }));
+const steps = process.argv.includes('--steps');   // keyframe slides: one frame per key moment of a clip (clip.keys), with its caption, plus a beamer file
+if (steps && !M.keyCount) { console.error('this scene has no key moments (keyCount missing)'); process.exit(1); }
 for (const name of clips) {
-  const c = M.CLIPS[name]; if (!c) { console.error('unknown clip', name); continue; }
+  const c = M.CLIPS[name];
+  if (steps) {
+    const n = M.keyCount(name); if (!n) { console.error(name, ': no key moments, skipped'); continue; }
+    const o = { ...c, ...set, style, palette, text, transparent, lang, font, width, height, uid: name.replace(/[^a-z0-9]/gi, '') };
+    const dir = out + '/' + [name, 'steps', style, palette].join('-') + (text ? '' : '-notext') + (transparent ? '-alpha' : '');
+    mkdirSync(dir, { recursive: true });
+    for (let i = 0; i < n; i++) writeFileSync(dir + '/f_' + String(i).padStart(4, '0') + '.svg', M.frame({ ...o, key: i }).svg);
+    const base = dir.split('/').pop();
+    writeFileSync(dir + '/steps.tex', ['% written by export-frames.mjs --steps: one overlay per key moment; \\input it inside a beamer frame (needs graphicx), after render.sh <dir> pdf', ...Array.from({ length: n }, (_, i) => '\\only<' + (i + 1) + '>{\\includegraphics[width=\\textwidth]{' + base + '/pdf/f_' + String(i).padStart(4, '0') + '.pdf}}')].join('\n') + '\n');
+    console.log(dir, n, 'key frames');
+    continue;
+  } if (!c) { console.error('unknown clip', name); continue; }
   const o = { ...c, ...set, style, palette, text, transparent, lang, font, width, height, uid: name.replace(/[^a-z0-9]/gi, '') };
   const dur = M.duration(o), count = Math.max(1, Math.round(dur * fps));
   const dir = out + '/' + [name, style, palette].join('-') + (text ? '' : '-notext') + (transparent ? '-alpha' : '');

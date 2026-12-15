@@ -1,7 +1,7 @@
 # Animation to-do
 
 Focus areas, in this order of attention: **optics, laser physics, solid-state physics, statistical physics, nuclear physics, music.**
-The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; next up are forces and motion and the water-wave particle paths.
+The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; throws also has click-through key-frame slides (`--steps`, `render.sh deck`, prototype; extend to ramp and music scenes, and a `speed` option for slower clips next); next up are forces and motion and the water-wave particle paths.
 
 ## Gate: test the framework with a few demos first
 

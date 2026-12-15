@@ -5,4 +5,4 @@ import * as demo from './clips/demo.mjs';
 
 const clips = { demo };
 export const SPEC = Object.fromEntries(Object.entries(clips).map(([n, c]) => [n, c.spec]));
-export const { DEFAULTS, CLIPS, duration, frame } = makeScene({ uid: 'tm', clips, txt: TXT });
+export const { DEFAULTS, CLIPS, duration, frame, keyCount } = makeScene({ uid: 'tm', clips, txt: TXT });

@@ -10,6 +10,7 @@ import { constantAccel } from '../../../engine/physics/kinematics.mjs';
 
 export const G = 9.81, V_UP = 14;
 export const spec = { dur: 8, t0: 0.6, slow: 0.5 };
+export const keys = [0.3, 0.8, V_UP / G, 2.1, 2.6];   // key moments (s since release): thrown, rising, top, falling, nearly back at the start
 
 export function draw(e) {
   const { o, P, st, k, T, t, s, add, W, fmt, clamp } = e, m = constantAccel({ v0: V_UP, a: -G }), Tf = (2 * V_UP) / G, sc = 56, gy = 960, r = 26;

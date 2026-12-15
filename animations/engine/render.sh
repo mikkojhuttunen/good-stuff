@@ -3,6 +3,7 @@
 #   tools/render.sh frames/<dir> [pdf] [png] [webm] [mp4]     (default: all four)
 #   pdf  -> <dir>/pdf/f_0000.pdf ...  vector frames for beamer's animate package (small, sharp)
 #   png  -> <dir>/png/f_0000.png ...  raster frames (keep alpha if the frames were exported with --transparent 1)
+#   deck -> <dir>.pdf                one multi-page PDF, one page per frame: click through key frames (export-frames --steps) in any PDF viewer, full screen
 #   webm -> <dir>.webm               VP9 with alpha: OBS Media Source, Kdenlive, DaVinci, browsers
 #   mp4  -> <dir>.mp4                H.264, no alpha: pdfpc, PowerPoint, any player
 # Needs rsvg-convert (librsvg) and ffmpeg.
@@ -33,6 +34,7 @@ need_png=0; for w in $what; do case $w in png|webm|mp4) need_png=1;; esac; done
 if [[ " $what " == *" pdf "* ]]; then
   mkdir -p "$dir/pdf"; for f in "$dir"/f_*.svg; do b=$(basename "${f%.svg}"); rsvg-convert -f pdf "$f" -o "$dir/pdf/$b.pdf"; done
 fi
+if [[ " $what " == *" deck "* ]]; then rsvg-convert -f pdf -o "$dir.pdf" "$dir"/f_*.svg; fi
 if [ $need_png = 1 ]; then
   mkdir -p "$dir/png"; for f in "$dir"/f_*.svg; do b=$(basename "${f%.svg}"); rsvg-convert "$f" -o "$dir/png/$b.png"; done
 fi

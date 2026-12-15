@@ -32,5 +32,6 @@ function makeDraw(deg) {
     return { s, ranges: runs.map(p => p.range), flights: runs.map(p => p.tFlight), pos: runs.map(p => p.pos(clamp(s, 0, p.tFlight))) };
   };
 }
-export const angle = { spec, params: { angles: [30, 60] }, draw: makeDraw([30, 60]) };
-export const maxrange = { spec, params: { angles: [30, 45, 60] }, draw: makeDraw([30, 45, 60]) };
+const T30 = 2 * V_ANGLE * Math.sin(Math.PI / 6) / G, T45 = 2 * V_ANGLE * Math.sin(Math.PI / 4) / G, T60 = 2 * V_ANGLE * Math.sin(Math.PI / 3) / G;   // flight times
+export const angle = { spec, keys: [0.3, 1.0, T30, 3.0, T60], params: { angles: [30, 60] }, draw: makeDraw([30, 60]) };
+export const maxrange = { spec, keys: [0.5, 1.5, T30, T45, T60], params: { angles: [30, 45, 60] }, draw: makeDraw([30, 45, 60]) };
