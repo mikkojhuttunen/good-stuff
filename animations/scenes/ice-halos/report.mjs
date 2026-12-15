@@ -3,15 +3,27 @@
 // PDF (not committed): open the HTML in Chromium and print to A4 with background graphics, e.g. with Playwright page.pdf({ format: 'A4', printBackground: true }).
 // Numbers in the text come from engine/physics/optics/halo.mjs, computed here, so the report and the code cannot drift apart.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { writeFileSync, mkdirSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, resolve, join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rng, r1, PALETTES } from '../../engine/core.mjs';
 import { iceIndex, WL, minDeviation, refract, through, orient, angleDeg, sunDir, skyAzEl, FACES } from '../../engine/physics/optics/halo.mjs';
 
-const P = PALETTES.bench, D2R = Math.PI / 180, F = 'Kolumbus_variable, cursive';
+const P = PALETTES.bench, D2R = Math.PI / 180, F = 'Kolumbus_variable, cursive', FD = "'Openhand Deco', Kolumbus_variable, cursive";
+const KIT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../kit/fonts');
+// Fonts are embedded so the report is one self-contained file. They are subset to Latin, Greek and symbols with fontTools when it is available (a few tens of kB each); otherwise the full file is used.
+const UNI = '0020-007E,00A0-017F,0370-03FF,2010-2027,2030-203A,2070-209F,2190-21FF,2200-22FF';
+const b64 = (f) => {
+  try {
+    const tmp = mkdtempSync(join(tmpdir(), 'font-')), out = join(tmp, basename(f));
+    execFileSync('python3', ['-m', 'fontTools.subset', resolve(KIT, f), '--unicodes=' + UNI, '--output-file=' + out, '--layout-features=*'], { stdio: 'ignore' });
+    const d = readFileSync(out).toString('base64'); rmSync(tmp, { recursive: true }); return d;
+  } catch { return readFileSync(resolve(KIT, f)).toString('base64'); }
+};
 const here = dirname(fileURLToPath(import.meta.url));
-const t = (x, y, s, size = 22, c = P.ink, a = 'start', extra = '') => '<text x="' + r1(x) + '" y="' + r1(y) + '" font-family="' + F + '" font-size="' + size + '" fill="' + c + '" text-anchor="' + a + '"' + extra + '>' + s + '</text>';
+const t = (x, y, s, size = 22, c = P.ink, a = 'start', extra = '', fam = F) => '<text x="' + r1(x) + '" y="' + r1(y) + '" font-family="' + fam + '" font-size="' + size + '" fill="' + c + '" text-anchor="' + a + '"' + extra + '>' + s + '</text>';
 const line = (x1, y1, x2, y2, c = P.ink, w = 2, extra = '') => '<path d="M' + r1(x1) + ' ' + r1(y1) + ' L' + r1(x2) + ' ' + r1(y2) + '" stroke="' + c + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" ' + extra + '/>';
 const arrowHead = (x, y, ux, uy, c, s = 11) => '<path d="M' + r1(x) + ' ' + r1(y) + ' L' + r1(x - ux * s - uy * s * 0.5) + ' ' + r1(y - uy * s + ux * s * 0.5) + ' L' + r1(x - ux * s + uy * s * 0.5) + ' ' + r1(y - uy * s - ux * s * 0.5) + 'Z" fill="' + c + '"/>';
 const hexPts = (cx, cy, r, rot = 0, sy = 1) => [...Array(6).keys()].map((j) => [cx + r * Math.cos(rot + (j * Math.PI) / 3), cy - sy * r * Math.sin(rot + (j * Math.PI) / 3)]);
@@ -57,7 +69,7 @@ export function figure1() {
   const r = rng(11);
   for (let i = 0; i < 46; i++) { const x = 125 + r() * 935, y = km(10.7) + r() * (km(7.3) - km(10.7)), rot = r() * Math.PI, rr = 5 + 3 * r(); if (Math.hypot(x - cr[0], y - cr[1]) < 30) continue; s += '<path d="' + path(hexPts(x, y, rr, rot)) + '" fill="' + P.accent + '" fill-opacity=".30" stroke="' + P.accent + '" stroke-width="1.6"/>'; }
   // the sun and sunlight
-  s += '<circle cx="' + sunP[0] + '" cy="' + sunP[1] + '" r="36" fill="' + P.extra + '"/>' + t(sunP[0], sunP[1] - 52, 'Aurinko', 24, P.extra, 'middle');
+  s += '<circle cx="' + sunP[0] + '" cy="' + sunP[1] + '" r="36" fill="' + P.extra + '"/>' + t(sunP[0], sunP[1] - 52, 'Aurinko', 28, P.extra, 'middle', '', FD);
   for (const off of [-70, -35, 0, 35, 70]) { const x0 = sunP[0] + 60 * Math.cos(a1 + Math.PI / 2) * (off / 35) * 0.6 + 50 * Math.cos(a1), y0 = sunP[1] + 60 * Math.sin(a1 + Math.PI / 2) * (off / 35) * 0.6 + 50 * Math.sin(a1); const dx = Math.cos(a1), dy = Math.sin(a1), tEnd = (km(7) - y0) / dy; if (off === 0) continue; s += line(x0, y0, x0 + dx * tEnd, y0 + dy * tEnd, P.extra, 2.2, 'stroke-opacity=".45"'); }
   s += line(sunP[0] + 40 * Math.cos(a1), sunP[1] + 40 * Math.sin(a1), cr[0], cr[1], P.extra, 3.5) + arrowHead(cr[0] - 14 * Math.cos(a1), cr[1] - 14 * Math.sin(a1), Math.cos(a1), Math.sin(a1), P.extra, 12);
   // the crystal, the deflected ray and the observer
@@ -92,14 +104,15 @@ export function figure1() {
 }
 // a dendritic snowflake: six main arms, side branches at 60 degrees, recursive; depth 2
 function dendrite(cx, cy, R, depth = 3, w = 3, c = P.ink) {
-  let s = '';
+  const groups = new Map();   // one path per stroke width keeps the file small
   const arm = (x, y, ang, len, d) => {
-    const x2 = x + len * Math.cos(ang), y2 = y - len * Math.sin(ang); s += line(x, y, x2, y2, c, Math.max(1.2, w * (d / 3 + 0.4)), 'stroke-opacity=".9"');
+    const x2 = x + len * Math.cos(ang), y2 = y - len * Math.sin(ang), sw = Math.max(1.2, w * (d / 3 + 0.4)).toFixed(1);
+    groups.set(sw, (groups.get(sw) || '') + 'M' + r1(x) + ' ' + r1(y) + 'L' + r1(x2) + ' ' + r1(y2));
     if (d <= 0) return;
     for (const f of [0.38, 0.62, 0.82]) { const bx = x + f * len * Math.cos(ang), by = y - f * len * Math.sin(ang); for (const sgn of [1, -1]) arm(bx, by, ang + sgn * Math.PI / 3, len * (0.5 - 0.3 * f + 0.1), d - 1); }
   };
   for (let j = 0; j < 6; j++) arm(cx, cy, j * Math.PI / 3 + Math.PI / 6, R, depth);
-  return s;
+  return [...groups].map(([sw, d]) => '<path d="' + d + '" stroke="' + c + '" stroke-width="' + sw + '" fill="none" stroke-linecap="round" stroke-opacity=".9"/>').join('');
 }
 // a hexagonal column or plate in oblique view
 function prism3d(cx, cy, r, h, sq = 0.42) {
@@ -114,7 +127,7 @@ function prism3d(cx, cy, r, h, sq = 0.42) {
 export function figure2() {
   const W = 1100, H = 440; let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Kuvio 2"><rect width="' + W + '" height="' + H + '" fill="#fff"/>';
   const cols = [180, 550, 910];
-  s += t(cols[0], 44, 'Yläilmakehän jääkide', 26, P.accent, 'middle') + t(cols[1], 44, 'Lumihiutale (dendriitti)', 26, P.ink, 'middle') + t(cols[2], 44, 'Valon kulku kiteessä', 26, P.main, 'middle');
+  s += t(cols[0], 44, 'Yläilmakehän jääkide', 30, P.accent, 'middle', '', FD) + t(cols[1], 44, 'Lumihiutale (dendriitti)', 30, P.ink, 'middle', '', FD) + t(cols[2], 44, 'Valon kulku kiteessä', 30, P.main, 'middle', '', FD);
   for (const x of [360, 735]) s += line(x, 70, x, 400, P.ink, 1.5, 'stroke-opacity=".25" stroke-dasharray="4 6"');
   // column and plate
   s += prism3d(120, 190, 36, 120) + prism3d(235, 250, 62, 26, 0.38);
@@ -127,6 +140,40 @@ export function figure2() {
   // prism panel
   const pp = prismPanel(cols[2], 205, 92); s += pp.svg;
   s += t(cols[2] - 20, 372, 'poikkeama D ≈ ' + pp.dev.toFixed(1).replace('.', ',') + '° (minimi ' + DMIN.toFixed(1).replace('.', ',') + '°)', 20, P.main, 'middle') + t(cols[2], 410, 'valo → punainen: ulos taittuneena', 20, P.ink, 'middle');
+  return s + '</svg>';
+}
+
+
+// ---------- Figure 3: diffraction broadening of the halo ----------
+const AIRY = 1.22, LAM = 0.55;   // first zero of the Airy pattern in units of lambda / D; green light in micrometres
+const theta1 = (Dum) => (AIRY * LAM / Dum) / D2R;   // degrees
+export const diffractionAngle = theta1;
+function haloProfileFine(seed = 3, N = 30000, bin = 0.1) {
+  const r = rng(seed * 7919), dIn = [0, 0, -1], nb = Math.round(60 / bin), v = Array(nb).fill(0);
+  for (let i = 0; i < N; i++) {
+    const z = 2 * r() - 1, f = 2 * Math.PI * r(), sq = Math.sqrt(1 - z * z), R = orient([sq * Math.cos(f), sq * Math.sin(f), z], 2 * Math.PI * r());
+    for (const p of through(dIn, R, nG, ['60'])) { const a = angleDeg(p.dOut, dIn), b = Math.floor(a / bin); if (b > 0 && b < nb) v[b] += p.w / Math.sin(((b + 0.5) * bin) * D2R); }
+  }
+  return v;
+}
+function blur(v, sigmaDeg, bin = 0.1) {   // Gaussian stand-in for the Airy core, sigma = 0.36 x first zero
+  const k = Math.max(1, Math.ceil(4 * sigmaDeg / bin)), w = []; let sum = 0; for (let i = -k; i <= k; i++) { const g = Math.exp(-0.5 * ((i * bin) / sigmaDeg) ** 2); w.push(g); sum += g; }
+  return v.map((_, i) => { let a = 0; for (let j = -k; j <= k; j++) { const q = v[i + j]; if (q !== undefined) a += q * w[j + k]; } return a / sum; });
+}
+export function figure3() {
+  const W = 1100, H = 430, x0 = 110, x1 = 1040, y0 = 350, y1 = 70, lo = 17, hi = 30, bin = 0.1, v = haloProfileFine();
+  const mx = Math.max(...v.slice(100, 400)), X = (a) => x0 + ((a - lo) / (hi - lo)) * (x1 - x0), Y = (q) => y0 - (q / mx) * (y0 - y1) * 0.92;
+  const curves = [['ei diffraktiota (malli)', 0, P.accent, 3.5], ['kide 100 µm', 0.36 * theta1(100), P.extra, 3.5], ['kide 20 µm', 0.36 * theta1(20), P.main, 3.5]];
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Kuva 3"><rect width="' + W + '" height="' + H + '" fill="#fff"/>';
+  s += line(x0, y0, x1 + 10, y0, P.ink, 2.5, 'stroke-opacity=".6"') + line(x0, y0 + 0, x0, y1 - 10, P.ink, 2.5, 'stroke-opacity=".6"');
+  for (const a of [18, 20, 22, 24, 26, 28, 30]) s += line(X(a), y0, X(a), y0 + 10, P.ink, 2, 'stroke-opacity=".6"') + t(X(a), y0 + 34, a + '°', 20, P.ink, 'middle');
+  s += t((x0 + x1) / 2, y0 + 68, 'kulma auringosta', 22, P.ink, 'middle') + t(x0, y1 - 24, 'kirkkaus (suhteellinen)', 22, P.ink, 'start');
+  s += line(X(21.89), y0, X(21.89), y1 + 6, P.ink, 1.8, 'stroke-dasharray="4 6" stroke-opacity=".6"') + t(X(21.89) + 10, y1 + 24, 'minimipoikkeama 21,9°', 20, P.ink, 'start');
+  curves.forEach(([lab, sig, c, w], i) => {
+    const q = sig > 0 ? blur(v, sig) : v, pts = []; for (let b = Math.round(lo / bin); b <= Math.round(hi / bin); b++) pts.push([X((b + 0.5) * bin), Y(Math.min(q[b], mx * 1.3))]);
+    s += '<path d="' + pts.map((p, j) => (j ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1])).join('') + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round"/>';
+    s += line(690, 96 + i * 32, 725, 96 + i * 32, c, 4) + t(735, 103 + i * 32, lab + (sig > 0 ? ' (' + theta1(i === 1 ? 100 : 20).toFixed(1).replace('.', ',') + '°)' : ''), 20, P.ink, 'start');
+  });
   return s + '</svg>';
 }
 
@@ -143,11 +190,14 @@ export function html() {
   return `<!DOCTYPE html>
 <html lang="fi"><head><meta charset="utf-8"><title>Jäähalot ja sivuauringot: tekninen raportti</title>
 <style>
-@font-face { font-family: 'Kolumbus_variable'; src: url('../../../kit/fonts/kolumbus/Kolumbus_variable-Regular.otf'); }
-@font-face { font-family: 'Kolumbus_variable'; font-weight: bold; src: url('../../../kit/fonts/kolumbus/Kolumbus_variable_bold-Regular.otf'); }
+@font-face { font-family: 'Kolumbus_variable'; src: url(data:font/otf;base64,${b64('kolumbus/Kolumbus_variable-Regular.otf')}); }
+@font-face { font-family: 'Kolumbus_variable'; font-weight: bold; src: url(data:font/otf;base64,${b64('kolumbus/Kolumbus_variable_bold-Regular.otf')}); }
+@font-face { font-family: 'Openhand Deco'; font-weight: bold; src: url(data:font/ttf;base64,${b64('doodle/openhand-deco-filled.ttf')}); }
+@font-face { font-family: 'Openhand Deco'; font-weight: normal; src: url(data:font/ttf;base64,${b64('doodle/openhand-deco-normal.ttf')}); }
+@font-face { font-family: 'Openhand Deco Thin'; src: url(data:font/ttf;base64,${b64('doodle/openhand-deco-thin.ttf')}); }
 @page { size: A4; margin: 18mm 17mm; }
 body { font-family: Kolumbus_variable, cursive; color: ${P.ink}; font-size: 13.5pt; line-height: 1.5; max-width: 175mm; margin: 0 auto; }
-h1 { font-size: 27pt; line-height: 1.15; margin: 0 0 4pt; } h2 { font-size: 18pt; margin: 22pt 0 4pt; color: ${P.accent}; } h3 { font-size: 14pt; margin: 14pt 0 2pt; }
+h1, h2, h3 { font-weight: normal; } h1 { font-family: 'Openhand Deco', Kolumbus_variable, cursive; font-weight: bold; font-size: 32pt; line-height: 1.08; margin: 0 0 6pt; color: ${P.main}; } h2 { font-family: 'Openhand Deco', Kolumbus_variable, cursive; font-size: 21pt; margin: 24pt 0 4pt; color: ${P.accent}; border-bottom: 2.5px solid ${P.extra}; padding-bottom: 2pt; } h3 { font-family: 'Openhand Deco Thin', 'Openhand Deco', Kolumbus_variable, cursive; font-size: 16pt; margin: 14pt 0 2pt; color: ${P.ink}; }
 .sub { font-size: 14pt; color: #52606d; margin: 0 0 14pt; } .meta { font-size: 11pt; color: #52606d; margin-bottom: 14pt; }
 figure { margin: 12pt 0 10pt; page-break-inside: avoid; } figure svg { width: 100%; height: auto; border: 1px solid #d0d5dc; border-radius: 6px; } figcaption { font-size: 11.5pt; color: #3e4c59; margin-top: 4pt; }
 table { border-collapse: collapse; width: 100%; font-size: 12pt; margin: 8pt 0; page-break-inside: avoid; } th, td { border: 1px solid #c3cad2; padding: 4pt 7pt; text-align: left; vertical-align: top; } th { background: #eef2f6; }
@@ -159,7 +209,7 @@ ul { margin: 4pt 0 4pt 18pt; padding: 0; } li { margin: 2pt 0; } .src { font-siz
 <p class="meta">good-stuff, animaatiokokoelma (scene <em>ice-halos</em>, moduuli <em>engine/physics/optics/halo.mjs</em>). Lisenssi CC BY 4.0. Versio 2026-12-15.</p>
 
 <h2>1. Tiivistelmä</h2>
-<p>Aurinkoa ympäröivä rengas (22° halo) ja sen vierellä loistavat sivuaurinkot syntyvät valon taittumisesta pienissä, kiinteissä, kuusikulmaisissa jääkiteissä, jotka leijuvat ohuissa cirrus-pilvissä kuudesta kahteentoista kilometrin korkeudessa. Kiteet ovat kooltaan kymmenistä satoihin mikrometreihin. Maahan asti putoavat lumihiutaleet, esimerkiksi tähtimäiset dendriitit, ovat tästä poikkeavia kohteita: ne syntyvät alempana, ovat tuhatkertaisesti suurempia, haarautuneita ja ohuita, eivätkä muodosta tasaisia 60° prismapintoja. Raportti käy läpi fysiikan (Snellin laki ja prisman minimipoikkeama), antaa tulokset numeroina ja kertoo, mitä yksinkertainen malli kuvaa ja mitä ei.</p>
+<p>Aurinkoa ympäröivä rengas (22° halo) ja sen vierellä loistavat sivuaurinkot syntyvät valon taittumisesta pienissä, kiinteissä, kuusikulmaisissa jääkiteissä, jotka leijuvat ohuissa cirrus-pilvissä kuudesta kahteentoista kilometrin korkeudessa. Kiteet ovat kooltaan kymmenistä satoihin mikrometreihin. Maahan asti putoavat lumihiutaleet, esimerkiksi tähtimäiset dendriitit, ovat tästä poikkeavia kohteita: ne syntyvät alempana, ovat tuhatkertaisesti suurempia, haarautuneita ja ohuita, eivätkä muodosta tasaisia 60° prismapintoja. Raportti käy läpi fysiikan (Snellin laki, prisman minimipoikkeama ja diffraktion vaikutus halon leveyteen), antaa tulokset numeroina ja kertoo, mitä yksinkertainen malli kuvaa ja mitä ei.</p>
 
 <h2>2. Missä ilmiö tapahtuu</h2>
 <p>Kuvassa 1 on tilanteen geometria. Aurinko on kaukana, joten sen valo tulee yhdensuuntaisena. Valo kulkee ylhäällä olevan pilven läpi, ja jokin pieni kide taittaa osan siitä havaitsijan silmään. Kide poikkeuttaa 60° prisman läpi kulkevan säteen aina vähintään <b>${fi(N.d60[1])}°</b>. Silmä näkee valon suunnasta, josta se tuli, eli ${fi(N.d60[1])}° tai enemmän auringon suunnasta. Siksi halon sisäpuoli on tumma. Kiteitä on pilvessä miljardeittain ja kaikissa asennoissa, joten lähes jokaisessa suunnassa on kide, joka taittaa valoa silmään. Poikkeaman minimin kohdalla kiteet kuitenkin kasautuvat: monet eri asennoissa olevat kiteet lähettävät valoa lähes täsmälleen samaan kulmaan, ja siitä syntyy kirkas rengas.</p>
@@ -191,10 +241,20 @@ ul { margin: 4pt 0 4pt 18pt; padding: 0; } li { margin: 2pt 0; } .src { font-siz
 <h3>4.3 Sivuaurinko</h3>
 <p>Kun levymäiset kiteet putoavat ilmanvastuksen takia litteinä (c-akseli pystysuorassa) ja ne pyörivät vain pystyakselin ympäri, valo kasautuu aurinkoa vastaavalle korkeudelle, sen molemmin puolin. Etäisyys on 22°, kun aurinko on lähellä horisonttia, ja kasvaa auringon noustessa, koska säde kulkee prisman läpi vinossa. Mallin mukaan sivuauringon etäisyys on ${fi(N.sd[0].d)}° auringon korkeudella 0°, ${fi(N.sd[15].d)}° korkeudella 15° ja ${fi(N.sd[30].d)}° korkeudella 30° (atsimuuttietäisyys vastaavasti ${fi(N.sd[0].az)}°, ${fi(N.sd[15].az)}° ja ${fi(N.sd[30].az)}°). Sivuaurinko on punainen aurinkoa kohti ja sinertävä kauempana, ja levyjen pyörimisasennon vaihtelu venyttää sen ulkoreunalta vaakasuuntaiseksi hännäksi.</p>
 
+<h3>4.4 Diffraktio: miksi oikea halo on leveämpi</h3>
+<p>Geometrinen optiikka olettaa, että kide on äärettömän suuri. Todellinen kide on valon aallonpituuteen verrattuna pieni aukko, ja valo taipuu sen reunoilla. Kulmaleveys, jolle valo leviää, on suuruusluokaltaan <em>λ/D</em>, missä D on kiteen valoa läpäisevän aukon koko. Pyöreän aukon diffraktiokuvion ensimmäinen minimi on kulmassa 1,22·λ/D. Vihreälle valolle (λ = 0,55 µm) saadaan:</p>
+<table><tr><th>Kiteen koko D</th><th>10 µm</th><th>20 µm</th><th>50 µm</th><th>100 µm</th><th>1 mm</th></tr>
+<tr><td>diffraktiokulma 1,22·λ/D</td><td>${fi(diffractionAngle(10))}°</td><td>${fi(diffractionAngle(20))}°</td><td>${fi(diffractionAngle(50))}°</td><td>${fi(diffractionAngle(100))}°</td><td>${fi(diffractionAngle(1000), 2)}°</td></tr></table>
+<p>Vertailun vuoksi punaisen ja sinisen valon minimipoikkeamien ero on vain ${fi(N.d60[2] - N.d60[0])}°. Siksi:</p>
+<ul><li><b>Pienet kiteet (alle noin 50 µm).</b> Diffraktio on dispersiota suurempi: väri sekoittuu lähes valkoiseksi ja halon terävä sisäreuna pehmenee. Valoa kulkeutuu myös 22° sisäpuolelle, joten sisäpuoli ei ole täysin tumma.</li>
+<li><b>Suuremmat kiteet (100 µm ja yli).</b> Diffraktio on pienempi kuin dispersio, ja punainen sisäreuna erottuu selvästi. Siksi värikkäät halot ja sivuaurinkojen värit syntyvät suurista kiteistä ja ohuista pilvistä.</li></ul>
+<figure>${figure3()}<figcaption><b>Kuva 3.</b> Halon säteittäinen kirkkausprofiili samoista simuloiduista kiteistä kolmella tavalla: ilman diffraktiota (malli), 100 µm kiteillä ja 20 µm kiteillä. Diffraktion vaikutus on approksimoitu Gaussin sumennuksella, jonka leveys on 0,36 kertaa diffraktiokulma (Airyn kuvion ydin); se on suuntaa antava, ei tarkka laskelma.</figcaption></figure>
+<p>Dendriitille diffraktio ei sinänsä ole ongelma: millimetrien kokoisen kappaleen diffraktio on vain noin 0,04°. Ongelma on se, ettei kappaleessa ole tasaista pintaparia, joka taittaisi koko valokimpun samaan suuntaan.</p>
+
 <h2>5. Simulaatio ja mallin rajat</h2>
 <p>Raportin lukuarvot ja animaatiot tulevat yksinkertaisesta geometrisen optiikan mallista: vektorimuotoinen Snellin laki, kuusikulmaisen kiteen kaksi sivupintaa tai sivu- ja päätypinta, kiteiden asennot arvottuna (halo: täysin satunnaisia, sivuaurinko: c-akseli pystyssä, 1,5° huojunta) ja kolme tai kaksi aallonpituutta. Testit tarkistavat taitekertoimen, minimipoikkeamat (21,9° ja 45,9°), 2D- ja 3D-laskun yhtäpitävyyden, Snellin lain ja kokonaisheijastuksen, sen että satunnainen kiteiden pilvi ei lähetä valoa alle 22° kulmaan, ja sen että sivuauringon etäisyys kasvaa auringon korkeuden mukana.</p>
 <div class="box"><b>Mallin rajat.</b>
-<ul><li><b>Diffraktio puuttuu.</b> 20 µm kide hajottaa valoa noin asteen verran (kulma ≈ λ/D), joten oikea halo on leveämpi ja sen reunat pehmeämmät kuin mallin terävä rengas. Osa värityksestä on diffraktion ansiota.</li>
+<ul><li><b>Diffraktio puuttuu mallista.</b> Kohdassa 4.4 se on arvioitu erikseen: 20 µm kide hajottaa valoa noin 2°, joten oikea halo on leveämpi ja sen reunat pehmeämmät kuin mallin terävä rengas. Animaatioiden rengas on siis idealisoitu.</li>
 <li><b>Kiteet ovat ideaalisia.</b> Todelliset kiteet ovat usein ontelollisia, vääristyneitä, karheita tai päistään pyramidimaisia. Se heikentää haloja ja selittää, miksi 46° halo on harvinainen.</li>
 <li><b>Kirkkautta ei lasketa.</b> Säteitä ei painoteta poistuvan pinnan pinta-alalla eikä kiteen koko- tai muotojakaumalla, joten malli kertoo halon sijainnin ja muodon, ei sen kirkkautta.</li>
 <li><b>Vain osa halotyypeistä.</b> Ympärihalo ja tangenttikaaret (vaakasuorat pylväät) ja Parryn kaaret puuttuvat.</li>
@@ -205,6 +265,7 @@ ul { margin: 4pt 0 4pt 18pt; padding: 0; } li { margin: 2pt 0; } .src { font-siz
 <ul><li>Halo ja sivuaurinko syntyvät yläilmakehän pienissä, kiinteissä kuusikulmaisissa jääkiteissä, eivät putoavissa lumihiutaleissa.</li>
 <li>Kiteen 60° prisma antaa minimipoikkeaman ${fi(N.d60[1])}°. Se määrää halon säteen ja sen, että sisäpuoli on tumma.</li>
 <li>Sivuauringot siirtyvät auringosta poispäin auringon noustessa (${fi(N.sd[0].d)}° → ${fi(N.sd[30].d)}° korkeudella 0°…30°).</li>
+<li>Halon leveys ja värikylläisyys riippuvat kiteiden koosta: diffraktiokulma 1,22·λ/D on 20 µm kiteillä noin ${fi(diffractionAngle(20), 0)}° ja 100 µm kiteillä ${fi(diffractionAngle(100))}°, kun dispersio on alle ${fi(N.d60[2] - N.d60[0])}°.</li>
 <li>Dendriittihiutaleet eivät tee haloja: ne ovat liian suuria ja epäsäännöllisiä, eikä niiden asento pysy vakaana.</li></ul>
 
 <h2>Lähteet</h2>
