@@ -11,3 +11,5 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [N slits, envelope and the rectangular aperture](grating-and-aperture.md) | diffraction (section to be named) | to be checked | built (scenes `grating`, `rect-aperture`) |
 | [Circular aperture, Airy pattern, Rayleigh limit](airy-pattern-and-resolution.md) | diffraction and resolution (section to be named) | to be checked | built (scene `airy`) |
 | [Ice halos and sundogs](ice-halos.md) | refraction and dispersion (section to be named) | to be checked | built (scene `ice-halos`) |
+| [The rainbow](rainbow.md) | refraction and dispersion (section to be named) | to be checked | built (scene `rainbow`) |
+| [The fogbow and Mie scattering](fogbow.md) | scattering and diffraction (section to be named) | to be checked | built (scene `fogbow`) |
