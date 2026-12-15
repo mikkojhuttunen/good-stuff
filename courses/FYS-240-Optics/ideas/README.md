@@ -12,3 +12,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [Circular aperture, Airy pattern, Rayleigh limit](airy-pattern-and-resolution.md) | diffraction and resolution (section to be named) | to be checked | built (scene `airy`) |
 | [Ice halos and sundogs](ice-halos.md) | refraction and dispersion (section to be named) | to be checked | built (scene `ice-halos`) |
 | [The rainbow](rainbow.md) | refraction and dispersion (section to be named) | to be checked | built (scene `rainbow`) |
+| [The fogbow and Mie scattering](fogbow.md) | scattering and diffraction (section to be named) | to be checked | built (scene `fogbow`) |
