@@ -15,7 +15,7 @@ tools/                 check-public, sync-kit, tests
 kit/                   vendored style kit (read-only, gated sync)
 courses/
   _idea-template.md
-  FYS-240-Optics/ideas/
+  FYS-240-Optics/ideas/ (and reports/ with the generated ice-halo report in Finnish)
   FYS-310-Solid-state-physics/ideas/
   FYS-501-Laser-physics/ideas/
 themes/

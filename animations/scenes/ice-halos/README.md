@@ -7,6 +7,8 @@ Clips (16 s each):
 - `halo`: sun straight ahead and a cloud of randomly oriented crystals (30000 orientations, both the 60° side-face pair and the 90° side-end pair). The dots are where the observer sees the light, red and blue samples; nothing arrives inside 22° and the rays pile up at the minimum deviation. The fainter 46° ring comes from the 90° prism. Right: surface brightness (counts ÷ sin θ) against the angle from the sun, red edge inside, blue outside.
 - `sundogs`: plates falling flat (c-axis vertical, 1.5° wobble), random roll only. Sky window azimuth ±40°, elevation −5° to 45°; the sun climbs from 3° to 30° and back. The light piles up left and right of the sun at 22° for a low sun and farther out for a high one. Right: the sundog's azimuth distance against the sun elevation, from the same 3D tracing (the minimum azimuth the turning plates send light to).
 
+Report: `node animations/scenes/ice-halos/report.mjs` writes the Finnish technical report `courses/FYS-240-Optics/reports/ice-halos-fi.html` (two schematic figures, numbers computed from `halo.mjs`; print to A4 PDF from Chromium, the PDF is not committed). It explains that halos come from small solid hexagonal crystals in cirrus clouds, not from falling dendritic snowflakes, and lists the limits of the model.
+
 Options: `psi` (degrees, prism), `h` (sun elevation, sundogs), `seed`, `lang`, `text`.
 
 Tested (halo.test.mjs and the scene test): index of ice, 22° and 46° minimum deviations, the 2D formula against the 3D passage, Snell's law and total reflection, a random-orientation cloud has nothing inside 22° and a pile-up at 22° with a 46° bump, sundog offset 21.9° at the horizon and growing with elevation, and the scene counts.
