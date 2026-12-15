@@ -39,3 +39,37 @@ export function trace(b, n, k = 1) {
   const o = refract([d[0], d[1], 0], [-P[0], -P[1], 0], n, 1);
   return { pts, dOut: o ? [o[0], o[1]] : null };
 }
+
+// ---- Airy theory of the bow (wave optics near the minimum deviation) ----
+// Near the stationary impact parameter b0 the ray angle is theta(b) = theta0 + theta2 (b - b0)^2 / 2. Integrating the phase over the drop cross-section gives the amplitude
+// Ai(t), with t = -sign(theta2) (theta - theta0) (k a)^(2/3) (2 / |theta2|)^(1/3), k = 2 pi / wavelength and a the drop radius. The intensity is Ai(t)^2 (times a factor 1 / alpha^2 with
+// alpha = (k a |theta2| / 2)^(1/3), which only matters when wavelengths are compared). Valid for drops much larger than the wavelength (a > ~ 0.03 mm).
+// Airy function Ai(x): power series for |x| < 7, asymptotic series beyond.
+export function airyAi(x) {
+  if (Math.abs(x) < 7) {
+    const c1 = 0.355028053887817, c2 = 0.258819403792807; let f = 1, g = x, tf = 1, tg = x;
+    for (let k = 1; k < 80; k++) { tf *= x * x * x / ((3 * k - 1) * (3 * k)); tg *= x * x * x / ((3 * k) * (3 * k + 1)); f += tf; g += tg; if (Math.abs(tf) + Math.abs(tg) < 1e-18) break; }
+    return c1 * f - c2 * g;
+  }
+  const ax = Math.abs(x), z = (2 / 3) * Math.pow(ax, 1.5), q = Math.pow(ax, -0.25) / Math.sqrt(Math.PI);
+  if (x > 0) return q / 2 * Math.exp(-z) * (1 - 5 / (72 * z));
+  return q * (Math.sin(z + Math.PI / 4) - 5 / (72 * z) * Math.cos(z + Math.PI / 4));
+}
+// Geometric edge of the bow and the curvature of the ray angle there (radians per drop radius squared), by a central difference.
+export function bowEdge(n, k = 1) {
+  const b0 = minDeviationB(n, k), e = 1e-4, f = (b) => bowAngle(b, n, k) * D2R;
+  return { theta0: bowAngle(b0, n, k), theta2: (f(b0 + e) - 2 * f(b0) + f(b0 - e)) / (e * e), b0 };
+}
+// Airy argument and relative intensity at the angle theta (degrees); a and wl in the same unit (e.g. millimetres)
+export function airyT(theta, n, k, a, wl) {
+  const { theta0, theta2 } = bowEdge(n, k), kk = 2 * Math.PI / wl, sg = Math.sign(theta2);
+  return -sg * (theta - theta0) * D2R * Math.pow(kk * a, 2 / 3) * Math.pow(2 / Math.abs(theta2), 1 / 3);
+}
+export function airyIntensity(theta, n, k, a, wl) {
+  const { theta2 } = bowEdge(n, k), alpha = Math.pow(2 * Math.PI / wl * a * Math.abs(theta2) / 2, 1 / 3), A = airyAi(airyT(theta, n, k, a, wl));
+  return A * A / (alpha * alpha);
+}
+// Geometric-optics intensity near the edge for comparison: proportional to 1 / sqrt(distance inside the edge), infinite at the edge, zero outside.
+export function geometricIntensity(theta, n, k, a, wl) {
+  const t = airyT(theta, n, k, a, wl); return t < 0 ? 1 / Math.sqrt(-t) : 0;
+}

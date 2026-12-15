@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { frame, duration, CLIPS, bowStats, spectrumHex } from './rainbow.mjs';
+import { airyAi, airyT, airyIntensity, bowEdge } from '../../engine/physics/optics/raindrop.mjs';
 import { waterIndex, WL, deviation, bowAngle, minDeviationB, rainbowAngle, trace, weight } from '../../engine/physics/optics/raindrop.mjs';
 
 const base = { style: 'glow', palette: 'nightlab', width: 1920, height: 1080, uid: 't' }, D = Math.PI / 180;
@@ -47,4 +48,33 @@ test('drop clip: the followed ray moves with b; the minimum-deviation ray gives 
   const c = frame({ ...base, ...CLIPS.drop, b: 0.3 }).counts; assert.ok(c.dev > c.dmin);
   assert.ok(Math.abs(180 - c.dmin - c.bow) < 0.01); assert.ok(Math.abs(frame({ ...base, ...CLIPS.drop2, b: 0.9 }).counts.dmin - 231) < 1);
   assert.match(spectrumHex(650), /^#[0-9a-f]{6}$/);
+});
+
+test('Airy function: known values, zeros, first maximum, continuity at the series switch', () => {
+  assert.ok(Math.abs(airyAi(0) - 0.355028053887817) < 1e-12); assert.ok(Math.abs(airyAi(1) - 0.135292416312881) < 1e-12); assert.ok(Math.abs(airyAi(-1) - 0.535560883292352) < 1e-12);
+  for (const z of [-2.33810741045977, -4.08794944413097, -5.52055982809555]) assert.ok(Math.abs(airyAi(z)) < 1e-9, 'zero ' + z);
+  assert.ok(Math.abs(airyAi(-1.0187929716) - 0.5357) < 1e-3);
+  for (const x of [-7, 7]) assert.ok(Math.abs(airyAi(x - 1e-6) - airyAi(x + 1e-6)) < 1e-3);
+});
+test('Airy bow: the maximum lies inside the geometric edge, shifted by 1.019 / (scale), and light leaks outside', () => {
+  const n = waterIndex(WL.green), { theta0 } = bowEdge(n, 1), wl = 0.55e-3;
+  for (const a of [0.1, 0.5, 1]) {
+    let best = [0, -1]; for (let th = theta0 - 3; th < theta0 + 1; th += 0.002) { const I = airyIntensity(th, n, 1, a, wl); if (I > best[1]) best = [th, I]; }
+    assert.ok(best[0] < theta0 && Math.abs(airyT(best[0], n, 1, a, wl) + 1.0188) < 0.02, 'a ' + a);
+    assert.ok(airyIntensity(theta0 + 0.3, n, 1, a, wl) > 0);
+  }
+  assert.ok(Math.abs(bowEdge(n, 1).theta0 - rainbowAngle(n, 1)) < 1e-9);
+});
+test('Airy bow: smaller drops give a broader bow with the fringes farther apart (scale ~ a^(2/3))', () => {
+  const lo = frame({ ...base, ...CLIPS.airy, a: 0.1 }).counts, hi = frame({ ...base, ...CLIPS.airy, a: 1 }).counts;
+  assert.ok(Math.abs(lo.degPerT / hi.degPerT - Math.pow(10, 2 / 3)) < 1e-6); assert.ok(lo.theta0 - lo.peak > hi.theta0 - hi.peak);
+  assert.ok(lo.zerosDeg[0] < hi.zerosDeg[0]); for (let i = 1; i < 5; i++) assert.ok(hi.zerosDeg[i] < hi.zerosDeg[i - 1]);
+});
+test('Airy bow: for a large drop the average inside the edge approaches geometric optics', () => {
+  const n = waterIndex(WL.green), wl = 0.55e-3, a = 1, { theta0 } = bowEdge(n, 1); let s = 0, g = 0, c = 0;
+  for (let th = theta0 - 4; th < theta0 - 1; th += 0.0005) { s += airyIntensity(th, n, 1, a, wl); const t = airyT(th, n, 1, a, wl), al = Math.pow(2 * Math.PI / wl * a * Math.abs(bowEdge(n, 1).theta2) / 2, 1 / 3); g += 1 / (2 * Math.PI * Math.sqrt(-t)) / (al * al); c++; }
+  assert.ok(Math.abs(s / g - 1) < 0.05);
+});
+test('colors clip: red edge outside the blue edge for primary; no bad numbers', () => {
+  const c = frame({ ...base, ...CLIPS.colors, a: 0.3 }).counts; assert.ok(c.peakRed > c.peakBlue + 0.3); assert.ok(c.rings > 100);
 });
