@@ -22,3 +22,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [The northern lights: from the sun to the atoms](aurora.md) | magnetospheric particles, atomic emission (section to be named) | to be checked | built (scenes `aurora-particles`, `aurora-atoms`) |
 | [The lunar eclipse and the red Moon](lunar-eclipse.md) | refraction and scattering in the atmosphere (section to be named) | to be checked | built (scene `lunar-eclipse`) |
 | [The solar eclipse: beads, diamond ring, corona](solar-eclipse.md) | geometry of shadows, diffraction and scattering (section to be named) | to be checked | built (scene `solar-eclipse`) |
+| [Crepuscular and anticrepuscular rays](crepuscular-rays.md) | scattering and perspective (section to be named) | to be checked | built (scene `crepuscular-rays`) |

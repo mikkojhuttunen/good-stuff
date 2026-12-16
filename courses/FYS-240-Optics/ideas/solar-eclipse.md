@@ -8,4 +8,4 @@ Level: first-year optics, after the lunar eclipse (`lunar-eclipse.md`) and the E
 
 Left out: the shadow bands (rippled shadows seen just before and after totality, from the turbulence in the air), the real corona structure, the eclipse magnitude map and the curved path.
 
-Next: crepuscular and anticrepuscular rays, mirages and the superior-mirage flash, the pink lower border of the aurora (N₂ first positive), airglow and the night sky.
+Next: crepuscular and anticrepuscular rays (built, `crepuscular-rays.md`), mirages and the superior-mirage flash, the pink lower border of the aurora (N₂ first positive), airglow and the night sky.
