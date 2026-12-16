@@ -63,6 +63,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 - Done: multiple scattering in the sky, the polarised Monte Carlo and the neutral points (`multiple-scattering`, `engine/physics/optics/multiscatter.mjs`).
 - Done: the colour of the sky and the sunset, single scattering in a spherical atmosphere with haze and ozone, CIE colour (`sky-colour`, `engine/physics/optics/skycolour.mjs`).
 - Done: the lunar eclipse and the red Moon (`lunar-eclipse`, `eclipse.mjs`).
+- Done: the solar eclipse: shadow geometry, Baily's beads, the diamond ring, the corona, the path of totality (`solar-eclipse`, `solar-eclipse.mjs`). Shadow bands not modelled.
 - Done: the northern lights, from the sun to the atoms (`aurora-particles`, `aurora-atoms`, `magnetosphere.mjs`, `aurora.mjs`).
 - Done: refraction at the horizon and the green flash (`green-flash`, `refraction.mjs`).
 - Done: the Earth's shadow and the Belt of Venus, 3D single scattering and the shadow height (`earth-shadow`, `skySpectrum3` and `shadowHeight` in `skycolour.mjs`).

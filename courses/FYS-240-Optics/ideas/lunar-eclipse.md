@@ -6,4 +6,4 @@ In a lunar eclipse the Moon crosses the Earth's shadow: first the penumbra (a sl
 
 Level: first-year optics, after refraction at the horizon (`green-flash.md`), the sky colours (`sky-colour.md`) and the Earth's shadow (`earth-shadow.md`).
 
-Next: a solar eclipse (the corona, Baily's beads, shadow bands), crepuscular and anticrepuscular rays, mirages and the superior-mirage flash, the colours of N₂ first positive (the pink lower border of the aurora), airglow and the night sky.
+Next: a solar eclipse (built, `solar-eclipse.md`), crepuscular and anticrepuscular rays, mirages and the superior-mirage flash, the colours of N₂ first positive (the pink lower border of the aurora), airglow and the night sky.
