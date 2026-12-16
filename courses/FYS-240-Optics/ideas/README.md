@@ -20,3 +20,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [The Earth's shadow and the Belt of Venus](earth-shadow.md) | scattering and shadow geometry (section to be named) | to be checked | built (scene `earth-shadow`) |
 | [The green flash and refraction at the horizon](green-flash.md) | refraction in the atmosphere (section to be named) | to be checked | built (scene `green-flash`) |
 | [The northern lights: from the sun to the atoms](aurora.md) | magnetospheric particles, atomic emission (section to be named) | to be checked | built (scenes `aurora-particles`, `aurora-atoms`) |
+| [The lunar eclipse and the red Moon](lunar-eclipse.md) | refraction and scattering in the atmosphere (section to be named) | to be checked | built (scene `lunar-eclipse`) |

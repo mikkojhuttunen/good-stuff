@@ -39,7 +39,7 @@ export function columns(P, d, N = 36) {
   let O = 0; const sh = exitDist(P, d, OZR); if (sh) for (const s of sh) if (s > 1e-6) { const Q = at3(P, d, s); O += 1 / Math.max(0.06, Math.abs(dot3(Q, d) / OZR)); }
   return { R, A, O };
 }
-const tauOf = (col, nm, p) => col.R / HR * rayleighTau(nm) + col.A / HA * aerosolTau(nm, p.aerosol) + col.O * (p.ozone ? ozoneTau(nm, p.column) : 0);
+export const tauOf = (col, nm, p) => col.R / HR * rayleighTau(nm) + col.A / HA * aerosolTau(nm, p.aerosol) + col.O * (p.ozone ? ozoneTau(nm, p.column) : 0);
 export const DEFAULTS = { aerosol: 0.08, ozone: true, column: 0.3 };
 
 // radiance spectrum (relative, SUN0 units) of the sky in the direction with elevation e and azimuth phi (degrees from the sun's azimuth: 0 towards the sun, 180 away from it) for the sun at elevation h
