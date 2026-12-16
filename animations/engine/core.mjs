@@ -78,11 +78,14 @@ const FONT_FAMILIES = { Kolumbus: 'Kolumbus_variable' };   // name used in optio
 export function fontFamily(o) { const n = String((o && o.font) || 'Kolumbus').replace(/[^A-Za-z0-9 _-]/g, ''); return esc(FONT_FAMILIES[n] || n) + ', cursive'; }
 
 // Title + subtitle, top-left; dropped when o.text is false (put words in LaTeX or OBS instead).
+// Titles are set in the Openhand Deco font (kit/fonts/doodle, owner decision 2026-12-16); `titleFont: 'Kolumbus'` gives the old look. Glyphs the deco font lacks (for example the minus sign and the micro sign) fall back to Kolumbus.
+const TITLE_FONTS = { 'Openhand Deco': 'Openhand Deco Filled', 'Openhand Deco Normal': 'Openhand Deco Normal', 'Openhand Deco Thin': 'Openhand Deco Thin' };
+export function titleFamily(o) { const n = (o && o.titleFont) || 'Openhand Deco'; return n === 'Kolumbus' ? fontFamily(o) : esc(TITLE_FONTS[n] || n) + ', ' + fontFamily(o); }
 export function words(P, o, lines, op = 1) {
   if (!o.text || !lines) return '';
   const k = o.width / 1920, fam = fontFamily(o), [a, b] = lines;
   return '<g opacity="' + r1(op) + '" font-family="' + fam + '">' +
-    (a ? '<text x="' + r1(120 * k) + '" y="' + r1(130 * k) + '" font-size="' + r1(62 * k) + '" font-weight="700" fill="' + P.ink + '">' + esc(a) + '</text>' : '') +
+    (a ? '<text x="' + r1(120 * k) + '" y="' + r1(130 * k) + '" font-family="' + titleFamily(o) + '" font-size="' + r1(62 * k) + '" font-weight="700" fill="' + P.ink + '">' + esc(a) + '</text>' : '') +
     (b ? '<text x="' + r1(120 * k) + '" y="' + r1(190 * k) + '" font-size="' + r1(36 * k) + '" fill="' + P.ink + '" fill-opacity=".78">' + esc(b) + '</text>' : '') + '</g>';
 }
 
