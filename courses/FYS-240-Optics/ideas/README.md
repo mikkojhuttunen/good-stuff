@@ -19,3 +19,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [The colour of the sky and the sunset](sky-colour.md) | scattering (section to be named) | to be checked | built (scene `sky-colour`) |
 | [The Earth's shadow and the Belt of Venus](earth-shadow.md) | scattering and shadow geometry (section to be named) | to be checked | built (scene `earth-shadow`) |
 | [The green flash and refraction at the horizon](green-flash.md) | refraction in the atmosphere (section to be named) | to be checked | built (scene `green-flash`) |
+| [The northern lights: from the sun to the atoms](aurora.md) | magnetospheric particles, atomic emission (section to be named) | to be checked | built (scenes `aurora-particles`, `aurora-atoms`) |
