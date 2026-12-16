@@ -14,3 +14,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [The rainbow](rainbow.md) | refraction and dispersion (section to be named) | to be checked | built (scene `rainbow`) |
 | [The fogbow and Mie scattering](fogbow.md) | scattering and diffraction (section to be named) | to be checked | built (scene `fogbow`) |
 | [Polarisation of the rainbow](rainbow-polarisation.md) | polarisation, Fresnel and Brewster (section to be named) | to be checked | built (scene `bow-polarisation`) |
+| [Polarisation of the blue sky](sky-polarisation.md) | scattering and polarisation (section to be named) | to be checked | built (scene `sky-polarisation`) |

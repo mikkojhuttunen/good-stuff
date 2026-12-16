@@ -6,4 +6,4 @@ The back reflection inside a raindrop happens at about 40°, close to the intern
 
 Level: first-year optics, after Fresnel's equations and Brewster's angle; a vivid use of the Fresnel curves.
 
-Next: the polarisation of skylight and the rainbow against it, the 120° and 90° polarisation neutral points, polarisation of the halo and sundog light, circular polarisation of the glory.
+Skylight is in `sky-polarisation.md`. Next: the 120° and 90° polarisation neutral points, polarisation of the halo and sundog light, circular polarisation of the glory.
