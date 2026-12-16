@@ -17,3 +17,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [Polarisation of the blue sky](sky-polarisation.md) | scattering and polarisation (section to be named) | to be checked | built (scene `sky-polarisation`) |
 | [Multiple scattering and the neutral points](multiple-scattering.md) | scattering and polarisation (section to be named) | to be checked | built (scene `multiple-scattering`) |
 | [The colour of the sky and the sunset](sky-colour.md) | scattering (section to be named) | to be checked | built (scene `sky-colour`) |
+| [The Earth's shadow and the Belt of Venus](earth-shadow.md) | scattering and shadow geometry (section to be named) | to be checked | built (scene `earth-shadow`) |

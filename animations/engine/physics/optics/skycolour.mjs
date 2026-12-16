@@ -27,34 +27,34 @@ export function displayColour(spec, e = 1) { const rgb = linearRGB(spec), Y = 0.
 export function chroma(spec) { const rgb = linearRGB(spec), m = Math.max(...rgb, 1e-12); return toHex(rgb.map((v) => v / m)); }
 
 // ---- geometry
-const norm2 = (a) => Math.hypot(a[0], a[1]);
-function exitDist(P, d, R) { const b = P[0] * d[0] + P[1] * d[1], c = P[0] * P[0] + P[1] * P[1] - R * R, disc = b * b - c; return disc < 0 ? null : [-b - Math.sqrt(disc), -b + Math.sqrt(disc)]; }
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], at3 = (P, d, s) => [P[0] + d[0] * s, P[1] + d[1] * s, P[2] + d[2] * s], norm2 = (a) => Math.hypot(a[0], a[1], a[2]);
+function exitDist(P, d, R) { const b = dot3(P, d), c = dot3(P, P) - R * R, disc = b * b - c; return disc < 0 ? null : [-b - Math.sqrt(disc), -b + Math.sqrt(disc)]; }
 const alt = (P) => norm2(P) - RE;
 // column densities (km of sea-level-equivalent air) along a ray from P in direction d out of the atmosphere: { R, A, O } or null if the ground is hit first
 export function columns(P, d, N = 36) {
   const ground = exitDist(P, d, RE - 1e-6); if (ground && ground[1] > 1e-6 && ground[0] > 1e-6) return null;
   const top = exitDist(P, d, RE + TOP), L = top[1]; let R = 0, A = 0, prev = 0;
-  for (let i = 1; i <= N; i++) { const u = i / N, s = L * u * u, ds = s - prev, m = (s + prev) / 2, Q = [P[0] + d[0] * m, P[1] + d[1] * m], z = Math.max(0, alt(Q)); R += Math.exp(-z / HR) * ds; A += Math.exp(-z / HA) * ds; prev = s; }
+  for (let i = 1; i <= N; i++) { const u = i / N, s = L * u * u, ds = s - prev, m = (s + prev) / 2, Q = at3(P, d, m), z = Math.max(0, alt(Q)); R += Math.exp(-z / HR) * ds; A += Math.exp(-z / HA) * ds; prev = s; }
   // ozone: path factor through the shell at 22 km (one crossing from below, two for a ray that dips from above)
-  let O = 0; const sh = exitDist(P, d, OZR); if (sh) for (const s of sh) if (s > 1e-6) { const Q = [P[0] + d[0] * s, P[1] + d[1] * s], n = [Q[0] / OZR, Q[1] / OZR]; O += 1 / Math.max(0.06, Math.abs(n[0] * d[0] + n[1] * d[1])); }
+  let O = 0; const sh = exitDist(P, d, OZR); if (sh) for (const s of sh) if (s > 1e-6) { const Q = at3(P, d, s); O += 1 / Math.max(0.06, Math.abs(dot3(Q, d) / OZR)); }
   return { R, A, O };
 }
 const tauOf = (col, nm, p) => col.R / HR * rayleighTau(nm) + col.A / HA * aerosolTau(nm, p.aerosol) + col.O * (p.ozone ? ozoneTau(nm, p.column) : 0);
 export const DEFAULTS = { aerosol: 0.08, ozone: true, column: 0.3 };
 
-// radiance spectrum (relative, SUN0 units) of the sky in the direction (elevation e on the side `side`) for the sun at elevation h
-export function skySpectrum(e, side, h, opts = {}) {
-  const p = { ...DEFAULTS, ...opts }, O = [0, RE], ee = e * D2R, d = [side * Math.cos(ee), Math.sin(ee)], sun = [Math.cos(h * D2R), Math.sin(h * D2R)], cg = d[0] * sun[0] + d[1] * sun[1];
+// radiance spectrum (relative, SUN0 units) of the sky in the direction with elevation e and azimuth phi (degrees from the sun's azimuth: 0 towards the sun, 180 away from it) for the sun at elevation h
+export function skySpectrum3(e, phi, h, opts = {}) {
+  const p = { ...DEFAULTS, ...opts }, O = [0, 0, RE], ee = e * D2R, ph = phi * D2R, d = [Math.cos(ee) * Math.sin(ph), Math.cos(ee) * Math.cos(ph), Math.sin(ee)], sun = [0, Math.cos(h * D2R), Math.sin(h * D2R)], cg = dot3(d, sun);
   const top = exitDist(O, d, RE + TOP)[1], N = 28, out = LAMBDAS.map(() => 0), phaseR = 3 / (16 * Math.PI) * (1 + cg * cg), phaseA = (1 - G * G) / (4 * Math.PI * (1 + G * G - 2 * G * cg) ** 1.5);
   const ground = e < 0 ? exitDist(O, d, RE - 1e-6) : null, Lmax = ground && ground[1] > 0 ? Math.max(0, ground[0]) : top;
   let prev = 0;
   for (let i = 1; i <= N; i++) {
-    const u = i / N, s = Lmax * u * u, ds = s - prev, m = (s + prev) / 2, Q = [O[0] + d[0] * m, O[1] + d[1] * m], z = Math.max(0, alt(Q)); prev = s;
+    const u = i / N, s = Lmax * u * u, ds = s - prev, m = (s + prev) / 2, Q = at3(O, d, m), z = Math.max(0, alt(Q)); prev = s;
     const cs = columns(Q, sun, 20); if (!cs) continue;
-    const cv = columns(O, d, 12), colV = { R: 0, A: 0, O: 0 }; void cv;
+    const colV = { R: 0, A: 0, O: 0 };
     // view-ray column from the observer to Q, and the ozone factor of the view ray up to Q
-    colV.R = 0; colV.A = 0; { let p0 = 0; const M = 10; for (let j = 1; j <= M; j++) { const sj = m * j / M, sm = (sj + p0) / 2, Qj = [O[0] + d[0] * sm, O[1] + d[1] * sm], zj = Math.max(0, alt(Qj)); colV.R += Math.exp(-zj / HR) * (sj - p0); colV.A += Math.exp(-zj / HA) * (sj - p0); p0 = sj; } }
-    { const sh = exitDist(O, d, OZR); if (sh) for (const t of sh) if (t > 1e-6 && t < m) { const Qs = [O[0] + d[0] * t, O[1] + d[1] * t], n = [Qs[0] / OZR, Qs[1] / OZR]; colV.O += 1 / Math.max(0.06, Math.abs(n[0] * d[0] + n[1] * d[1])); } }
+    colV.R = 0; colV.A = 0; { let p0 = 0; const M = 10; for (let j = 1; j <= M; j++) { const sj = m * j / M, sm = (sj + p0) / 2, Qj = at3(O, d, sm), zj = Math.max(0, alt(Qj)); colV.R += Math.exp(-zj / HR) * (sj - p0); colV.A += Math.exp(-zj / HA) * (sj - p0); p0 = sj; } }
+    { const sh = exitDist(O, d, OZR); if (sh) for (const t of sh) if (t > 1e-6 && t < m) { const Qs = at3(O, d, t); colV.O += 1 / Math.max(0.06, Math.abs(dot3(Qs, d) / OZR)); } }
     const dens = Math.exp(-z / HR), densA = Math.exp(-z / HA);
     LAMBDAS.forEach((nm, k) => {
       const betaR = rayleighTau(nm) / HR, betaA = aerosolTau(nm, p.aerosol) / HA * SSA, T = Math.exp(-tauOf(cs, nm, p) - tauOf(colV, nm, p));
@@ -63,12 +63,22 @@ export function skySpectrum(e, side, h, opts = {}) {
   }
   return out;
 }
+// the sky in the sun's vertical plane: side +1 towards the sun, -1 away from it
+export const skySpectrum = (e, side, h, opts = {}) => skySpectrum3(e, side > 0 ? 0 : 180, h, opts);
 // direct sunlight at the ground (spectrum in SUN0 units, relative to the sun above the atmosphere) for the sun at elevation h >= -1
-export function sunSpectrum(h, opts = {}) { const p = { ...DEFAULTS, ...opts }, c = columns([0, RE], [Math.cos(h * D2R), Math.sin(h * D2R)], 80); return LAMBDAS.map((nm, k) => (c ? SUN0[k] * Math.exp(-tauOf(c, nm, p)) : 0)); }
-export const airMass = (h) => { const c = columns([0, RE], [Math.cos(h * D2R), Math.sin(h * D2R)], 80); return c ? c.R / HR : Infinity; };
+export function sunSpectrum(h, opts = {}) { const p = { ...DEFAULTS, ...opts }, c = columns([0, 0, RE], [0, Math.cos(h * D2R), Math.sin(h * D2R)], 80); return LAMBDAS.map((nm, k) => (c ? SUN0[k] * Math.exp(-tauOf(c, nm, p)) : 0)); }
+export const airMass = (h) => { const c = columns([0, 0, RE], [0, Math.cos(h * D2R), Math.sin(h * D2R)], 80); return c ? c.R / HR : Infinity; };
 // colour of a single wavelength (nm) for drawing a spectrum: the out-of-gamut parts are clipped, the brightest channel is set to 1
 export function wavelengthColour(nm) { const l = toLin(cmf(nm)).map((v) => Math.max(0, v)), m = Math.max(...l, 1e-9); return toHex(l.map((v) => v / m)); }
 // exposure that partly adapts to the brightness: 60 at the daylight zenith luminance 0.013, falling with the 0.7 power of the luminance (so twilight is darker, but not black)
 export const adaptExposure = (Y) => 60 * (0.013 / Math.max(Y, 1e-9)) ** 0.7;
 // ozone path factor for sunlight at elevation h seen from the ozone layer's height straight above the observer (a thin shell at 22 km): the slant factor of the absorption
-export const ozonePath = (h) => { const c = columns([0, RE + 20], [Math.cos(h * D2R), Math.sin(h * D2R)], 6); return c ? c.O : Infinity; };
+export const ozonePath = (h) => { const c = columns([0, 0, RE + 20], [0, Math.cos(h * D2R), Math.sin(h * D2R)], 6); return c ? c.O : Infinity; };
+// Earth's shadow: the altitude (km) at which the line of sight with elevation e and azimuth phi (from the sun's azimuth) leaves the Earth's shadow for the sun at elevation h; 0 if the ray is never in shadow
+// and TOP (100) if it is in shadow all the way out of the atmosphere. (Without refraction; a point is in shadow when the ray from it to the sun hits the ground.)
+export function shadowHeight(e, phi, h) {
+  const O = [0, 0, RE], ee = e * D2R, ph = phi * D2R, d = [Math.cos(ee) * Math.sin(ph), Math.cos(ee) * Math.cos(ph), Math.sin(ee)], sun = [0, Math.cos(h * D2R), Math.sin(h * D2R)];
+  const top = exitDist(O, d, RE + TOP)[1]; let last = 0;
+  for (let s = 0; s <= top; s += 1) { const Q = at3(O, d, s), gr = exitDist(Q, sun, RE - 1e-6); if (gr && gr[1] > 1e-6 && gr[0] > 1e-6) last = Math.max(0, alt(Q)); }
+  return Math.min(TOP, last);
+}

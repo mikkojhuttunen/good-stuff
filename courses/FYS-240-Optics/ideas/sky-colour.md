@@ -6,4 +6,4 @@ Scattering by particles much smaller than the wavelength goes as λ⁻⁴, so th
 
 Level: first-year optics, after Rayleigh scattering and sky polarisation (`sky-polarisation.md`, `multiple-scattering.md`).
 
-Next: the Earth's shadow and the Belt of Venus (the azimuth dependence), the green flash and atmospheric refraction at the horizon, the colour of the Moon in an eclipse, a real solar spectrum with the Fraunhofer lines, the colour of water (absorption instead of scattering).
+The Earth's shadow and the Belt of Venus are in `earth-shadow.md`. Next: the green flash and atmospheric refraction at the horizon, the colour of the Moon in an eclipse, a real solar spectrum with the Fraunhofer lines, the colour of water (absorption instead of scattering).
