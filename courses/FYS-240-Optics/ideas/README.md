@@ -15,3 +15,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [The fogbow and Mie scattering](fogbow.md) | scattering and diffraction (section to be named) | to be checked | built (scene `fogbow`) |
 | [Polarisation of the rainbow](rainbow-polarisation.md) | polarisation, Fresnel and Brewster (section to be named) | to be checked | built (scene `bow-polarisation`) |
 | [Polarisation of the blue sky](sky-polarisation.md) | scattering and polarisation (section to be named) | to be checked | built (scene `sky-polarisation`) |
+| [Multiple scattering and the neutral points](multiple-scattering.md) | scattering and polarisation (section to be named) | to be checked | built (scene `multiple-scattering`) |
