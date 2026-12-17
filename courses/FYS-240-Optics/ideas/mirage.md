@@ -1,0 +1,11 @@
+# Mirages and the Novaya Zemlya effect
+
+Status: built (scene `mirage`: clips `road`, `duct`, `sunl`).
+
+Light bends towards denser (cooler) air. Over a hot road the air near the ground is thin, so rays that go down at small angles turn upward before they reach it: the eye sees the sky in the road (an inferior mirage). In a strong temperature inversion the opposite happens: rays curve down more than the Earth falls away, and light can be ducted for hundreds of kilometres (a superior mirage). Then the Sun can be seen above the horizon after it has geometrically set, squeezed flat (the Novaya Zemlya effect, seen by Barents's expedition in 1597).
+
+Level: first-year optics, after refraction at the horizon (`green-flash.md`) and the sky colours.
+
+Left out: horizontal structure, colour fringes, stacked images and the Fata Morgana.
+
+Next: the pink lower border of the aurora (N₂ first positive), airglow and the night sky, halos and the green flash with the superior mirage (Sun with a green rim at low altitude).

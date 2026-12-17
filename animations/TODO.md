@@ -65,6 +65,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 - Done: the lunar eclipse and the red Moon (`lunar-eclipse`, `eclipse.mjs`).
 - Done: the solar eclipse: shadow geometry, Baily's beads, the diamond ring, the corona, the path of totality (`solar-eclipse`, `solar-eclipse.mjs`). Shadow bands not modelled.
 - Done: crepuscular and anticrepuscular rays (`crepuscular-rays`, `crepuscular.mjs`).
+- Done: mirages: the road mirage, ducting and the Novaya Zemlya effect (`mirage`, `mirage.mjs`).
 - Done: the northern lights, from the sun to the atoms (`aurora-particles`, `aurora-atoms`, `magnetosphere.mjs`, `aurora.mjs`).
 - Done: refraction at the horizon and the green flash (`green-flash`, `refraction.mjs`).
 - Done: the Earth's shadow and the Belt of Venus, 3D single scattering and the shadow height (`earth-shadow`, `skySpectrum3` and `shadowHeight` in `skycolour.mjs`).
