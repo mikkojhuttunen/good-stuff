@@ -8,4 +8,4 @@ Level: first-year optics, after refraction at the horizon (`green-flash.md`) and
 
 Left out: horizontal structure, colour fringes, stacked images and the Fata Morgana.
 
-Next: the pink lower border of the aurora (N₂ first positive), airglow and the night sky, halos and the green flash with the superior mirage (Sun with a green rim at low altitude).
+Next: the pink lower border of the aurora (built, `aurora-border.md`), airglow and the night sky, halos and the green flash with the superior mirage (Sun with a green rim at low altitude).

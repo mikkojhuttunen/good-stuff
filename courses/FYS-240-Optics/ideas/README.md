@@ -24,3 +24,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [The solar eclipse: beads, diamond ring, corona](solar-eclipse.md) | geometry of shadows, diffraction and scattering (section to be named) | to be checked | built (scene `solar-eclipse`) |
 | [Crepuscular and anticrepuscular rays](crepuscular-rays.md) | scattering and perspective (section to be named) | to be checked | built (scene `crepuscular-rays`) |
 | [Mirages and the Novaya Zemlya effect](mirage.md) | refraction in a stratified atmosphere (section to be named) | to be checked | built (scene `mirage`) |
+| [The pink lower border of the aurora](aurora-border.md) | atomic and molecular emission (section to be named) | to be checked | built (scene `aurora-border`) |
