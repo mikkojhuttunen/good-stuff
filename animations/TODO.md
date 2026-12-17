@@ -67,6 +67,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 - Done: crepuscular and anticrepuscular rays (`crepuscular-rays`, `crepuscular.mjs`).
 - Done: mirages: the road mirage, ducting and the Novaya Zemlya effect (`mirage`, `mirage.mjs`).
 - Done: the pink lower border of the aurora, N₂ first positive (`aurora-border`, `n2bands.mjs`).
+- Done: airglow and the night sky (`airglow`, `airglow.mjs`).
 - Done: the northern lights, from the sun to the atoms (`aurora-particles`, `aurora-atoms`, `magnetosphere.mjs`, `aurora.mjs`).
 - Done: refraction at the horizon and the green flash (`green-flash`, `refraction.mjs`).
 - Done: the Earth's shadow and the Belt of Venus, 3D single scattering and the shadow height (`earth-shadow`, `skySpectrum3` and `shadowHeight` in `skycolour.mjs`).

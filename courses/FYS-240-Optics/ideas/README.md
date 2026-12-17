@@ -25,3 +25,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [Crepuscular and anticrepuscular rays](crepuscular-rays.md) | scattering and perspective (section to be named) | to be checked | built (scene `crepuscular-rays`) |
 | [Mirages and the Novaya Zemlya effect](mirage.md) | refraction in a stratified atmosphere (section to be named) | to be checked | built (scene `mirage`) |
 | [The pink lower border of the aurora](aurora-border.md) | atomic and molecular emission (section to be named) | to be checked | built (scene `aurora-border`) |
+| [Airglow and the night sky](airglow.md) | emission and scattering in the atmosphere (section to be named) | to be checked | built (scene `airglow`) |

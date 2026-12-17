@@ -8,4 +8,4 @@ Level: first-year optics and an atomic physics bridge, after the northern lights
 
 Left out: other band systems (second positive, Vegard-Kaplan, Meinel), cascades and collisional redistribution of the vibrational levels, auroral structure along the line of sight.
 
-Next: airglow and the night sky (the green and the red lines at 90 and 250 km without particle precipitation, OH Meinel bands), halos and the green flash with the superior mirage, the colours of the twilight sky near the Sun.
+Next: airglow and the night sky (built, `airglow.md`), halos and the green flash with the superior mirage, the colours of the twilight sky near the Sun.
