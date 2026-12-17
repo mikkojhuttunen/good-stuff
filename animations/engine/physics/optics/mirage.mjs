@@ -6,13 +6,13 @@
 //   'inversion' a temperature rise dT through a layer at 60 m, 15 m thick      (superior mirage: ducting, Novaya Zemlya)
 export const RE = 6371000, D = Math.PI / 180, H_DENS = 8400, N0 = 2.73e-4;
 export const temperature = (h, dT = 0, mode = 'inversion') => 288 - 0.0065 * Math.min(h, 11000) + (mode === 'road' ? dT * Math.exp(-h / 0.4) : dT / (1 + Math.exp(-(h - 60) / 15)));
-export const nOf = (h, dT = 0, mode = 'inversion') => 1 + N0 * (288 / temperature(h, dT, mode)) * Math.exp(-h / H_DENS);
-const dn = (h, dT, mode) => (nOf(h + 0.02, dT, mode) - nOf(h - 0.02, dT, mode)) / 0.04;
+export const nOf = (h, dT = 0, mode = 'inversion', sc = 1) => 1 + N0 * sc * (288 / temperature(h, dT, mode)) * Math.exp(-h / H_DENS);
+const dn = (h, dT, mode, sc = 1) => (nOf(h + 0.02, dT, mode, sc) - nOf(h - 0.02, dT, mode, sc)) / 0.04;
 // gradient of the refractivity in 1/m
-export const gradient = (h, dT = 0, mode = 'inversion') => dn(h, dT, mode);
-export function ray(h0, alpha0, { dT = 0, mode = 'inversion', ds = 100, xmax = 300000, hmax = 100000, record = false, stay = 600000 } = {}) {
+export const gradient = (h, dT = 0, mode = 'inversion', sc = 1) => dn(h, dT, mode, sc);
+export function ray(h0, alpha0, { dT = 0, mode = 'inversion', ds = 100, xmax = 300000, hmax = 100000, record = false, stay = 600000, sc = 1 } = {}) {
   let r = RE + h0, phi = 0, beta = alpha0 * D, x = 0, s = 0; const pts = record ? [[0, h0]] : null;
-  const f = (r_, b) => { const h = r_ - RE, n = nOf(h, dT, mode); return [Math.sin(b), Math.cos(b) / r_, Math.cos(b) * (dn(h, dT, mode) / n + 1 / r_)]; };
+  const f = (r_, b) => { const h = r_ - RE, n = nOf(h, dT, mode, sc); return [Math.sin(b), Math.cos(b) / r_, Math.cos(b) * (dn(h, dT, mode, sc) / n + 1 / r_)]; };
   let hit = false, outcome = 'trapped';
   for (let i = 0; i < 400000; i++) {
     const h = r - RE, step = ds > 0 ? Math.min(ds, Math.max(1, 0.05 * Math.abs(h) + 1)) : 0, st = ds < 0 ? Math.min(-ds * 1, Math.max(20, 0.1 * h)) : step;
@@ -29,9 +29,9 @@ export function ray(h0, alpha0, { dT = 0, mode = 'inversion', ds = 100, xmax = 3
 }
 // true altitude of a source at infinity against the apparent altitude (the elevation at the observer), for a profile; memoised
 const cache = new Map();
-export function altitudeMap(dT, mode = 'inversion', h0 = 10, a0 = -0.6, a1 = 1.4, n = 281) {
-  const key = [dT, mode, h0, a0, a1, n].join('|'); if (cache.has(key)) return cache.get(key);
-  const rows = []; for (let i = 0; i < n; i++) { const a = a0 + ((a1 - a0) * i) / (n - 1), r = ray(h0, a, { dT, mode, ds: -400, hmax: 100000, stay: 3.0e6 }); if (r.outcome === 'escaped') rows.push([a, r.alt]); }
+export function altitudeMap(dT, mode = 'inversion', h0 = 10, a0 = -0.6, a1 = 1.4, n = 281, sc = 1) {
+  const key = [dT, mode, h0, a0, a1, n, sc].join('|'); if (cache.has(key)) return cache.get(key);
+  const rows = []; for (let i = 0; i < n; i++) { const a = a0 + ((a1 - a0) * i) / (n - 1), r = ray(h0, a, { dT, mode, ds: -400, hmax: 100000, stay: 3.0e6, sc }); if (r.outcome === 'escaped') rows.push([a, r.alt]); }
   cache.set(key, rows); return rows;
 }
 // apparent altitude(s) of a source at true altitude h: all crossings of the map; the highest one is the main image
