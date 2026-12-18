@@ -70,6 +70,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 - Done: airglow and the night sky (`airglow`, `airglow.mjs`).
 - Done: the green flash with a mirage (`mirage-flash`, `flash.mjs`).
 - Done: the twilight sky and white nights (`twilight-sky`, `twilight.mjs`).
+- Done: noctilucent clouds (`noctilucent`, `nlc.mjs`).
 - Done: the northern lights, from the sun to the atoms (`aurora-particles`, `aurora-atoms`, `magnetosphere.mjs`, `aurora.mjs`).
 - Done: refraction at the horizon and the green flash (`green-flash`, `refraction.mjs`).
 - Done: the Earth's shadow and the Belt of Venus, 3D single scattering and the shadow height (`earth-shadow`, `skySpectrum3` and `shadowHeight` in `skycolour.mjs`).

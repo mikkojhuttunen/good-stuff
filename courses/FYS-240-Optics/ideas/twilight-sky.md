@@ -8,4 +8,4 @@ Level: first-year optics, after `sky-colour.md` and `earth-shadow.md`.
 
 Left out: multiple scattering in deep twilight, clouds, the Moon, airglow and starlight, noctilucent clouds, the purple light in volcanic aerosol.
 
-Next: noctilucent clouds, a sodium laser guide star.
+Next: noctilucent clouds (built, `noctilucent.md`), a sodium laser guide star.

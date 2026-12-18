@@ -8,4 +8,4 @@ Level: first-year optics, after `green-flash.md` and `mirage.md`.
 
 Left out: inferior-mirage and sub-duct flashes, a Sun with limb darkening, stronger ducting inversions, the green ray, turbulence.
 
-Next: the colours of the twilight sky (built, `twilight-sky.md`), noctilucent clouds, a sodium laser guide star.
+Next: the colours of the twilight sky (built, `twilight-sky.md`), noctilucent clouds (built, `noctilucent.md`), a sodium laser guide star.
