@@ -27,3 +27,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [The pink lower border of the aurora](aurora-border.md) | atomic and molecular emission (section to be named) | to be checked | built (scene `aurora-border`) |
 | [Airglow and the night sky](airglow.md) | emission and scattering in the atmosphere (section to be named) | to be checked | built (scene `airglow`) |
 | [The green flash with a mirage](mirage-flash.md) | refraction and mirages (section to be named) | to be checked | built (scene `mirage-flash`) |
+| [Twilight sky colours and white nights](twilight-sky.md) | scattering in the atmosphere (section to be named) | to be checked | built (scene `twilight-sky`) |
