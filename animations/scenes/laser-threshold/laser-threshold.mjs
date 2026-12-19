@@ -34,7 +34,7 @@
 //   standing wave of ~10^15 photons. One mode; no transverse modes, hole burning, thermal effects.
 // - Gain recovers with tau_g = 0.5 Trt (real solid-state media: ~10^5 round trips), which damps
 //   the relaxation oscillations quickly.
-import { anchoredLabel as txt, BASE, r1, clamp01, seg, lerp, eio, eo, rng, palette, style, glowPath, glowDot, words, svgDoc, poly } from '../../engine/core.mjs';
+import { anchoredLabel, BASE, r1, clamp01, seg, lerp, eio, eo, rng, palette, style, glowPath, glowDot, words, svgDoc, poly } from '../../engine/core.mjs';
 
 export const DEFAULTS = {
   ...BASE, clip: 'cavity', mode: 'pulse',
@@ -216,9 +216,9 @@ export function bars(P, o, st, T, x0, y, U, g, g0, k, small = false) {
   out.push('<line x1="' + r1(xl) + '" y1="' + r1(y - bh * 1.25) + '" x2="' + r1(xl) + '" y2="' + r1(y + bh * 1.25) + '" stroke="' + P.ink + '" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/>');
   if (st.markers && Math.abs(g - kap) < 0.03 * kap) out.push(glowDot(st, P, xl, y - bh * 1.25, 9 * k, P.accent));
   const fs = small ? 24 : 30;
-  out.push(txt(P, o, x0 - 18 * k, y + 10 * k, T.gain, fs, P.extra, 'end'));
-  out.push(txt(P, o, xl, y + bh * 1.25 + 34 * k, T.loss, fs - 2, P.ink, 'middle'));
-  if (U * (g0 - g) > 60 * k) out.push(txt(P, o, x0 + U * g0 + 14 * k, y + 10 * k, T.pump, fs - 4, P.extra, 'start', 0.85));
+  out.push(anchoredLabel(P, o, x0 - 18 * k, y + 10 * k, T.gain, fs, P.extra, 'end'));
+  out.push(anchoredLabel(P, o, xl, y + bh * 1.25 + 34 * k, T.loss, fs - 2, P.ink, 'middle'));
+  if (U * (g0 - g) > 60 * k) out.push(anchoredLabel(P, o, x0 + U * g0 + 14 * k, y + 10 * k, T.pump, fs - 4, P.extra, 'start', 0.85));
   return out.join('');
 }
 const SIG = 0.033, LAM = 0.018;   // packet width and carrier period, in round trips (time units)
@@ -278,9 +278,9 @@ export function scene(P, o, st, G, t, state, xMax) {
 }
 export function mirrorLabels(P, o, G, T) {
   const k = G.k;
-  return txt(P, o, G.xL, G.yc - 160 * G.s, 'R = ' + Math.round(o.Rback * 100) + ' %', 28, P.ink, 'middle', 0.85) +
-    txt(P, o, G.xR, G.yc - 160 * G.s, 'R = ' + Math.round(o.Rout * 100) + ' % · T = ' + Math.round((1 - o.Rout) * 100) + ' %', 28, P.ink, 'middle', 0.85) +
-    txt(P, o, (G.xL + G.xR) / 2, G.yc + 215 * G.s, T.medium + ' (n = ' + o.n + ') + ' + T.pump, 28, P.extra, 'middle') + (k ? '' : '');
+  return anchoredLabel(P, o, G.xL, G.yc - 160 * G.s, 'R = ' + Math.round(o.Rback * 100) + ' %', 28, P.ink, 'middle', 0.85) +
+    anchoredLabel(P, o, G.xR, G.yc - 160 * G.s, 'R = ' + Math.round(o.Rout * 100) + ' % · T = ' + Math.round((1 - o.Rout) * 100) + ' %', 28, P.ink, 'middle', 0.85) +
+    anchoredLabel(P, o, (G.xL + G.xR) / 2, G.yc + 215 * G.s, T.medium + ' (n = ' + o.n + ') + ' + T.pump, 28, P.extra, 'middle') + (k ? '' : '');
 }
 
 // steady lasing (g = kappa): the centre amplitude follows gain and mirror steps, same every round trip
@@ -339,8 +339,8 @@ export function frame(opts = {}) {
     const ampAt = steadyAmp(p, tauAt, 0.8, kap);
     body.push(scene(P, o, st, G, t, { g: kap, g0: kap, packet: { tauAt, ampAt, gAt: () => kap } }, xMax));
     body.push(mirrorLabels(P, o, G, T));
-    body.push(txt(P, o, xMax, G.yc - 50 * k, T.output, 30, P.main, 'end'));
-    body.push(txt(P, o, xMax, G.yc + 215 * G.s, T.slow, 24, P.ink, 'end', 0.6));
+    body.push(anchoredLabel(P, o, xMax, G.yc - 50 * k, T.output, 30, P.main, 'end'));
+    body.push(anchoredLabel(P, o, xMax, G.yc + 215 * G.s, T.slow, 24, P.ink, 'end', 0.6));
     Object.assign(counts, { roundTrips: dur / o.Trt, kappa: r1(kap * 100) / 100 });
   } else if (ph && o.clip === 'below-threshold') {
     const g0 = o.g0Below, L = photonLoop(o, G, g0, t, dur), g = L.snapA.g * (1 - L.w) + L.snapB.g * L.w;
@@ -353,7 +353,7 @@ export function frame(opts = {}) {
     body.push(scene(P, o, st, G, t, { g: s.g, g0, balls: [{ snap: s, op: 1 }] }, xMax));
     body.push(mirrorLabels(P, o, G, T));
     body.push(bars(P, o, st, T, bx, barsY, U, s.g, g0, k));
-    body.push(txt(P, o, xMax, G.yc - 50 * k, T.out + ': ' + s.outCount, 30, P.main, 'end'));
+    body.push(anchoredLabel(P, o, xMax, G.yc - 50 * k, T.out + ': ' + s.outCount, 30, P.main, 'end'));
     Object.assign(counts, { g: Math.round(s.g * 100) / 100, balls: s.n, out: s.outCount });
   } else if (o.clip === 'below-threshold' || o.clip === 'at-threshold' || o.clip === 'above-threshold') {
     const R = packetRun(o, G, dur), ref = o.clip === 'above-threshold' ? Iss : 1;
@@ -375,15 +375,15 @@ export function frame(opts = {}) {
         const yl = bot - (bot - top) * kap / gMax;
         body.push('<line x1="' + r1(x0) + '" y1="' + r1(yl) + '" x2="' + r1(x0 + pw) + '" y2="' + r1(yl) + '" stroke="' + P.ink + '" stroke-width="' + r1(3 * k) + '"/>');
         body.push('<path d="' + poly([[x0, bot], [X(Math.max(p, 0.001)), bot - (bot - top) * p / gMax]]) + '" fill="none" stroke="' + P.extra + '" stroke-opacity=".45" stroke-width="' + r1(2.5 * k) + '" stroke-dasharray="' + r1(8 * k) + ' ' + r1(6 * k) + '"/>');
-        body.push(txt(P, o, x0 + pw, yl - 14 * k, T.loss, 26, P.ink, 'end'));
-        if (p > 1.6) body.push(txt(P, o, X(p) - 10 * k, bot - (bot - top) * p / gMax - 14 * k, T.nolight, 24, P.extra, 'end', 0.8));
+        body.push(anchoredLabel(P, o, x0 + pw, yl - 14 * k, T.loss, 26, P.ink, 'end'));
+        if (p > 1.6) body.push(anchoredLabel(P, o, X(p) - 10 * k, bot - (bot - top) * p / gMax - 14 * k, T.nolight, 24, P.extra, 'end', 0.8));
       }
       const d = (tt) => { const pp = lerp(0, o.pumpMax, eio(seg(tt, 0.3, dur - 0.6))), n = Math.max(2, Math.ceil(120 * pp / o.pumpMax) + 1); return poly(Array.from({ length: n }, (_, i) => { const g0 = Math.max(0, pp) * i / (n - 1); return [X(g0), Y(g0)]; })); };
       body.push(glowPath({ ...st, strobe: 0, envelope: false }, P, d, t, k, { color: col }));
       if (st.markers) body.push(glowDot(st, P, X(p), Y(p), 10 * k, P.accent));
-      body.push(txt(P, o, x0 + pw + 20 * k, bot + 44 * k, T.pump + ' →', 28, P.ink, 'end', 0.85));
-      body.push(txt(P, o, x0 + 14 * k, top - 4 * k, kind === 'power' ? T.power : T.gain, 30, col, 'start'));
-      body.push(txt(P, o, xt, bot + 44 * k, T.threshold, 26, P.accent, 'middle', 0.4 + 0.6 * tOp));
+      body.push(anchoredLabel(P, o, x0 + pw + 20 * k, bot + 44 * k, T.pump + ' →', 28, P.ink, 'end', 0.85));
+      body.push(anchoredLabel(P, o, x0 + 14 * k, top - 4 * k, kind === 'power' ? T.power : T.gain, 30, col, 'start'));
+      body.push(anchoredLabel(P, o, xt, bot + 44 * k, T.threshold, 26, P.accent, 'middle', 0.4 + 0.6 * tOp));
     }
     const s = steady(p, kap, o.beta);
     Object.assign(counts, { pump: r1(p * 100) / 100, gain: r1(s.g * 100) / 100, output: r1(s.q * 100) / 100 });
@@ -400,7 +400,7 @@ export function frame(opts = {}) {
       } else state = { g: kap, g0, packet: { tauAt, ampAt: steadyAmp(p, tauAt, name === 'at' ? 0.45 : 0.95, kap), gAt: () => kap } };
       body.push(scene(P, o, sst, Gs, t, state, xm));
       body.push(bars(P, o, st, T, cx - 110 * k, Gs.yc + 200 * k, 110 * k * 0.9, state.g, g0, sk * 1.6, true));
-      body.push(txt(P, o, cx, Gs.yc - 125 * k, T[name], 34, P.ink, 'middle'));
+      body.push(anchoredLabel(P, o, cx, Gs.yc - 125 * k, T[name], 34, P.ink, 'middle'));
     }
     Object.assign(counts, { columns: 3 });
   }

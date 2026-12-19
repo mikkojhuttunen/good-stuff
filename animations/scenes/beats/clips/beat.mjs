@@ -18,6 +18,6 @@ export function draw(e) {
   add(line(C, (x) => twoTones(F1, F2, x).y, 'sum', P.main, 5));
   if (s > 0 && s < WIN) { const [px, py] = C.tf([u, 0]); add('<path d="M' + px.toFixed(1) + ' ' + (C.box[1] - 20 * k).toFixed(1) + ' V' + (C.box[1] + C.box[3]).toFixed(1) + '" stroke="' + P.ink + '" stroke-opacity=".25" stroke-width="' + (2 * k).toFixed(1) + '" stroke-dasharray="' + (2 * k) + ' ' + (6 * k) + '"/>'); }
   W(160, 360, T.tone1(F1), 32, P.accent); W(160, 530, T.tone2(F2), 32, P.extra); W(160, 720, T.sum, 32, P.main);
-  W(160, 250, T.formula, 36, P.ink); W(1000, 250, T.beatRate(beatFrequency(F1, F2)), 36, P.main); W(160, 295, T.slowed, 28, P.ink);
+  W(160, 250, T.formula, 36, P.ink); W(1000, 250, T.beatRate(beatFrequency(F1, F2)), 36, P.main); if (!Number.isInteger(o.key)) W(160, 295, T.slowed, 28, P.ink);
   return { u, f: beatFrequency(F1, F2) };
 }

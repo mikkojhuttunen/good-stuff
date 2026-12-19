@@ -80,7 +80,7 @@ export function fontFamily(o) { const n = String((o && o.font) || 'Kolumbus').re
 // Title + subtitle, top-left; dropped when o.text is false (put words in LaTeX or OBS instead).
 // Titles are set in the Openhand Deco font (kit/fonts/doodle, owner decision 2026-12-16); `titleFont: 'Kolumbus'` gives the old look. Glyphs the deco font lacks (for example the minus sign and the micro sign) fall back to Kolumbus.
 const TITLE_FONTS = { 'Openhand Deco': 'Openhand Deco Filled', 'Openhand Deco Normal': 'Openhand Deco Normal', 'Openhand Deco Thin': 'Openhand Deco Thin' };
-export function titleFamily(o) { const n = (o && o.titleFont) || 'Openhand Deco'; return n === 'Kolumbus' ? fontFamily(o) : esc(TITLE_FONTS[n] || n) + ', ' + fontFamily(o); }
+export function titleFamily(o) { const n = (o && o.titleFont) || (o?.palette === 'bench' ? 'Kolumbus' : 'Openhand Deco'); return n === 'Kolumbus' ? fontFamily(o) : esc(TITLE_FONTS[n] || n) + ', ' + fontFamily(o); }
 export function words(P, o, lines, op = 1) {
   if (!o.text || !lines) return '';
   const k = o.width / 1920, fam = fontFamily(o), [a, b] = lines;

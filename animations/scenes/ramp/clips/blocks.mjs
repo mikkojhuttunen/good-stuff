@@ -42,6 +42,6 @@ export function draw(e) {
   W(1660, yBar - G * H_DROP * unit + 10, T.total + ' ' + fmt(G * H_DROP) + ' J', 28, P.ink);
   W(1660, 330, T.pot, 32, dark(potEdge)); W(1660, 375, T.kin, 32, P.ink);
   W(160, 790, T.clock(fmt(Math.max(0, s), 2)), 36, P.ink);
-  info.forEach((b, i) => W(160, 850 + i * 50, T.speed(T.names[i], fmt(b.v, 2)) + (b.done ? T.arrived(fmt(b.T, 2)) : ''), 36, dark(b.col)));
+  info.forEach((b, i) => W(160, 840 + i * 46, T.speed(T.names[i], fmt(b.v, 2)) + (b.done ? T.arrived(fmt(b.T, 2)) : ''), 36, dark(b.col)));
   return { s, v: info.map(b => b.v), pe: info.map(b => b.pe), ke: info.map(b => b.ke), x: info.map(b => b.x), arrive: info.map(b => b.T), done: info.map(b => b.done), vEnd: Math.sqrt(2 * G * H_DROP) };
 }

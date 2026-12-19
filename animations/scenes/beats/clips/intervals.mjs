@@ -18,6 +18,6 @@ export function draw(e) {
     W(pl.tf([i + 1, 0])[0] / k - 7.5 * iv.short.length, 900, iv.short, 30, i === cur ? P.extra : P.ink);
   });
   if (cur >= 0) { const iv = IV[cur]; W(200, 255, T.pick(iv.name, iv.num, iv.den, fmt(cents(iv.num / iv.den), 1), fmt(100 * iv.semitones, 0), fmt(tuningBeat(iv, F0), 1)), 30, P.extra); }
-  W(200, 980, T.hint, 30, P.ink);
+  if (!Number.isInteger(o.key)) W(200, 980, T.hint, 30, P.ink);
   return { shown, cur };
 }

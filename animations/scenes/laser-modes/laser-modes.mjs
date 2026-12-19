@@ -28,7 +28,7 @@
 // - Modes are drawn in separate rows for clarity; they occupy the same space.
 // - No gain diffusion (it washes the holes out), no inhomogeneous broadening, one transverse mode,
 //   interference between different modes in the gain averaged out (fast beating).
-import { anchoredLabel as txt, BASE, r1, clamp01, seg, lerp, eio, rng, palette, style, glowPath, glowDot, words, svgDoc, poly } from '../../engine/core.mjs';
+import { anchoredLabel, BASE, r1, clamp01, seg, lerp, eio, rng, palette, style, glowPath, glowDot, words, svgDoc, poly } from '../../engine/core.mjs';
 
 export const DEFAULTS = {
   ...BASE, clip: 'standing-vs-travelling',
@@ -130,7 +130,7 @@ function ringMirrors(P, R, k) {
 function diode(P, o, x, y, k, label) {   // optical diode (isolator): a box with an arrow
   return '<rect x="' + r1(x - 34 * k) + '" y="' + r1(y - 22 * k) + '" width="' + r1(68 * k) + '" height="' + r1(44 * k) + '" rx="' + r1(6 * k) + '" fill="' + P.ground + '" stroke="' + P.ink + '" stroke-width="' + r1(3 * k) + '"/>' +
     '<path d="M' + r1(x - 18 * k) + ' ' + r1(y) + 'L' + r1(x + 14 * k) + ' ' + r1(y) + 'M' + r1(x + 4 * k) + ' ' + r1(y - 10 * k) + 'L' + r1(x + 16 * k) + ' ' + r1(y) + 'L' + r1(x + 4 * k) + ' ' + r1(y + 10 * k) + '" fill="none" stroke="' + P.ink + '" stroke-width="' + r1(3.5 * k) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
-    txt(P, o, x, y - 34 * k, label, 22, P.ink, 'middle', 0.8);
+    anchoredLabel(P, o, x, y - 34 * k, label, 22, P.ink, 'middle', 0.8);
 }
 // Intensity strip: stripes with opacity ~ intensity (sampled)
 function strip(P, x0, w, y, h, f, col, n = 160) {
@@ -167,7 +167,7 @@ function gainPanel(P, o, st, T, sim, snap, x0, y0, w, h, k, ring) {
   out.push('<path d="' + poly([[x0, y0 + h], ...pts, [x0 + w, y0 + h]]) + 'Z" fill="' + P.extra + '" fill-opacity=".28"/>');
   out.push(glowPath({ ...st, trails: 0, strobe: 0, envelope: false }, P, () => poly(pts), 0, k * 0.8, { color: P.extra }));
   out.push(line(P, x0, Y(snap.g0), x0 + w, Y(snap.g0), P.extra, 2.5 * k, 0.6, r1(10 * k) + ' ' + r1(8 * k)));
-  out.push(txt(P, o, x0 + w - 8 * k, Y(snap.g0) - 10 * k, T.nolight, 22, P.extra, 'end', 0.8));
+  out.push(anchoredLabel(P, o, x0 + w - 8 * k, Y(snap.g0) - 10 * k, T.nolight, 22, P.extra, 'end', 0.8));
   // intensity pattern of each lasing mode (thin), q0 in main, the others in accent
   const Imax = Math.max(...snap.I, 0.05);
   sim.qs.forEach((q, m) => {
@@ -176,7 +176,7 @@ function gainPanel(P, o, st, T, sim, snap, x0, y0, w, h, k, ring) {
     for (let i = 0; i <= 200; i++) { const zz = 0.35 + 0.3 * i / 200, s = ring ? 1 : 2 * Math.sin(q * Math.PI * zz) ** 2; ip.push([x0 + w * i / 200, y0 + h - h * 0.45 * s * f]); }
     out.push('<path d="' + poly(ip) + '" fill="none" stroke="' + col + '" stroke-opacity="' + r1(0.35 + 0.5 * f) + '" stroke-width="' + r1(2.5 * k) + '"/>');
   });
-  out.push(txt(P, o, x0, y0 - 14 * k, T.gainz, 28, P.extra));
+  out.push(anchoredLabel(P, o, x0, y0 - 14 * k, T.gainz, 28, P.extra));
   return out.join('');
 }
 function spectrumPanel(P, o, st, T, sim, snap, x0, y0, w, h, k) {
@@ -185,7 +185,7 @@ function spectrumPanel(P, o, st, T, sim, snap, x0, y0, w, h, k) {
   const cur = []; for (let i = 0; i <= 80; i++) { const m = -0.5 + M * i / 80, q = o.q0 - 3 + m; cur.push([x0 + w * (m + 0.5) / M, Y(snap.g0 / (1 + ((q - o.q0) / o.gainW) ** 2))]); }
   out.push('<path d="' + poly(cur) + '" fill="none" stroke="' + P.extra + '" stroke-opacity=".55" stroke-width="' + r1(2.5 * k) + '" stroke-dasharray="' + r1(8 * k) + ' ' + r1(6 * k) + '"/>');
   out.push(line(P, x0, Y(1), x0 + w, Y(1), P.ink, 3 * k));
-  out.push(txt(P, o, x0 + w + 8 * k, Y(1) + 8 * k, T.loss, 24, P.ink));
+  out.push(anchoredLabel(P, o, x0 + w + 8 * k, Y(1) + 8 * k, T.loss, 24, P.ink));
   // power bars under the axis, modal gain dots on top
   const Imax = Math.max(o.g0To / 1 - 1, 0.5), bh = 120 * k;
   sim.qs.forEach((q, m) => {
@@ -194,9 +194,9 @@ function spectrumPanel(P, o, st, T, sim, snap, x0, y0, w, h, k) {
     if (Iv > 0.004) out.push('<rect x="' + r1(x - 14 * k) + '" y="' + r1(y0 + h + 14 * k) + '" width="' + r1(28 * k) + '" height="' + r1(bh * clamp01(Iv / Imax)) + '" fill="' + col + '" fill-opacity=".9"/>');
     out.push(glowDot(st, P, x, Y(snap.G[m]), 8 * k, P.extra, 1));
   });
-  out.push(txt(P, o, x0, y0 - 14 * k, T.gain + ' · ' + T.modes, 28, P.extra));
-  out.push(txt(P, o, x0 - 12 * k, y0 + h + 40 * k, T.power, 22, P.main, 'end', 0.9));
-  out.push(txt(P, o, x0 + w, y0 + 20 * k, T.pump + ' ' + snap.g0.toFixed(1), 24, P.extra, 'end', 0.85));
+  out.push(anchoredLabel(P, o, x0, y0 - 14 * k, T.gain + ' · ' + T.modes, 28, P.extra));
+  out.push(anchoredLabel(P, o, x0 - 12 * k, y0 + h + 40 * k, T.power, 22, P.main, 'end', 0.9));
+  out.push(anchoredLabel(P, o, x0 + w, y0 + 20 * k, T.pump + ' ' + snap.g0.toFixed(1), 24, P.extra, 'end', 0.85));
   return out.join('');
 }
 
@@ -214,16 +214,16 @@ export function frame(opts = {}) {
     body.push(glowPath(st, P, standingD(x0, L, yS, A * 1.5, q, w, 0), t, k, { envelope: [standingD(x0, L, yS, A * 1.5, q, 0, 0)(0), standingD(x0, L, yS, -A * 1.5, q, 0, 0)(0)], strobeD: (j, J) => standingD(x0, L, yS, A * 1.5, q, w, 0)(t - j / J / (w / TAU)) }));
     if (st.markers) for (let n = 1; n < q; n++) body.push(glowDot(st, P, x0 + L * n / q, yS, 7 * k, P.accent));
     body.push(strip(P, x0, L, 525 * k, 24 * k, (z) => Math.sin(q * Math.PI * z) ** 2, P.main));
-    body.push(txt(P, o, x0 - 40 * k, yR + 10 * k, T.right, 26, P.ink, 'end', 0.8), txt(P, o, x0 - 40 * k, yL + 10 * k, T.left, 26, P.ink, 'end', 0.8));
-    body.push(txt(P, o, x0 - 40 * k, yS + 10 * k, T.sum, 26, P.main, 'end'), txt(P, o, x0 - 40 * k, 545 * k, T.intensity, 24, P.ink, 'end', 0.8));
+    body.push(anchoredLabel(P, o, x0 - 40 * k, yR + 10 * k, T.right, 26, P.ink, 'end', 0.8), anchoredLabel(P, o, x0 - 40 * k, yL + 10 * k, T.left, 26, P.ink, 'end', 0.8));
+    body.push(anchoredLabel(P, o, x0 - 40 * k, yS + 10 * k, T.sum, 26, P.main, 'end'), anchoredLabel(P, o, x0 - 40 * k, 545 * k, T.intensity, 24, P.ink, 'end', 0.8));
     // ring: P = 2L so its mode spacing matches; the wave goes round one way only
     const R = ringGeom(x0 + 100 * k, 680 * k, 1000 * k, 200 * k);
     body.push(ringMirrors(P, R, k));
     body.push(glowPath(st, P, (tt) => ringWaveDs(R, A, q, v, tt), t, k, { strobeD: (j, J) => ringWaveDs(R, A, q, v, t - j / J * R.P / q / v) }));
     body.push(diode(P, o, R.x0 + R.W / 2, R.y0, k, T.diode));
     body.push(strip(P, R.x0, R.W, 945 * k, 24 * k, () => 0.55, P.main));
-    body.push(txt(P, o, R.x0 - 40 * k, R.y0 + R.H / 2 + 10 * k, T.ring, 26, P.main, 'end'), txt(P, o, R.x0 - 20 * k, 965 * k, T.intensity, 24, P.ink, 'end', 0.8));
-    body.push(txt(P, o, R.x0 + R.W + 20 * k, 965 * k, T.even, 24, P.main, 'start', 0.9), txt(P, o, x0 + L + 40 * k, 545 * k, T.node, 24, P.accent, 'start', 0.9));
+    body.push(anchoredLabel(P, o, R.x0 - 40 * k, R.y0 + R.H / 2 + 10 * k, T.ring, 26, P.main, 'end'), anchoredLabel(P, o, R.x0 - 20 * k, 965 * k, T.intensity, 24, P.ink, 'end', 0.8));
+    body.push(anchoredLabel(P, o, R.x0 + R.W + 20 * k, 965 * k, T.even, 24, P.main, 'start', 0.9), anchoredLabel(P, o, x0 + L + 40 * k, 545 * k, T.node, 24, P.accent, 'start', 0.9));
     Object.assign(counts, { q, periods: r1(dur * w / TAU) });
   } else if (o.clip === 'hole-burning' || o.clip === 'ring-no-holes') {
     const ring = o.clip === 'ring-no-holes', sim = shb(o, ring), snap = sim.at(t), Iref = Math.max(o.g0To - 1, 0.5), A = 30 * k;
@@ -238,7 +238,7 @@ export function frame(opts = {}) {
         if (!(q in rows)) continue;
         const a = A * Math.min(1.3, Math.sqrt(I / Iref)), col = q === o.q0 ? P.main : P.accent, y = yc + rows[q];
         body.push('<g opacity="' + r1(clamp01(a / (6 * k))) + '">' + glowPath({ ...st, strobe: 0 }, P, standingD(x0, L, y, a, q, wq(q), 0), t, k * 0.85, { color: col, envelope: [standingD(x0, L, y, a, q, 0, 0)(0), standingD(x0, L, y, -a, q, 0, 0)(0)] }) + '</g>');
-        body.push(txt(P, o, x0 - 40 * k, y + 9 * k, 'q = ' + q, 24, col, 'end', 0.9));
+        body.push(anchoredLabel(P, o, x0 - 40 * k, y + 9 * k, 'q = ' + q, 24, col, 'end', 0.9));
       }
     } else {
       const R = ringGeom(x0 + 100 * k, 280 * k, 1000 * k, 200 * k);
@@ -255,7 +255,7 @@ export function frame(opts = {}) {
     body.push(line(P, mx0, my, gx, gy, P.ink, 1.5 * k, 0.35, r1(6 * k) + ' ' + r1(6 * k)), line(P, mx1, my, gx + gw, gy, P.ink, 1.5 * k, 0.35, r1(6 * k) + ' ' + r1(6 * k)));
     body.push(gainPanel(P, o, st, T, sim, snap, gx, gy, gw, gh, k, ring));
     body.push(spectrumPanel(P, o, st, T, sim, snap, 1340 * k, 600 * k, 440 * k, 250 * k, k));
-    body.push(txt(P, o, 1780 * k, 1050 * k, T.clocks, 20, P.ink, 'end', 0.55));
+    body.push(anchoredLabel(P, o, 1780 * k, 1050 * k, T.clocks, 20, P.ink, 'end', 0.55));
     Object.assign(counts, { pump: r1(snap.g0 * 10) / 10, lasing: lasing.filter(([, , I]) => I > 0.05).map(([q]) => q).join(' ') });
   } else if (o.clip === 'several-modes' || o.clip === 'mode-locked') {
     const n = o.nModes, qs = Array.from({ length: n }, (_, i) => o.q0 - Math.floor(n / 2) + i), R = rng(o.seed);
@@ -264,7 +264,7 @@ export function frame(opts = {}) {
     qs.forEach((q, i) => {
       const y = top + i * rowH, col = q === o.q0 ? P.main : P.accent;
       body.push('<g opacity=".7">' + glowPath({ ...st, trails: 0, strobe: 0, envelope: false, glow: false }, P, standingD(x0, L, y, a0 * amps[i], q, wq(q), phis[i]), t, k * 0.5, { color: col }) + '</g>');
-      body.push(txt(P, o, x0 - 40 * k, y + 8 * k, 'q = ' + q, 20, col, 'end', 0.8));
+      body.push(anchoredLabel(P, o, x0 - 40 * k, y + 8 * k, 'q = ' + q, 20, col, 'end', 0.8));
     });
     // total field: the sum of all modes (same space; rows above are the parts)
     const yT = top + rowH * (n - 1) + 150 * k, sumA = 120 * k / amps.reduce((s, a) => s + a, 0);
@@ -272,7 +272,7 @@ export function frame(opts = {}) {
     const mt = top - 50 * k, mb = yT + 135 * k;
     body.push(mirrorV(P, x0 - 14 * k, (mt + mb) / 2, (mb - mt) / 2, k), mirrorV(P, x0 + L + 14 * k, (mt + mb) / 2, (mb - mt) / 2, k, true, -1));
     body.push(glowPath({ ...st, strobe: 0, envelope: false }, P, totD, t, k));
-    body.push(txt(P, o, x0 - 40 * k, yT + 8 * k, T.field, 26, P.main, 'end'));
+    body.push(anchoredLabel(P, o, x0 - 40 * k, yT + 8 * k, T.field, 26, P.main, 'end'));
     // output power vs time (cycle-averaged): window of two round trips, newest at the right
     const rt = 1 / df, pw = (tt) => { let re = 0, im = 0; qs.forEach((q, i) => { const s = q % 2 ? -1 : 1, ph = wq(q) * tt + phis[i]; re += s * amps[i] * Math.cos(ph); im += s * amps[i] * Math.sin(ph); }); return re * re + im * im; };
     const pmax = amps.reduce((s, a) => s + a, 0) ** 2, sx = x0, sw = L, sy = 980 * k, sh = 200 * k, win = 2 * rt;
@@ -280,7 +280,7 @@ export function frame(opts = {}) {
     body.push(line(P, sx, sy, sx + sw, sy, P.ink, 2.5 * k, 0.6));
     body.push(glowPath({ ...st, trails: 0, strobe: 0, envelope: false }, P, () => poly(tr), t, k * 0.8, { color: P.main }));
     if (st.markers) body.push(glowDot(st, P, sx + sw, sy - sh * pw(t) / pmax, 9 * k, P.accent));
-    body.push(txt(P, o, sx - 40 * k, sy - sh * 0.5, T.out, 24, P.main, 'end'), txt(P, o, sx + sw, sy + 34 * k, T.time, 22, P.ink, 'end', 0.7));
+    body.push(anchoredLabel(P, o, sx - 40 * k, sy - sh * 0.5, T.out, 24, P.main, 'end'), anchoredLabel(P, o, sx + sw, sy + 34 * k, T.time, 22, P.ink, 'end', 0.7));
     Object.assign(counts, { modes: n, locked: o.locked, roundTrip: r1(rt) });
   }
   const svg = svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]), o.clip);

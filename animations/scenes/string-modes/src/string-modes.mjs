@@ -23,6 +23,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // Palettes name roles, not objects: ground, string, ink (text), accent (nodes, stop), chalk (ghost lines).
 export const PALETTES = {
+  bench: { ...course.bench, string: course.bench.main },
   nightlab:   { ground: '#0F1420', string: '#F2B84B', ink: '#E8ECF2', accent: '#5CC8D7' },
   chalkboard: { ground: '#1F3B33', string: '#F4F1E6', ink: '#CFE3D6', accent: '#F2C14E' },
   paper:      { ground: '#F6F2E8', string: '#1E4E8C', ink: '#1B1B1F', accent: '#D9573B' },
@@ -153,19 +154,7 @@ function stopSvg(P, x, y, w) {
   return '<g><circle cx="' + r1(x) + '" cy="' + y + '" r="' + r1(30 * w) + '" fill="' + P.accent + '" fill-opacity=".12"/><circle cx="' + r1(x) + '" cy="' + y + '" r="' + r1(15 * w) + '" fill="none" stroke="' + P.accent + '" stroke-width="' + r1(5 * w) + '"/><circle cx="' + r1(x) + '" cy="' + y + '" r="' + r1(5 * w) + '" fill="' + P.accent + '"/></g>';
 }
 
-// Text uses a kit font by name (default Kolumbus). The renderer (engine/render.sh) exposes only kit/fonts to
-// rsvg-convert, so a name that is not in the kit falls back to the generic family, never to a system font.
-const FONT_FAMILIES = { Kolumbus: 'Kolumbus_variable' };   // name used in options -> family name in the font file; bold is mapped by render.sh
-function fontFamily(o) { const n = String(o.font || 'Kolumbus').replace(/[^A-Za-z0-9 _-]/g, ''); return esc(FONT_FAMILIES[n] || n) + ', cursive'; }
-
-function textSvg(P, o, lines, op = 1) {
-  if (!o.text || !lines) return '';
-  const k = o.width / 1920, fam = fontFamily(o);
-  const [a, b] = lines;
-  return '<g opacity="' + r1(op) + '" font-family="' + fam + '">' +
-    (a ? '<text x="' + r1(120 * k) + '" y="' + r1(130 * k) + '" font-size="' + r1(62 * k) + '" font-weight="700" fill="' + P.ink + '">' + esc(a) + '</text>' : '') +
-    (b ? '<text x="' + r1(120 * k) + '" y="' + r1(190 * k) + '" font-size="' + r1(36 * k) + '" fill="' + P.ink + '" fill-opacity=".78">' + esc(b) + '</text>' : '') + '</g>';
-}
+import { PALETTES as course, fontFamily, words as textSvg } from '../../../engine/core.mjs';
 
 export function frame(opts = {}) {
   const o = { ...DEFAULTS, ...opts };

@@ -82,3 +82,5 @@ Tips: keep clips looping and words in the slide, so a clip never has to end at a
 sequences with `hold`; put a cue mark (e.g. ▶) in your speaker notes where the overlay should appear.
 
 Rights: original code and drawings written for the project owner; MIT for code, CC BY 4.0 for the rest (see `rights/REGISTER.json`).
+
+The bench palette follows the FYS-310 course line style with the shared Kolumbus heading and a red string on white.

@@ -9,7 +9,7 @@ export const ROWS = ['sawtooth', 'square', 'triangle'], N = 12;
 export function draw(e) {
   const { o, P, k, T, t, s, add, W } = e, cols = [P.main, P.accent, P.extra];
   ROWS.forEach((kind, r) => {
-    const amps = harmonicAmps(kind, N), y0 = 300 + r * 250, col = cols[r], shift = 0.35 * Math.max(0, s);
+    const amps = harmonicAmps(kind, N), y0 = 300 + r * 216, col = cols[r], shift = 0.35 * Math.max(0, s);
     const w = plot(P, o, { x: 140 * k, y: y0 * k, w: 760 * k, h: 150 * k, xlim: [0, 2], ylim: [-2, 2], k, ticks: null });
     const sp = plot(P, o, { x: 1120 * k, y: y0 * k, w: 640 * k, h: 150 * k, xlim: [0.4, N + 0.6], ylim: [0, 1.1], k, ticks: r === 2 ? { x: [[1, '1'], [3, '3'], [5, '5'], [7, '7'], [9, '9'], [11, '11']] } : null, xlabel: r === 2 ? T.harmAxis : '' });
     add(w.axes, sp.axes, trace(o, P, Array.from({ length: 201 }, (_, i) => { const u = (i / 200) * 2; return w.tf([u, toneAt(amps, u + shift, N)]); }), { color: col, width: 5, k, seed: 'w' + kind, t }));

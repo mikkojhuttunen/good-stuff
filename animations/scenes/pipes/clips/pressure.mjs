@@ -36,6 +36,6 @@ export function draw(e) {
   });
   W(X0 / 1, 245, T.compress, 28, P.main); W(X0 + 220, 245, T.rarefy, 28, P.accent);
   W(1100, 245, T.dispCurve, 28, P.accent); W(1100, 285, T.presCurve, 28, P.main);
-  W(120, 1000, T.swap, 30, P.ink);
+  W(120, 948, T.swap, 30, P.ink);
   return {};
 }

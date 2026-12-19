@@ -25,5 +25,5 @@ export function drawTubes(e, open) {
     W(120, yc + 12, T.mode(n, fmt(f, 0)), 32, P.main);
   }
   W(X0, 905, T.openEnd, 28, P.ink); W(X1 - 140, 905, open ? T.openEnd : T.closedEnd, 28, P.ink);
-  W(120, 955, T.note, 28, P.ink); W(120, 995, T.dots, 28, P.ink);
+  W(120, 955, T.note, 28, P.ink); W(960, 955, T.dots, 28, P.ink);
 }
