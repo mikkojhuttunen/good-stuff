@@ -1,4 +1,6 @@
-// airglow: the faint light of the night sky, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// airglow: the faint light of the night sky, bench look, three clips. Titles in Kolumbus.
 //   layers    16 s. The five emission layers as height profiles (Gaussian, OH 87 km, Na 90, O2 762 nm 94, O(1S) green 97, O(1D) red 250); a marker sweeps in height and the layer that dominates is highlighted with its chemistry.
 //   vanrhijn  16 s. Why the airglow is brightest a little above the horizon: a thin shell at 90 km (Earth and shell drawn at true scale) is seen along a longer path at a low elevation (Van Rhijn factor)
 //             but the light is dimmed by the lower air (air mass, Rayleigh and aerosol). Right: the factor, the transmission and their product against elevation (557.7 nm).
@@ -39,7 +41,7 @@ const sm = (a, b, x) => { const c = Math.max(0, Math.min(1, (x - a) / (b - a)));
 export const elevation = (s) => 48 - 42 * Math.cos(TAU * s);          // 6 -> 90 -> 6 degrees
 export const sweepHeight = (s) => 75 + 190 * (0.5 - 0.5 * Math.cos(TAU * s));
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'layers', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -92,3 +94,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'layers': [0.0, 2.0, 4.0, 7.0],
+  'spectrum': [0, 5.6, 7, 10],
+  'vanrhijn': [0, 1.5, 4, 8],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

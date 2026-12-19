@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // gaussian-beam: a Gaussian beam as a teaching figure: how it spreads, how a lens focuses it, when a cavity can hold it.
 // Clips: propagation (envelope, Rayleigh range, moving wavefronts with the Gouy phase, intensity profiles),
 // focus (a lens does not put the waist at f: the waist moves as the input waist moves), cavity (a two-mirror resonator
@@ -64,7 +66,7 @@ function profile(P, b, tf, z, amp, k, color) {
   return '<path d="' + poly(pts) + '" fill="none" stroke="' + color + '" stroke-width="' + r1(3.5 * k) + '" stroke-linecap="round"/>';
 }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, t = o.t;
   const T = TXT[o.lang] || TXT.en, body = [], counts = { beams: 1, wavefronts: 0 };
   let lines = null;
@@ -125,3 +127,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, lines), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'propagation': [0.0, 0.25, 0.5, 0.75],
+  'focus': [1.0, 3.0, 4.5, 6.6],
+  'cavity': [0.8, 3.4, 5.7, 7.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

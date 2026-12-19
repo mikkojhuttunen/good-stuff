@@ -16,3 +16,11 @@ Left out: polarisation (the bows are strongly polarised; the intensity is unpola
 Look: `bench` palette; the bow colours reuse `spectrumHex` from the `rainbow` scene (spectral colours are the content; reason in the `rainbow` README). The dark sky panel is the same as in `rainbow`. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/fogbow/fogbow.mjs --clips colors --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/colors-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `compare` at 0.0, 2.0, 4.0, 8.0 s. Why can colours overlap in fog?
+* `colors` at 0.0, 2.0, 4.0, 8.0 s. Why can colours overlap in fog?
+* `phase` at 0.0, 2.0, 4.0, 8.0 s. Why can colours overlap in fog?

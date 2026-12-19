@@ -23,3 +23,5 @@ Kit fonts (Kolumbus default), palette `bench` with style `plain` for white slide
 
 ## Rights check
 - [x] Original idea and wording; nothing copied from a textbook, paper or slide deck.
+
+Lecture slides in English and Finnish are drafted for `phonon-chain`, `phonon-polarisations`, `phonon-diatomic`, `phonon-2d` (`--steps`).

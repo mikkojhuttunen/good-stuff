@@ -1,6 +1,6 @@
 # twilight-sky
 
-The colours of the whole sky in twilight, in the `bench` look with Openhand Deco titles. It extends `sky-colour` (one vertical plane, the blue hour at the zenith) and `earth-shadow` (the half sky opposite the sun) to the full dome. Physics in `engine/physics/optics/twilight.mjs`, on `skycolour.mjs` (single scattering in a spherical atmosphere: air, a little haze, an ozone layer):
+The colours of the whole sky in twilight, in the `bench` look with Kolumbus titles. It extends `sky-colour` (one vertical plane, the blue hour at the zenith) and `earth-shadow` (the half sky opposite the sun) to the full dome. Physics in `engine/physics/optics/twilight.mjs`, on `skycolour.mjs` (single scattering in a spherical atmosphere: air, a little haze, an ozone layer):
 - a table of the sky's linear RGB radiance on a grid of azimuth from the sun (0 to 180° in 5° steps, mirrored) and 20 elevations from 0 to 90°, for sun elevations +6° to −9° in 1° steps; haze optical depth 0.04 at 550 nm; plus a faint floor of multiply scattered light (5 % of the zenith light, as in `earth-shadow`) so the shadow is not pure black. Between sun elevations the radiance is interpolated in its logarithm, between angles bilinearly;
 - twilight geometry: the phases (civil to −6°, nautical to −12°, astronomical to −18°), the sun's lowest elevation at midnight, `lat + dec − 90`, the hour angle of a given elevation and the time the sun takes to sink between two elevations. Sunset is taken at −0.833° (semidiameter plus refraction).
 
@@ -15,6 +15,14 @@ Tested (`twilight-sky.test.mjs`): determinism, loop seam, en and fi; phases and 
 
 Left out and approximate: single scattering only (multiple scattering lifts the deep twilight and softens colours; the model is trusted to about −9°, and the clips stop there), one fixed haze, no clouds, no refraction, no ground or sea reflection, no airglow, starlight or city light, no Moon; the table is coarse (5° in azimuth and 1° in sun elevation), so the dome is smooth but not sharp; the brightness adaptation of the dome is a display choice; the colours are computed but drawn with a compressed luminance (hue kept). The Earth's shadow edge is blurred by the 5 % floor and the grid.
 
-Look: the sky as a full panorama on the `bench` palette, Openhand Deco titles. No new style.
+Look: the sky as a full panorama on the `bench` palette, Kolumbus titles. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/twilight-sky/twilight-sky.mjs --clips dome --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/dome-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `dome` at 0.0, 3.0, 5.0, 8.0 s. Where does daylight linger longest?
+* `fall` at 0.0, 3.0, 5.0, 8.0 s. Where does daylight linger longest?
+* `latitude` at 0.0, 2.0, 4.0, 8.0 s. Why are summer nights light in Finland?

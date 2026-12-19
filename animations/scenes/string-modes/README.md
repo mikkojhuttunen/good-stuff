@@ -84,3 +84,16 @@ sequences with `hold`; put a cue mark (e.g. ▶) in your speaker notes where the
 Rights: original code and drawings written for the project owner; MIT for code, CC BY 4.0 for the rest (see `rights/REGISTER.json`).
 
 The bench palette follows the FYS-310 course line style with the shared Kolumbus heading and a red string on white.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `fundamental` at 0.0, 0.379, 0.758, 1.515 s. Half a period reverses the displacement.
+* `half-length` at 0.0, 1.7, 2.4, 3.75 s. Halving the length doubles the frequency.
+* `half-mode` at 0.0, 0.189, 0.379, 0.758 s. How else could we produce this pitch?
+* `harmonic2` at 0.0, 0.189, 0.379, 0.758 s. How else could we produce this pitch?
+* `harmonic3` at 0.0, 0.126, 0.253, 0.505 s. Three half wavelengths fit on the string.
+* `harmonic4` at 0.0, 0.095, 0.189, 0.379 s. Compare the frequency with the fundamental.
+* `harmonics` at 1.5, 3.75, 6.5, 9.38 s. Four loops give four times the fundamental.
+* `summary` at 0.5, 1.5, 3.0, 4.5 s. How are pitch and loop count related?

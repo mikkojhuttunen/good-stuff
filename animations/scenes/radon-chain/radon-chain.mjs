@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // radon-chain: the Rn-222 decay chain with real half-lives.
 // Clips: equilibrium (activities of Rn-222 and its daughters against log time: secular equilibrium),
 //        lifelines (twelve single atoms after the radon decay: random times for each later step).
@@ -101,7 +103,7 @@ function lifelines(P, o, st, k, tt, counts) {
   return out.join('');
 }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, counts = {}, D = duration(o);
   const dyn = (tt, c) => (o.clip === 'lifelines' ? lifelines(P, o, st, k, tt, c) : equilibrium(P, o, st, k, tt, c));
   const w = seg(o.t, D - FADE, D);   // cross-fade from the held last picture to the first one, so the clip loops
@@ -112,3 +114,10 @@ export function frame(opts = {}) {
   const body = chainRow(P, o, k) + live;
   return { svg: svgDoc(P, o, body + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: D };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'equilibrium': [0.5, 3.0, 6.0, 10.0],
+  'lifelines': [0.5, 2.0, 5.0, 10.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -1,6 +1,6 @@
 # aurora-atoms
 
-What happens in the upper atmosphere when the electrons arrive. `bench` look, Openhand Deco titles. It continues `aurora-particles`. Physics in `engine/physics/aurora.mjs`: the level energies of O (³P, ¹D, ¹S, from the spectroscopic wave numbers) and of N₂ and N₂⁺, the wavelengths in air computed from them (557.7 nm and 630.0 nm), an approximate density and composition profile of the atmosphere, the Grün electron range, a Rees-type energy-deposition shape 12 s (1 − s)², radiative lifetimes and collisional quenching.
+What happens in the upper atmosphere when the electrons arrive. `bench` look, Kolumbus titles. It continues `aurora-particles`. Physics in `engine/physics/aurora.mjs`: the level energies of O (³P, ¹D, ¹S, from the spectroscopic wave numbers) and of N₂ and N₂⁺, the wavelengths in air computed from them (557.7 nm and 630.0 nm), an approximate density and composition profile of the atmosphere, the Grün electron range, a Rees-type energy-deposition shape 12 s (1 − s)², radiative lifetimes and collisional quenching.
 
 Clips:
 - `levels` (20 s): energy-level diagrams of atomic oxygen and of the nitrogen molecule. A fast electron hits an O atom and lifts it to ¹S (4.19 eV); it drops to ¹D and emits the green photon 557.7 nm, then to ³P with the red photon 630.0 nm. A second electron ionises N₂ to N₂⁺ in the B state (18.75 eV above the neutral ground state), which emits violet 391.4 nm and blue 427.8 nm. The waiting times (real: 0.7 s, 110 s, 60 ns) are not to scale.
@@ -16,3 +16,11 @@ Left out and approximate: the atmosphere is a smooth table, not a model for a gi
 Look: `bench` palette, dark sky panel; line colours are fixed per emission (green, red, blue, violet). No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/aurora-atoms/aurora-atoms.mjs --clips levels --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/levels-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `levels` at 1.0, 6.0, 11.0, 16.0 s. How does the transition determine colour?
+* `altitude` at 0.0, 2.0, 4.0, 6.0 s. Why is long-lived emission rare low down?
+* `quenching` at 0.0, 2.0, 4.0, 6.0 s. Why is long-lived emission rare low down?

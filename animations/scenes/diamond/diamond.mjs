@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // diamond: X-ray diffraction of the diamond and zinc-blende structures, bench look. Both are an fcc lattice with a two-atom basis: A at (0, 0, 0) and B at (1/4, 1/4, 1/4).
 //   S(h k l) = S_fcc(h k l) x (fA + fB exp(i pi (h + k + l) / 2)): the fcc factor needs h, k, l all odd or all even; the basis factor then
 //   |fA + fB i^(h+k+l)|^2 gives: all odd -> fA^2 + fB^2 (the phasors are at 90 degrees), h+k+l = 4n -> (fA + fB)^2, h+k+l = 4n+2 -> (fA - fB)^2 (they cancel when fB = fA: diamond has no 200, 222, 420).
@@ -43,7 +45,7 @@ const twoT = (N) => (2 * Math.asin((LOA * Math.sqrt(N)) / 2) * 180) / Math.PI;
 const IMAX = Math.max(...[0, 0.6, 1].flatMap((f) => powderShells(CUBIC.zincblende(f), { lambdaOverA: LOA }).map((s) => s.I)));
 const fmt = (o, x, n = 2) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const dur = DURS[o.clip] || 14, t = ((o.t % dur) + dur) % dur, ph = 2 * Math.PI * (t / dur), cmp = o.clip === 'compare';
   const txt = (x, y, s, size, c) => (o.text ? label(P, o, x * k, y * k, s, size, c) : '');
@@ -91,3 +93,10 @@ export function frame(opts = {}) {
   counts.fB = fB; counts.type = type; counts.I200 = Iof(4); counts.I111 = Iof(3); counts.I220 = Iof(8); counts.lines = shells.filter((s) => Iof(s.N) > 0.004).map((s) => s.N);
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'basis': [0.0, 2.0, 4.0, 7.0],
+  'compare': [1.0, 5.35, 6.0, 11.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

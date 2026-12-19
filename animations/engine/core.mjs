@@ -78,7 +78,7 @@ const FONT_FAMILIES = { Kolumbus: 'Kolumbus_variable' };   // name used in optio
 export function fontFamily(o) { const n = String((o && o.font) || 'Kolumbus').replace(/[^A-Za-z0-9 _-]/g, ''); return esc(FONT_FAMILIES[n] || n) + ', cursive'; }
 
 // Title + subtitle, top-left; dropped when o.text is false (put words in LaTeX or OBS instead).
-// Titles are set in the Openhand Deco font (kit/fonts/doodle, owner decision 2026-12-16); `titleFont: 'Kolumbus'` gives the old look. Glyphs the deco font lacks (for example the minus sign and the micro sign) fall back to Kolumbus.
+// Bench uses Kolumbus throughout. Other palettes retain the original Deco headings.
 const TITLE_FONTS = { 'Openhand Deco': 'Openhand Deco Filled', 'Openhand Deco Normal': 'Openhand Deco Normal', 'Openhand Deco Thin': 'Openhand Deco Thin' };
 export function titleFamily(o) { const n = (o && o.titleFont) || (o?.palette === 'bench' ? 'Kolumbus' : 'Openhand Deco'); return n === 'Kolumbus' ? fontFamily(o) : esc(TITLE_FONTS[n] || n) + ', ' + fontFamily(o); }
 export function words(P, o, lines, op = 1) {
@@ -97,6 +97,13 @@ export function label(P, o, x, y, s, size = 34, color) {
 
 // Wrap the body into a complete SVG (ground unless transparent; ids scoped by o.uid).
 export function svgDoc(P, o, body, title) {
+  if (o.caption) {
+    // Older plots can occupy the full canvas. Scale about the heading
+    // anchor and reserve a separate baseline for the one-line caption.
+    const k = o.width / 1920;
+    body = '<g opacity="1"><g transform="translate(' + 12 * k + ' ' + 13 * k + ') scale(.9)">' +
+      body + '</g>' + label(P, o, 120 * k, 1040 * k, o.caption, 34, P.ink) + '</g>';
+  }
   const W = o.width, H = o.height;
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img"' + (o.text ? ' lang="' + (o.lang === 'fi' ? 'fi' : 'en') + '"' : '') + '><title>' + esc(title || '') + '</title>' +
     (o.transparent ? '' : '<rect width="' + W + '" height="' + H + '" fill="' + P.ground + '"/>') + body + '</svg>';
@@ -113,4 +120,23 @@ export function anchoredLabel(P, o, x, y, s, size, color, anchor = 'start', op =
   if (!o.text || !s) return '';
   return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-family="' + fontFamily(o) + '" font-size="' + r1(size * o.width / 1920) +
     '" font-weight="700" fill="' + (color || P.accent) + '"' + (op < 1 ? ' fill-opacity="' + r1(op) + '"' : '') + '>' + esc(s) + '</text>';
+}
+
+// Older scenes use one timeline per preset. Resolve aliases (e.g. HG order)
+// from the preset options, without changing video calls or their defaults.
+export function withSteps(draw, presets, keys, captions) {
+  const names = Object.keys(presets);
+  const keyCount = name => keys[name]?.length || 0;
+  function frame(opts = {}) {
+    if (!Number.isInteger(opts.key)) return draw(opts);
+    // Prefer the most specific preset (half-length mode also matches n = 1).
+    const matches = names.filter(name => presets[name].clip === opts.clip)
+      .sort((a, b) => Object.keys(presets[b]).length - Object.keys(presets[a]).length);
+    const name = matches.find(n => Object.entries(presets[n]).every(([k, v]) => opts[k] === v))
+      || matches[0] || (names.includes(opts.clip) ? opts.clip : names[0]);
+    const key = Math.max(0, Math.min(opts.key, keyCount(name) - 1));
+    const caption = (captions[opts.lang] || captions.en).keys[name][key];
+    return draw({ palette: 'bench', style: 'plain', ...opts, ...presets[name], t: keys[name][key], caption });
+  }
+  return { frame, keyCount };
 }

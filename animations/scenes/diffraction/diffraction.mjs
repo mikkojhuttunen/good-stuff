@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // diffraction: far-field (Fraunhofer) diffraction of a plane wave by slits, bench look.
 // Clips: single (slit width a swings between 3 and 10 wavelengths: narrower slit, wider pattern), double (slit separation d swings between 6 and 12
 // wavelengths, slit width fixed at 2.5: fringes under the single-slit envelope). frame(opts) -> { svg, counts, box, dur }; deterministic; loops.
@@ -21,7 +23,7 @@ const TXT = {
 export const CLIPS = { single: { clip: 'single' }, double: { clip: 'double' } };
 export const duration = () => DUR;
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const ph = 2 * Math.PI * (o.t / DUR), two = o.clip === 'double';
   const a = o.a != null ? o.a : two ? 2.5 : 6.5 - 3.5 * Math.cos(ph), d = o.d != null ? o.d : two ? 9 - 3 * Math.cos(ph) : 0, lam = 1;
@@ -58,3 +60,10 @@ export function frame(opts = {}) {
   counts.a = a; counts.d = d; counts.zeros = slitMinima({ a, lambda: lam }).length;
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: DUR };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'single': [0.0, 2.0, 3.0, 6.0],
+  'double': [0.0, 2.0, 3.0, 6.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

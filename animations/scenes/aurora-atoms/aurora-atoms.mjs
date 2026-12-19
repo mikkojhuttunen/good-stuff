@@ -1,4 +1,6 @@
-// aurora-atoms: what the upper atmosphere does when auroral electrons hit it, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// aurora-atoms: what the upper atmosphere does when auroral electrons hit it, bench look, three clips. Titles in Kolumbus.
 //   levels      20 s. Energy-level diagrams of atomic oxygen (3P, 1D, 1S) and of N2 / N2+. An electron hits an O atom and lifts it to 1S (4.19 eV); the atom drops to 1D and emits the green line 557.7 nm,
 //               then to 3P and emits the red line 630.0 nm. An electron hits N2, ionises it to N2+ (B state) which emits 391.4 / 427.8 nm (blue-violet). The waiting times are not to scale (real: 0.7 s, 110 s, 60 ns).
 //   altitude    14 s. The aurora seen from the side as a function of height for a primary electron energy sweeping from 10 keV down to 0.16 keV and back: the energy deposition (Gruen range), the blue, green and red
@@ -57,7 +59,7 @@ export const electronEnergy = (s) => 10 ** (1 - 1.8 * (1 - Math.cos(TAU * s)) / 
 const level = (t, jumps, start) => { let v = start; for (const [a, b, from, to] of jumps) { if (t >= b) v = to; else if (t >= a) return from + (to - from) * sm((t - a) / (b - a)); } return v; };
 const O_JUMPS = [[1.6, 2.4, 0, 2], [7.0, 7.8, 2, 1], [10.5, 11.3, 1, 0]], N_JUMPS = [[12.6, 13.4, 0, 1], [15.5, 16.0, 1, 0.5], [18.0, 19.0, 0.5, 0]];
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'levels', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -159,3 +161,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'levels': [1.0, 6.0, 11.0, 16.0],
+  'altitude': [0.0, 2.0, 4.0, 6.0],
+  'quenching': [0.0, 2.0, 4.0, 6.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -15,3 +15,10 @@ Left out: real atomic form factors, the spectrum shape of the source, back refle
 Look: `bench` palette, navy to red as the wavelength colour scale. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/laue/laue.mjs --clips film --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/film-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `construction` at 0.0, 2.0, 4.0, 7.0 s. Why does a broader spectrum give more spots?
+* `film` at 1.0, 4.0, 5.0, 7.0 s. What does the pattern reveal about orientation?

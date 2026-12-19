@@ -1,0 +1,66 @@
+export const captions = {
+  en: { keys: {
+    'compare': [
+      "Which ball carries the momentum?",
+      "Predict the velocities at contact.",
+      "Which pair moves together?",
+      "Compare momentum and kinetic energy.",
+    ],
+    'mass2': [
+      "The lighter ball approaches.",
+      "Will it rebound?",
+      "Compare the two target speeds.",
+      "Now the heavier ball approaches.",
+      "Predict the speed of the lighter ball.",
+      "Which quantities survived both impacts?",
+    ],
+    'mass10': [
+      "The lighter ball approaches.",
+      "Will it rebound?",
+      "Compare the two target speeds.",
+      "Now the heavier ball approaches.",
+      "Predict the speed of the lighter ball.",
+      "Which quantities survived both impacts?",
+    ],
+    'mass100': [
+      "The lighter ball approaches.",
+      "Will it rebound?",
+      "Compare the two target speeds.",
+      "Now the heavier ball approaches.",
+      "Predict the speed of the lighter ball.",
+      "Which quantities survived both impacts?",
+    ],
+  } },
+  fi: { keys: {
+    'compare': [
+      "Kummalla pallolla on liikemäärää?",
+      "Ennusta nopeudet kosketushetkellä.",
+      "Kumpi pari liikkuu yhdessä?",
+      "Vertaa liikemäärää ja liike-energiaa.",
+    ],
+    'mass2': [
+      "Kevyempi pallo lähestyy.",
+      "Kimpoaako se takaisin?",
+      "Vertaa kohdepallojen nopeuksia.",
+      "Nyt painavampi pallo lähestyy.",
+      "Ennusta kevyemmän pallon nopeus.",
+      "Mitkä suureet säilyivät molemmissa törmäyksissä?",
+    ],
+    'mass10': [
+      "Kevyempi pallo lähestyy.",
+      "Kimpoaako se takaisin?",
+      "Vertaa kohdepallojen nopeuksia.",
+      "Nyt painavampi pallo lähestyy.",
+      "Ennusta kevyemmän pallon nopeus.",
+      "Mitkä suureet säilyivät molemmissa törmäyksissä?",
+    ],
+    'mass100': [
+      "Kevyempi pallo lähestyy.",
+      "Kimpoaako se takaisin?",
+      "Vertaa kohdepallojen nopeuksia.",
+      "Nyt painavampi pallo lähestyy.",
+      "Ennusta kevyemmän pallon nopeus.",
+      "Mitkä suureet säilyivät molemmissa törmäyksissä?",
+    ],
+  } },
+};

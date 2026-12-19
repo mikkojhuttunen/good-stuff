@@ -25,14 +25,20 @@ Open design questions and the options considered: [`DECISIONS.md`](DECISIONS.md)
 
 ## Click-through slides
 
-Throws, ramp, timbre, beats and pipes support English and Finnish slides.
+Every clip in all 49 scenes supports English and Finnish slides. The 161
+decks contain 658 moments in each language. See each scene README for
+the timeline. Modular clips use model seconds from release. Older scenes
+use preset seconds and `withSteps` in `engine/core.mjs`, which keeps their
+video rendering intact and reserves a caption row on slides.
 From the repository root, use a fresh directory per scene and language.
 
 ```sh
 scene=ramp
 lang=fi
 out=/tmp/lecture/$scene/$lang
-node animations/engine/export-frames.mjs animations/scenes/$scene/$scene.mjs --steps --lang "$lang" --palette bench --style plain --out "$out"
+src=animations/scenes/$scene/$scene.mjs
+if [ "$scene" = string-modes ]; then src=animations/scenes/string-modes/src/string-modes.mjs; fi
+node animations/engine/export-frames.mjs "$src" --steps --lang "$lang" --palette bench --style plain --out "$out"
 for dir in "$out"/*-steps-plain-bench; do
   animations/engine/render.sh "$dir" png deck
 done

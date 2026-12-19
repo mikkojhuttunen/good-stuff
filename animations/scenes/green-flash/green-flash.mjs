@@ -1,4 +1,6 @@
-// green-flash: atmospheric refraction, the flattened setting sun and the green flash, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// green-flash: atmospheric refraction, the flattened setting sun and the green flash, bench look, three clips. Titles in Kolumbus.
 //   refraction  The sun's disc (true altitude of the centre sweeping +1.2 -> -0.8 -> +1.2 degrees, 14 s) as it really is (dashed circle) and as it appears after refraction: lifted by about 36 arcmin at the horizon and flattened
 //               (the lower limb is lifted more than the upper one). Right: the refraction against the apparent altitude (standard air).
 //   dispersion  The same sun with the three wavelength groups drawn as separate discs: air refracts blue more than red, so the blue and green images sit higher than the red one. The offset is exaggerated 15 times so it can be seen
@@ -55,7 +57,7 @@ function timelineData(aerosol, lat) {
 }
 const bandOf = { 640: LAMBDAS.indexOf(640), 540: LAMBDAS.indexOf(540), 460: LAMBDAS.indexOf(460) };
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'refraction', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, swing = (1 - Math.cos(2 * Math.PI * s)) / 2;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -123,3 +125,11 @@ export function frame(opts = {}) {
     counts.tt = tt; counts.topHex = pic.topHex; counts.redEnds = ends[640]; counts.greenEnds = ends[540]; counts.blueEnds = ends[460]; counts.flashSeconds = ends[540] - ends[640]; counts.visibleHeight = pic.visibleHeight;
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'refraction': [0.0, 2.5, 3.8, 5.0],
+  'dispersion': [0.0, 2.5, 3.8, 5.0],
+  'timeline': [0.0, 6.0, 7.5, 8.5],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

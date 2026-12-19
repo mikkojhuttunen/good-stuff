@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // sparkle: why a powder (or a snow field) glitters, bench look. Two clips.
 //   powder  A powder of tiny crystals, a single beam direction, one wavelength. Each grain tumbles; it reflects only when its lattice planes make exactly the Bragg angle with the beam,
 //           and only then does the reflected beam go somewhere. A detector (the eye) at a fixed scattering angle 2 theta sees a few sparkling grains. Move it (the sweep) and the sparkle stops
@@ -71,7 +73,7 @@ function pattern(clip, seed) {   // average number of sparkling grains against t
 }
 export const sparklePattern = pattern;
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = o.clip === 'snow' ? 'snow' : 'powder', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -118,3 +120,10 @@ export function frame(opts = {}) {
   counts.det = ang; counts.lit = lit.length; counts.litList = lit.map(({ g, e, n }) => ({ e, n, o: glint(clip, g, s, ang).o }));
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'powder': [0.0, 2.0, 4.0, 8.0],
+  'snow': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

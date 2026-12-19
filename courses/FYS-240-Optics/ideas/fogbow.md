@@ -7,3 +7,5 @@ Geometric optics and the Airy theory (`rainbow.md`) need drops much larger than 
 Level: second or third year optics (scattering, diffraction). A quick demonstration that "the rainbow is not geometrical optics" and a bridge to the cloud and aerosol course material.
 
 Next: the glory (surface waves, ray picture), the polarisation of the bows (S1 against S2, Brewster angle), a drop-size distribution (the fogbow as an average), the sun's spectrum and the eye's response.
+
+Lecture slides in English and Finnish are drafted for `fogbow` (`--steps`).

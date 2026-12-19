@@ -21,7 +21,7 @@ A white page (`bench` palette), the course handwriting font (Kolumbus) for every
 
 ## 3. Layout grid (1920 x 1080)
 
-- Title: `words()` puts it at x = 120, baseline 130, size 62, bold, in the Openhand Deco font (`kit/fonts/doodle/openhand-deco-filled.ttf`; owner decision 2026-12-16; the subtitle and all labels stay in Kolumbus; `titleFont: 'Kolumbus'` gives the old look; glyphs missing in the deco font such as the minus sign fall back to Kolumbus); subtitle at baseline 190, size 36, 78 % opacity. Keep both under about 55 characters so they do not run off the page (a long Finnish title once did).
+- Title: `words()` puts it at x = 120, baseline 130, size 62, bold, in Kolumbus on bench. Other palettes retain Openhand Deco by default. Set `titleFont` to choose explicitly. The subtitle sits at baseline 190, size 36, 78 % opacity. Keep both under about 55 characters so they do not run off the page (a long Finnish title once did).
 - Picture area: y from about 230 to 1000. Chains and the main drawing sit in the upper half (row centre y = 320 to 400, more rows 230 px apart). A graph sits below at x = 640, y = 640 to 920 (width 640, height 280) with its axis labels beneath it.
 - Status label (current mode, k value, branch name): x = 1360, y = 770 to 850, size 44 to 52, in the orange or a branch colour.
 - Chain width: 1100 px (1500 px for travelling-wave clips), left start x = 410 (190 for the wide chain). Row labels ("transverse", "longitudinal") at x = 60, size 40, in the species colour.

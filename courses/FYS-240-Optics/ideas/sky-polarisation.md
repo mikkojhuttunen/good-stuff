@@ -9,3 +9,5 @@ Real skies reach 70–80 % because of multiple scattering and the ground, and ha
 Level: first-year optics, after dipole radiation and polarisation; connects Rayleigh scattering (sky colour) with the rainbow polarisation (`rainbow-polarisation.md`).
 
 Multiple scattering and the neutral points are in `multiple-scattering.md`. Next: the colour and brightness of the sky and sunsets (λ⁻⁴), polarised light from the ground and water (Brewster glare), the Haidinger's brush.
+
+Lecture slides in English and Finnish are drafted for `sky-polarisation` (`--steps`).

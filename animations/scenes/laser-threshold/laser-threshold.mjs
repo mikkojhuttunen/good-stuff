@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // laser-threshold.mjs: how lasing starts. Independent clips for slides, OBS, video, plus the
 // steppers (PacketSim, PhotonSim) that the live applet drives with a pump slider.
 // Contract: export CLIPS, DEFAULTS, duration(o), frame(o) -> { svg, counts, box, dur }.
@@ -323,7 +325,7 @@ function photonLoop(o, G, g0, t, D) {
 }
 
 // ---------- frame ----------
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o);
   const W = o.width, H = o.height, k = W / 1920, t = o.t, T = TXT[o.lang] || TXT.en, dur = duration(o), kap = kappaOf(o);
   const body = [], counts = {}, xMax = W - 40 * k;
@@ -340,7 +342,7 @@ export function frame(opts = {}) {
     body.push(scene(P, o, st, G, t, { g: kap, g0: kap, packet: { tauAt, ampAt, gAt: () => kap } }, xMax));
     body.push(mirrorLabels(P, o, G, T));
     body.push(anchoredLabel(P, o, xMax, G.yc - 50 * k, T.output, 30, P.main, 'end'));
-    body.push(anchoredLabel(P, o, xMax, G.yc + 215 * G.s, T.slow, 24, P.ink, 'end', 0.6));
+    if (!o.caption) body.push(anchoredLabel(P, o, xMax, G.yc + 215 * G.s, T.slow, 24, P.ink, 'end', 0.6));
     Object.assign(counts, { roundTrips: dur / o.Trt, kappa: r1(kap * 100) / 100 });
   } else if (ph && o.clip === 'below-threshold') {
     const g0 = o.g0Below, L = photonLoop(o, G, g0, t, dur), g = L.snapA.g * (1 - L.w) + L.snapB.g * L.w;
@@ -407,3 +409,15 @@ export function frame(opts = {}) {
   const svg = svgDoc(P, o, body.join('') + words(P, o, o.labels || (T[o.clip] && T[o.clip](o))), o.clip);
   return { svg, counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'cavity': [0.2, 1.8, 2.3, 3.8],
+  'below-threshold': [0.15, 1.0, 2.0, 3.6],
+  'at-threshold': [0.25, 2.5, 4.8, 7.5],
+  'above-threshold': [0.3, 3.0, 6.0, 11.5],
+  'above-threshold-photons': [0.3, 3.0, 6.0, 11.5],
+  'curve': [0.3, 1.5, 2.4, 3.4],
+  'summary': [0.3, 1.5, 2.4, 3.4],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

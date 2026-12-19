@@ -13,3 +13,10 @@ Left out: far field only, incoherent sources only, no obstruction (telescope wit
 Look: `bench` palette, blue for the first source and the aperture, orange for the second, red for intensity; graphs from `engine/plot.mjs`. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/airy/airy.mjs --clips resolution --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/resolution-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `aperture` at 0.0, 2.0, 3.0, 6.0 s. Why does a larger aperture resolve finer detail?
+* `resolution` at 0.0, 2.0, 3.0, 6.0 s. Can you still distinguish two sources?

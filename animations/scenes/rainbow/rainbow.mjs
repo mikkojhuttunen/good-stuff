@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // rainbow: the rainbow from sunlight in spherical water drops, bench look. Three clips (16 s each).
 //   drop   One raindrop, a parallel beam from the left. The rays enter at different heights b, refract, reflect once at the back and leave (k = 1, the primary bow; option k = 2: two reflections, the
 //          secondary bow). One ray is followed in red and blue light. Right: the total deviation D against b: it has a minimum, so the rays pile up in that direction (Descartes). Bow angle = 180 - D.
@@ -87,7 +89,7 @@ function profile(seed) {
 }
 export const bowStats = (seed = 3) => { const S = samples(seed); const q = (k) => S.filter((s) => s.k === k).map((s) => s.a); return { n: S.length, primary: q(1), secondary: q(2), profile: profile(seed) }; };
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'drop', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, col = [P.main, P.accent];
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -224,3 +226,14 @@ export function frame(opts = {}) {
     counts.h = hh; counts.topPrimary = topP; counts.topSecondary = topS;
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'drop': [0.0, 4.0, 6.0, 8.0],
+  'drop2': [0.0, 4.0, 6.0, 8.0],
+  'bow': [0.3, 2.0, 5.0, 11.0],
+  'sun': [0.0, 3.0, 5.0, 8.0],
+  'airy': [0.0, 2.0, 4.0, 8.0],
+  'colors': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

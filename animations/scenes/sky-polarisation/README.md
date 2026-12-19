@@ -16,3 +16,11 @@ Left out: multiple scattering, which lowers the maximum polarisation from 100 % 
 Look: `bench` palette (navy sky tiles, red bars, orange sun). No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/sky-polarisation/sky-polarisation.mjs --clips sky --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/sky-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `rayleigh` at 4, 6, 8, 12 s. Compare forward and backward scattering.
+* `sky` at 0, 2, 4, 12 s. Find the polarised band at sunset.
+* `filter` at 0.0, 2.0, 4.0, 6.0 s. How could a filter reveal this pattern?

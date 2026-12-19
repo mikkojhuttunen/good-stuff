@@ -1,4 +1,6 @@
-// earth-shadow: the Earth's shadow and the Belt of Venus in the twilight sky opposite the sun, bench look, three clips (14 s each). Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// earth-shadow: the Earth's shadow and the Belt of Venus in the twilight sky opposite the sun, bench look, three clips (14 s each). Titles in Kolumbus.
 //   panorama  The half sky opposite the sun (azimuth 90 to 270 degrees from the sun, elevation 0 to 45 degrees) while the sun sets from +2 to -7 degrees and rises again. A dark blue-grey band rises from the horizon (the shadow
 //             of the Earth cast on the air), with a brighter pink band above it (the Belt of Venus). Labels follow the two features.
 //   profile   The same sky along the vertical line opposite the sun: the colour strip, the brightness (log scale) and the red-to-blue ratio against elevation. The edge is where the brightness jumps, the belt where
@@ -47,7 +49,7 @@ export function features(h, aerosol = 0.05) {
   return { edge: es[ie], belt: es[ib], es, Y, red };
 }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'panorama', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, h = o.h != null ? o.h : sunH(s);
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -103,3 +105,11 @@ export function frame(opts = {}) {
   }
 }
 const _sh = new Map(); function SHEIGHT(e, h) { const key = e + '/' + h; if (!_sh.has(key)) _sh.set(key, shadowHeight(e, 180, h)); return _sh.get(key); }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'panorama': [0.0, 2.0, 4.0, 7.0],
+  'profile': [0.0, 2.0, 4.0, 7.0],
+  'height': [0.0, 2.0, 4.0, 7.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

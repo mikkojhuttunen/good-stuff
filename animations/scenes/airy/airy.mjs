@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // airy: far-field diffraction by a circular aperture (Airy pattern) and the Rayleigh resolution limit, bench look.
 //   I(s) / I(0) = [2 J1(v) / v]^2,  v = pi D s / lambda,  s = sin(theta); first dark ring at sin(theta) = 1.22 lambda / D.
 // Clips: aperture (D swings between 2 and 10 wavelengths: a wider opening gives a smaller pattern; dotted circles are the dark rings),
@@ -28,7 +30,7 @@ export const duration = () => DUR;
 // separation in units of 1.22 lambda / D: 2.0 at u = 1, 0.5 at u = -1, lingering at the Rayleigh value 1.0 (u = 0)
 const sepAt = (u) => 1 + (u > 0 ? 1 : 0.5) * Math.sign(u) * u * u;
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const t = ((o.t % DUR) + DUR) % DUR, ph = 2 * Math.PI * (t / DUR), res = o.clip === 'resolution';
   const D = o.D != null ? o.D : res ? DRES : 6 - 4 * Math.cos(ph), sepR = o.sep != null ? o.sep : sepAt(Math.cos(ph));   // separation in units of 1.22 lambda / D
@@ -87,3 +89,10 @@ export function frame(opts = {}) {
   counts.D = D; counts.sep = sepR; counts.dip = dip; counts.rings = J1_ZEROS.filter((j) => j / (Math.PI * D) < SMAX).length;
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: DUR };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'aperture': [0.0, 2.0, 3.0, 6.0],
+  'resolution': [0.0, 2.0, 3.0, 6.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

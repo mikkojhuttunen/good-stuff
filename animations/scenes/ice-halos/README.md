@@ -18,3 +18,11 @@ Left out: crystal sizes and diffraction (real halos are blurred and sundogs colo
 Look: `bench` palette (orange sun and sunlight, navy crystal, red and navy for the spectrum ends). No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/ice-halos/ice-halos.mjs --clips sundogs --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/sundogs-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `prism` at 0.0, 2.0, 4.0, 6.0 s. Which colour bends least?
+* `halo` at 0.5, 3.0, 7.0, 12.0 s. Relate the bright ring to the deviation curve.
+* `sundogs` at 0.0, 2.0, 4.0, 8.0 s. Why do plate orientations matter?

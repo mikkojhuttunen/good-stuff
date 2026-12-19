@@ -2,16 +2,20 @@
 // in OBS as a Browser Source, or on GitHub Pages. Run: node tools/build-player.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('..', import.meta.url);
-// Inline ES modules into one script: each file gets its own scope; its exports become names for
-// the files after it (so helpers with the same name in two files don't clash).
-function bundleModules(files, read) {
-  return files.map((f, i) => {
-    const src = read(f), names = [...src.matchAll(/^export\s+(?:const|let|function\*?|class|async function)\s+([A-Za-z_$][\w$]*)/gm)].map((m) => m[1]);
-    const body = src.replace(/^import[^;]*;\s*$/gm, '').replace(/^export /gm, '');
-    return 'const __m' + i + ' = (() => {\n' + body + '\nreturn { ' + names.join(', ') + ' };\n})();\nconst { ' + names.join(', ') + ' } = __m' + i + ';';
-  }).join('\n');
+// Keep each module scoped and expose only the names used by the player.
+function inline(path, exports) {
+  const src = readFileSync(new URL(path, here), 'utf8')
+    .replace(/^import[^;]*;\s*$/gm, '').replace(/^export /gm, '');
+  return 'const { ' + exports + ' } = (() => {\n' + src + '\nreturn { ' +
+    exports.split(', ').map(n => n.split(':')[0]).join(', ') + ' };\n})();';
 }
-const engine = bundleModules([new URL('../../engine/line-styles.mjs', here), new URL('src/string-modes.mjs', here)], (u) => readFileSync(u, 'utf8'));
+const engine = [
+  inline('../../engine/core.mjs', 'PALETTES: course, words: textSvg, fontFamily, withSteps, svgDoc'),
+  inline('../../engine/line-styles.mjs', 'drawLine'),
+  inline('../../engine/physics/waves.mjs', 'standingShape'),
+  inline('src/text.mjs', 'captions'),
+  inline('src/string-modes.mjs', 'DEFAULTS, CLIPS, STYLES, PALETTES, duration, frame'),
+].join('\n');
 
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,5 +82,5 @@ ${engine}
 })();
 </script></body></html>
 `;
-writeFileSync(new URL('player.html', here), html);
+writeFileSync(process.argv[2] || new URL('player.html', here), html);
 console.log('player.html written,', html.length, 'bytes');

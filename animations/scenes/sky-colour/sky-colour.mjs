@@ -1,4 +1,6 @@
-// sky-colour: why the sky is blue and the sunset red, bench look, three clips (16 s each). Titles are set in the Openhand Deco font (engine/core.mjs).
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// sky-colour: why the sky is blue and the sunset red, bench look, three clips (16 s each). Bench uses Kolumbus.
 //   lambda    Sunlight scattered by particles much smaller than the wavelength goes as lambda^-p with p = 4 (Rayleigh). The exponent p sweeps 0 -> 4 -> 0: the scattered spectrum (filled with the colour of each wavelength)
 //             and its colour next to the colour of sunlight. p = 4 is the blue sky, p = 0 (large drops, clouds) is white.
 //   sunset    The sky from the horizon to the zenith, towards the sun and away from it, while the sun sets from 25 to -8 degrees and rises again. A single-scattering model of a spherical atmosphere (air, a little haze,
@@ -41,7 +43,7 @@ const SUNN = SUN0.map((v) => v / SUN0[LAMBDAS.indexOf(540)] ), lamIdx = (nm) => 
 // sun elevation with phase names
 export const phaseOf = (h) => (h > 6 ? 'day' : h > 0 ? 'gold' : h > -6 ? 'civil' : h > -12 ? 'naut' : 'below');
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'lambda', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, swing = (1 - Math.cos(2 * Math.PI * s)) / 2, ao = { aerosol: o.aerosol };
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -113,3 +115,11 @@ export function frame(opts = {}) {
     counts.h = h; counts.blueOverRedOzone = b0; counts.blueOverRedNoOzone = b1; counts.ozonePath = F;
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'lambda': [0.0, 2.0, 4.0, 8.0],
+  'sunset': [0.0, 2.0, 4.0, 8.0],
+  'twilight': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

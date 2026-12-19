@@ -38,3 +38,13 @@ node ../../engine/export-frames.mjs laser-modes.mjs --clips mode-locked --transp
 Player URL options pass to the clips: `?clip=several-modes&nModes=5&seed=3`, `?clip=mode-locked&nModes=11`.
 
 Rights: original code and drawings written for the project owner; MIT for code, CC BY 4.0 for the rest (see `rights/REGISTER.json`). Words use a kit font (`font` option, default Openhand); the PDF, PNG, WebM and MP4 renders take it from `kit/fonts`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `standing-vs-travelling` at 0.0, 0.167, 0.333, 0.5 s. Compare the intensity patterns.
+* `hole-burning` at 0.3, 3.0, 7.0, 12.0 s. Does the field leave unused gain?
+* `ring-no-holes` at 0.3, 3.0, 7.0, 12.0 s. Does the field leave unused gain?
+* `several-modes` at 0.0, 2.5, 5.0, 7.5 s. How does phase locking affect pulse width?
+* `mode-locked` at 0.0, 2.5, 5.0, 7.5 s. How does phase locking affect pulse width?

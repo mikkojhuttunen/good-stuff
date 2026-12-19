@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // multiple-scattering: why the real sky is less polarised than single scattering says, and where the neutral points come from. Bench look, three clips (16 s each).
 //   orders  A sunlit layer of air (optical depth tau) over the ground, with the paths of twelve photons: sunlight, first, second and third scattering are coloured differently. Right: the share of the light at the zenith that
 //           has scattered once, twice, three or more times, or via the ground, against tau (marker: the current tau). More air, more multiple scattering.
@@ -55,7 +57,7 @@ export function neutralPoints(plane) {
   return out;
 }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'orders', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, swing = (1 - Math.cos(2 * Math.PI * s)) / 2;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -147,3 +149,11 @@ export function frame(opts = {}) {
     counts.tau = tau; counts.bars = nb; counts.reversed = nneg; counts.maxP = pm; counts.zenithP = zp; counts.neutral = np.length;
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'orders': [0.0, 2.0, 4.0, 8.0],
+  'plane': [0.0, 2.0, 4.0, 8.0],
+  'sky': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

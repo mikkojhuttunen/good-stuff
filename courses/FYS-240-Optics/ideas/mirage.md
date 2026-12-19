@@ -9,3 +9,5 @@ Level: first-year optics, after refraction at the horizon (`green-flash.md`) and
 Left out: horizontal structure, colour fringes, stacked images and the Fata Morgana.
 
 Next: the pink lower border of the aurora (built, `aurora-border.md`), airglow and the night sky, the green flash with the superior mirage (built, `mirage-flash.md`).
+
+Lecture slides in English and Finnish are drafted for `mirage` (`--steps`).

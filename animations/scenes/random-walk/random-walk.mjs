@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // random-walk: many seeded walkers spread out; the cloud's radius grows as the square root of the number of steps.
 // Clips: diffusion (2D walkers on a lattice, circle of radius sqrt(n), rms against the sqrt curve),
 // histogram (1D walkers, the histogram of positions fills in a Gaussian: central limit theorem).
@@ -32,7 +34,7 @@ function data(dim, n, steps, seed) {
 const stepAt = (o, t) => Math.max(0, Math.min(o.steps, (t - 1) / o.stepTime));
 function pos(arr, i, s) { const a = Math.floor(s), b = Math.min(arr.length - 1, a + 1), u = eio(s - a); return arr[a][i] + (arr[b][i] - arr[a][i]) * u; }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en;
   const s = stepAt(o, o.t), body = [], counts = { walkers: o.n };
   if (o.clip === 'diffusion') {
@@ -65,3 +67,10 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'diffusion': [0.0, 2.6, 5.2, 10.4],
+  'histogram': [0.0, 2.6, 5.2, 10.4],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

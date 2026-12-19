@@ -9,3 +9,5 @@ Level: first-year optics, after Rayleigh scattering and sky polarisation (`sky-p
 The Earth's shadow and the Belt of Venus are in `earth-shadow.md`. Next: the green flash and atmospheric refraction at the horizon, the colour of the Moon in an eclipse, a real solar spectrum with the Fraunhofer lines, the colour of water (absorption instead of scattering).
 
 Twilight over the whole sky and white nights: built, `twilight-sky.md`.
+
+Lecture slides in English and Finnish are drafted for `sky-colour` (`--steps`).

@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // phonon-polarisations: transverse and longitudinal normal modes of the same chain, in one picture.
 // Both rows have the same wavelength (mode n); the transverse row moves sideways, the longitudinal row moves along the chain.
 // The longitudinal springs are stiffer (kL = 2 kT), so for the same wave number the longitudinal mode is faster.
@@ -26,7 +28,7 @@ export function duration(o) { o = { ...DEFAULTS, ...o }; return o.clip === 'sequ
 // visual frequency in Hz of mode n with spring constant k
 const fvis = (N, n, k) => (FMAX * chainModeOmega(N, n, k)) / chainModeOmega(N, N, KL);
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   if (o.clip === 'travelling') return travelling(o, P, st, k, W, H, T);
   const N = o.N, dx = (1000 * k) / (N + 1), x0 = 520 * k + dx, ampT = 70 * k, rr = Math.min(18 * k, dx * 0.24), ampL = Math.min(26 * k, (dx - 2 * rr) * 0.45);
@@ -86,3 +88,11 @@ function travelling(o, P, st, k, W, H, T) {
   if (o.text) body.push(label(P, o, 1360 * k, 850 * k, 'k = ' + (o.lang === 'fi' ? KFRAC[seg].toFixed(2).replace('.', ',') : KFRAC[seg].toFixed(2)) + ' π/a', 52, P.accent));
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T.travelling()), 'travelling'), counts: { mode: seg, phaseSpeed: { T: wT / kappa, L: wL / kappa } }, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'both': [0.0, 0.75, 1.5, 2.1],
+  'sequence': [0.0, 0.7, 4.0, 8.0],
+  'travelling': [0.0, 0.7, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

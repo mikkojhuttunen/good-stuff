@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // ice-halos: halos and sundogs from hexagonal ice crystals, bench look. Three clips (16 s each).
 //   prism    One hexagonal ice crystal seen along its c-axis, turning, in a parallel beam from the left. The ray goes through two side faces: when they are two steps apart they form a 60 degree
 //            prism and the ray leaves deviated by D; D has a minimum (22 degrees) and the crystal spends most of its time near it. Right: D against the incidence angle, red and blue light.
@@ -77,7 +79,7 @@ function plateSamples(h, seed, N = 14000) {   // c-axis vertical with a small wo
   return out;
 }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'prism', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -184,3 +186,11 @@ export function frame(opts = {}) {
     counts.right = S.filter((d) => d.az > 0 && d.c === 0).map((d) => d.az / D2R); counts.left = S.filter((d) => d.az < 0 && d.c === 0).map((d) => -d.az / D2R);
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'prism': [0.0, 2.0, 4.0, 6.0],
+  'halo': [0.5, 3.0, 7.0, 12.0],
+  'sundogs': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // fogbow: the exact (Lorenz-Mie) scattering of sunlight by water drops, and what it does to the rainbow. Bench look. Three clips (16 s each).
 //   compare  Green light, drop radius sweeping 100 -> 5 micrometres. Mie (solid) against the Airy approximation (dashed) near the primary bow, against the angle from the antisolar point. For large drops they
 //            agree: the Airy theory is the rainbow. Below about 20 micrometres the bow moves inwards, broadens and the Airy shape fails.
@@ -43,7 +45,7 @@ const atBow = (co, th) => intensity(co, 180 - th);
 export const bowCurve = (aUm, wlUm, lo, hi, step) => { const co = mieCoefficients(waterIndex(wlUm), xOf(aUm, wlUm)), out = []; for (let th = lo; th <= hi + 1e-9; th += step) out.push([th, atBow(co, th)]); return out; };
 const rgbOf = (w) => { const h = spectrumHex(w * 1000); return [1, 3, 5].map((j) => Math.pow(parseInt(h.slice(j, j + 2), 16) / 255, 1.25)); };
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'compare', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, col = [P.main, P.accent];
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -108,3 +110,11 @@ export function frame(opts = {}) {
     counts.bump = Math.max(...pts.filter((p) => p[0] > 134 && p[0] < 142).map((p) => p[1])) - Math.min(...pts.filter((p) => p[0] > 120 && p[0] < 135).map((p) => p[1]));
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'compare': [0.0, 2.0, 4.0, 8.0],
+  'colors': [0.0, 2.0, 4.0, 8.0],
+  'phase': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

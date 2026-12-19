@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 const topic = process.argv[2]; if (!topic) { console.error('usage: node build-player.mjs <topic.mjs> [out.html]'); process.exit(1); }
 const out = process.argv[3] || join(dirname(topic), basename(topic, '.mjs') + '-player.html');
 const strip = (s) => s.replace(/^import[^;]*;\s*$/gm, '').replace(/^export /gm, '');
-const code = strip(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'core.mjs'), 'utf8')) + '\n' + strip(readFileSync(topic, 'utf8'));
+const source = readFileSync(topic, 'utf8');
+const captions = source.includes("import { captions }") ? strip(readFileSync(join(dirname(topic), 'text.mjs'), 'utf8')) : '';
+const code = captions + '\n' + strip(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'core.mjs'), 'utf8')) + '\n' + strip(source);
 const title = basename(topic, '.mjs') + ' player';
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

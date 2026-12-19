@@ -7,3 +7,5 @@ Charged particles from the sun (the solar wind, 400 to 800 km/s) are bent round 
 Level: atomic physics (selection rules and metastable states, FYS-310 for the energy levels) and first-year optics (the colours of the sky: `sky-colour.md`).
 
 Next: a lunar eclipse (the Earth's shadow on the Moon, the red Moon), crepuscular and anticrepuscular rays, mirages and the superior-mirage flash, the colours of N₂ first positive (the pink lower border), airglow and the night sky.
+
+Lecture slides in English and Finnish are drafted for `aurora-particles`, `aurora-atoms` (`--steps`).

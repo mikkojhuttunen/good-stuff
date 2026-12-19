@@ -59,3 +59,15 @@ node ../../engine/export-frames.mjs laser-threshold.mjs --clips above-threshold 
 Player keys: Space, →/PgDn, ←/PgUp, R, T (text), B (background), S (style), C (colours), H.
 
 Rights: original code and drawings written for the project owner; MIT for code, CC BY 4.0 for the rest (see `rights/REGISTER.json`). Words use a kit font (`font` option, default Openhand); the PDF, PNG, WebM and MP4 renders take it from `kit/fonts`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `cavity` at 0.2, 1.8, 2.3, 3.8 s. What is one round trip?
+* `below-threshold` at 0.15, 1.0, 2.0, 3.6 s. Why does light fail to build up?
+* `at-threshold` at 0.25, 2.5, 4.8, 7.5 s. What happens over a round trip?
+* `above-threshold` at 0.3, 3.0, 6.0, 11.5 s. What limits the output power?
+* `above-threshold-photons` at 0.3, 3.0, 6.0, 11.5 s. What limits the output power?
+* `curve` at 0.3, 1.5, 2.4, 3.4 s. How does extra pump power affect the output?
+* `summary` at 0.3, 1.5, 2.4, 3.4 s. How does extra pump power affect the output?

@@ -20,3 +20,14 @@ Left out: polarisation (the bow is strongly polarised), the exact Mie solution (
 Look: `bench` palette (orange sun and rays, navy drop, red and navy for the spectrum ends). One new thing: the bow itself is drawn in spectral colours (`spectrumHex(wavelength)`, a piecewise approximation); the colour of a rainbow is its content and no palette stands for it. Reason noted here as the guide asks.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/rainbow/rainbow.mjs --clips bow --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/bow-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `drop` at 0.0, 4.0, 6.0, 8.0 s. Why do rays collect near the turning angle?
+* `drop2` at 0.0, 4.0, 6.0, 8.0 s. Why do rays collect near the turning angle?
+* `bow` at 0.3, 2.0, 5.0, 11.0 s. Why is the region between the bows dark?
+* `sun` at 0.0, 3.0, 5.0, 8.0 s. When is the whole bow below the horizon?
+* `airy` at 0.0, 2.0, 4.0, 8.0 s. What makes the bow broader?
+* `colors` at 0.0, 2.0, 4.0, 8.0 s. What makes the bow broader?

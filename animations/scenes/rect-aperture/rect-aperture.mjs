@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // rect-aperture: far-field (Fraunhofer) diffraction by a rectangular aperture a x b, bench look.
 //   I(sx, sy) / I(0) = sinc^2(pi a sx / lambda) * sinc^2(pi b sy / lambda)      (the two directions separate)
 // sx = sin(theta_x), sy = sin(theta_y). Left: the aperture to scale (20 px per wavelength). Middle: the pattern as an image (red, brightness ~ I^0.45 so
@@ -27,7 +29,7 @@ const TXT = {
 export const CLIPS = { width: { clip: 'width' }, both: { clip: 'both' }, square: { clip: 'square' } };
 export const duration = () => DUR;
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const t = ((o.t % DUR) + DUR) % DUR, ph = 2 * Math.PI * (t / DUR);
   let a = 5 - 3 * Math.cos(ph), b = o.clip === 'width' ? 4 : o.clip === 'both' ? 5 - 3 * Math.cos(2 * ph + 1) : a;
@@ -72,3 +74,11 @@ export function frame(opts = {}) {
   counts.a = a; counts.b = b; counts.zerosX = Math.floor((SMAX - 1e-9) * a) * 2; counts.zerosY = Math.floor((SMAX - 1e-9) * b) * 2;
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: DUR };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'width': [0.0, 1.5, 3.0, 6.0],
+  'both': [0.0, 1.5, 3.0, 6.0],
+  'square': [0.0, 1.5, 3.0, 6.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

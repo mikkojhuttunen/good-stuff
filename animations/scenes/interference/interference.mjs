@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // interference: clips that use the phase accumulation of the ray tracer (optics/raytrace.mjs + coherence.mjs).
 // michelson: one mirror moves a quarter wavelength and the output turns from bright to dark; the curve on the right is
 // computed by tracing the interferometer at each mirror position, not from a formula.
@@ -79,7 +81,7 @@ function drawRay(st, P, pts, tf, front, born, k, color, I = 1) {
     '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-opacity="' + a + '" stroke-width="' + r1(3.5 * k) + '" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, t = o.t, T = TXT[o.lang] || TXT.en, body = [];
   let lines = null;
   const counts = { paths: 0 }, front = Math.max(0, o.speed * (t - 0.4));
@@ -115,3 +117,10 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, lines), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'michelson': [2.0, 4.445, 5.25, 6.055, 8.0],
+  'fringes': [1.5, 3.2, 4.5, 6.6],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

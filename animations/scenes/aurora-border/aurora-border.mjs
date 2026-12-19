@@ -1,4 +1,6 @@
-// aurora-border: the pink lower border of the aurora (N2 first positive), bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// aurora-border: the pink lower border of the aurora (N2 first positive), bench look, three clips. Titles in Kolumbus.
 //   bands     18 s. The N2 first positive system: vibrational ladders of the B and A states and the bands between them (positions from the vibrational constants, strengths from Franck-Condon factors
 //             and the vibrational population of B); the bands light up one by one on the spectrum (540-900 nm) with the O lines 557.7 and 630.0 nm for comparison, and the colour of the bands, of the N2+ blue and of their mix.
 //   border    16 s. The aurora seen from the side, the energy of the electrons sweeping 3 -> 12 -> 3 keV: the colour of the column, and the profiles of the green line, the first positive bands and the blue N2+ line.
@@ -39,7 +41,7 @@ export const electronEnergy = (s) => 3 * 4 ** ((1 - Math.cos(TAU * s)) / 2);   /
 import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const NM_RGB = (nm) => (nm <= 700 ? wavelengthColour(nm) : '#7A1F1F');
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'bands', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -99,3 +101,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'bands': [0.0, 4.0, 9.0, 14.0],
+  'border': [0.0, 2.0, 4.0, 7.0],
+  'survival': [0.0, 2.0, 4.0, 7.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -13,3 +13,10 @@ Tested: the structure factor against the analytic form, the zero lines of diamon
 Left out: real atomic form factors, thermal motion, line widths. Look: `bench` palette, no new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/diamond/diamond.mjs --clips compare --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/compare-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `basis` at 0.0, 2.0, 4.0, 7.0 s. Why does the 200 line vanish?
+* `compare` at 1.0, 5.35, 6.0, 11.0 s. Which reflections distinguish diamond from zinc blende?

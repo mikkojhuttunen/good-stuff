@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // laue: the Laue method (a white X-ray beam on a fixed crystal), bench look. Two clips.
 //   construction  In a plane. The beam holds every wave number between kmin and kmax, so there is a whole family of Ewald circles, all through the reciprocal origin O. Each reciprocal
 //                 lattice point G between the two limiting circles lies on its own circle and reflects its own wavelength k = -|G|^2 / (2 G.beam). Left the crystal in the white beam
@@ -44,7 +46,7 @@ const mix = (a, b, x) => { const A = hex(a), B = hex(b); return A && B ? '#' + A
 const smooth = (x) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c); };
 const fmt = (o, x, n = 2) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const dur = DURS[o.clip] || 14, t = ((o.t % dur) + dur) % dur;
   body.push(ballDefs([ATOM_RED, ATOM_BLUE]));
@@ -116,3 +118,10 @@ export function frame(opts = {}) {
     counts.tilt = tl * TILT[1]; counts.n = shown.filter((s) => s.e > 0.05).length; counts.unique = seen.size; counts.spots = shown.map((s) => ({ hkl: s.hkl, k: s.k, kp: s.kp, I: s.I }));
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'construction': [0.0, 2.0, 4.0, 7.0],
+  'film': [1.0, 4.0, 5.0, 7.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -19,3 +19,10 @@ Left out: sparkle brightness, real mosaic and crystallite-size broadening, polar
 Look: `bench` palette, orange for the sun and the angle, red for sparkles. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/sparkle/sparkle.mjs --clips powder --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/powder-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `powder` at 0.0, 2.0, 4.0, 8.0 s. How does viewing angle affect brightness?
+* `snow` at 0.0, 2.0, 4.0, 8.0 s. How does viewing angle affect brightness?

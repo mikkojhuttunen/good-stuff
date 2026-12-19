@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('.', import.meta.url);
 const strip = (s) => s.replace(/^import[^;]*;\s*$/gm, '').replace(/^export /gm, '');
-const code = strip(readFileSync(new URL('../../engine/core.mjs', here), 'utf8')) + '\n' + strip(readFileSync(new URL('laser-threshold.mjs', here), 'utf8')) + '\n' + readFileSync(new URL('applet-ui.js', here), 'utf8');
+const code = strip(readFileSync(new URL('../../engine/core.mjs', here), 'utf8')) + '\n' + strip(readFileSync(new URL('text.mjs', here), 'utf8')) + '\n' + strip(readFileSync(new URL('laser-threshold.mjs', here), 'utf8')) + '\n' + readFileSync(new URL('applet-ui.js', here), 'utf8');
 const out = process.argv[2] || 'laser-threshold-applet.html';
 writeFileSync(out, `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // laser-modes.mjs: standing vs travelling waves, spatial hole burning, several longitudinal modes.
 // Contract: export CLIPS, DEFAULTS, duration(o), frame(o) -> { svg, counts, box, dur }.
 //
@@ -201,7 +203,7 @@ function spectrumPanel(P, o, st, T, sim, snap, x0, y0, w, h, k) {
 }
 
 // ---------- frame ----------
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o);
   const W = o.width, k = W / 1920, t = o.t, T = TXT[o.lang] || TXT.en, dur = duration(o), body = [], counts = {};
   const L = 1200 * k, x0 = 360 * k, v = o.v * k, df = v / (2 * L), wq = (q) => TAU * q * df;
@@ -286,3 +288,13 @@ export function frame(opts = {}) {
   const svg = svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]), o.clip);
   return { svg, counts, box: [0, 0, W, o.height], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'standing-vs-travelling': [0.0, 0.167, 0.333, 0.5],
+  'hole-burning': [0.3, 3.0, 7.0, 12.0],
+  'ring-no-holes': [0.3, 3.0, 7.0, 12.0],
+  'several-modes': [0.0, 2.5, 5.0, 7.5],
+  'mode-locked': [0.0, 2.5, 5.0, 7.5],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

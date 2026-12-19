@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 import { palette, svgDoc, words, label } from '../../engine/core.mjs';
 import { ballDefs, ball, ATOM_RED, ATOM_BLUE } from '../../engine/atoms.mjs';
 import { collisionState } from '../../engine/physics/mechanics.mjs';
@@ -30,7 +32,7 @@ const TXT = {
   },
 };
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920;
   const T = TXT[o.lang] || TXT.en, time = o.t % duration(o), t = time % trial;
   const ratio = CLIPS[o.clip]?.ratio || 1;
@@ -41,7 +43,7 @@ export function frame(opts = {}) {
   const elapsed = Math.max(-2, Math.min(2, time - (time < trial ? 3.6 : trial + 3.6)));
   const rows = [1, 0].map(e => collisionState(elapsed, a, 2, b, 0, e));
   // Hide only the reset. Keep the title visible between trials.
-  const opacity = Math.max(0, Math.min(1, (t - 0.1) * 2, (8.9 - t) * 2));
+  const opacity = o.caption ? 1 : Math.max(0, Math.min(1, (t - 0.1) * 2, (8.9 - t) * 2));
   const body = [ballDefs([ATOM_RED, ATOM_BLUE]), '<g opacity="' + opacity + '">'];
   const write = (x, y, s, size, color) => body.push(label(P, o, x * k, y * k, s, size, color));
   if (ratio !== 1 && !o.labels) write(120, 190, T.masses(a, b), 36, P.ink);
@@ -64,3 +66,12 @@ export function frame(opts = {}) {
   body.push('</g>', words(P, o, o.labels || (ratio === 1 ? T.title : [T.title[0]])));
   return { svg: svgDoc(P, o, body.join(''), o.clip), counts: { rows }, box: [0, 0, o.width, o.height], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'compare': [1.6, 3.6, 4.2, 5.6],
+  'mass2': [1.6, 3.6, 5.6, 10.6, 12.6, 14.6],
+  'mass10': [1.6, 3.6, 5.6, 10.6, 12.6, 14.6],
+  'mass100': [1.6, 3.6, 5.6, 10.6, 12.6, 14.6],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

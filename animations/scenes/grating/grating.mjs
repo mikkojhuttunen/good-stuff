@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // grating: how the far-field pattern of N equal slits is built, bench look. Three graphs share the axis sin(theta):
 //   row 1  envelope      sinc^2(beta)                        (one slit of width a)
 //   row 2  interference  [sin(N delta) / (N sin(delta))]^2   (N point sources, spacing d)
@@ -28,7 +30,7 @@ const TXT = {
 export const CLIPS = { slits: { clip: 'slits' }, envelope: { clip: 'envelope' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'slits'];
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const dur = DURS[o.clip] || 16, t = ((o.t % dur) + dur) % dur;
   const slits = o.clip === 'slits';
@@ -90,3 +92,10 @@ export function frame(opts = {}) {
   counts.N = Na; counts.a = a; counts.d = d; counts.missing = missing; counts.weak = Math.max(0, Na - 2);
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'slits': [1.0, 3.0, 7.0, 15.0],
+  'envelope': [1.0, 6.0, 8.5, 13.5],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -11,3 +11,10 @@ Physics: `engine/physics/diffraction.mjs` (`singleSlit`, `grating`); tests check
 Look: `bench` palette, accent blue for the single-slit factor, orange for the N-source factor, red for the observed pattern; graphs from `engine/plot.mjs`. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/grating/grating.mjs --clips slits --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/slits-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `slits` at 1.0, 3.0, 7.0, 15.0 s. Eight slits sharpen the peaks.
+* `envelope` at 1.0, 6.0, 8.5, 13.5 s. Can the slit width erase a grating maximum?

@@ -11,3 +11,10 @@ Exaggerated or left out: the wavefronts drawn after the slits are circular wavel
 Look: `bench` palette, accent blue for the waves, red for intensity, ink for the barrier; layout as in the other scenes (title top left, status labels bottom right). No new drawing style was needed.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/diffraction/diffraction.mjs --clips single --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/single-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `single` at 0.0, 2.0, 3.0, 6.0 s. Why does a wider slit give a narrower maximum?
+* `double` at 0.0, 2.0, 3.0, 6.0 s. Why does the envelope stay fixed?

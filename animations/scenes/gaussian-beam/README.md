@@ -12,3 +12,11 @@ Options: `style`, `palette`, `text`, `lang` en/fi, `labels`, `transparent`, `fon
 Try the white optics look: `--palette bench --style plain`.
 
 Simplifications to mention: the wavelength is exaggerated (0.4 units) so wavefronts are visible; `focus` uses the thin-lens matrix; the cavity ray is drawn for the first eight hits.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `propagation` at 0.0, 0.25, 0.5, 0.75 s. Compare the curvature on opposite sides.
+* `focus` at 1.0, 3.0, 4.5, 6.6 s. How did its position and width change?
+* `cavity` at 0.8, 3.4, 5.7, 7.0 s. What happens at the stability boundary?

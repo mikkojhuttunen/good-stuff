@@ -7,3 +7,5 @@ After sunset the sky opposite the sun shows a dark band rising from the horizon:
 Level: first-year optics, after the colour of the sky (`sky-colour.md`).
 
 Next: the green flash and refraction at the horizon (built, `green-flash.md`), a lunar eclipse (built, `lunar-eclipse.md`), crepuscular rays and anticrepuscular rays, the multiply scattered light that makes the shadow blue-grey.
+
+Lecture slides in English and Finnish are drafted for `earth-shadow` (`--steps`).

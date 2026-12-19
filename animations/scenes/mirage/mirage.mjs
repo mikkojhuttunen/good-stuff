@@ -1,4 +1,6 @@
-// mirage: ray-traced mirages, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// mirage: ray-traced mirages, bench look, three clips. Titles in Kolumbus.
 //   road   16 s. Inferior mirage: a hot layer at the ground (T rises by dT within about 0.4 m). Rays from the eye (1.7 m) down at small angles turn upward before they reach the road: the sky is seen on the ground,
 //          like water. The vertical scale is stretched about 60 times. Rays steeper than the critical angle hit the road. dT swings 0 -> 40 K -> 0.
 //   duct   18 s. Superior mirage and ducting: a temperature inversion (dT within a layer 60 m up) bends light down more strongly than the Earth curves away: rays from the observer at 10 m are trapped in the duct and
@@ -40,7 +42,7 @@ export const roadDT = (s, max = 40) => (max / 2) * (1 - Math.cos(TAU * s));
 export const ductDT = (s, max = 24) => (max / 2) * (1 - Math.cos(TAU * s));
 export const sunAltitude = (s) => -0.5 + 1.1 * Math.cos(TAU * s) - 0.0;   // 0.6 -> -1.6 -> 0.6
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'road', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -100,3 +102,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'road': [0.0, 2.0, 4.0, 8.0],
+  'duct': [0.0, 2.0, 4.0, 8.0],
+  'sunl': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

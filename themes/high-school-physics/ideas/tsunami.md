@@ -29,3 +29,5 @@ Show crests bunching up as they slow. On a gently rising bed, the wave can grow 
 ## Where does the water go?
 
 Play `volume` and `runup` together. Ask how much of a 3 million litre excess is on land when flooding peaks in a one-metre strip. Pause at 10.4 model minutes. About 674,000 litres are on land and 2,326,000 litres of excess remain at sea. Watch the share on land shrink while the sum stays fixed. Distinguish the volume present at one time from cumulative inflow and from the water displaced by the original earthquake.
+
+Lecture slides in English and Finnish are drafted for `water-waves` (`--steps`).

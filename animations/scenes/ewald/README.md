@@ -14,3 +14,11 @@ Left out: the Ewald sphere in 3D (the circle is a plane cut through it; the plan
 Look: `bench` palette; blue for the beam and the Ewald circle, red for the reflections, orange for G. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/ewald/ewald.mjs --clips powder --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/powder-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `rotation` at 0.0, 2.25, 4.5, 6.75 s. When can a reflection appear?
+* `rotation-centred` at 0.0, 2.25, 4.5, 6.75 s. When can a reflection appear?
+* `powder` at 1.0, 6.0, 11.0, 16.0 s. How do unlike atoms affect the intensities?

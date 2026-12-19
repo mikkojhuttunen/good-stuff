@@ -1,6 +1,6 @@
 # aurora-border
 
-The pink lower border of the aurora: the N₂ first positive bands. `bench` look, Openhand Deco titles. It continues `aurora-atoms` (which listed this as left out). Physics in `engine/physics/n2bands.mjs`, built on `aurora.mjs`:
+The pink lower border of the aurora: the N₂ first positive bands. `bench` look, Kolumbus titles. It continues `aurora-atoms` (which listed this as left out). Physics in `engine/physics/n2bands.mjs`, built on `aurora.mjs`:
 - band positions from the vibrational constants of the B ³Π_g and A ³Σ_u⁺ states, G(v) = ωₑ(v + ½) − ωₑxₑ(v + ½)²: band origin = Tₑ(B) − Tₑ(A) + G′(v′) − G″(v″), wavelength in air. The result matches the known system: (0,0) at 1046.6 nm, (2,0) at 773 nm, (3,0) at 686.5 nm; the visible sequences Δv = 3 (about 650 to 690 nm) and Δv = 4 (about 600 nm);
 - band strengths: Franck-Condon factors between displaced harmonic oscillators (Huang-Rhys factor 0.91 from the bond-length change 0.074 Å, equal frequencies; normalised), the vibrational population of B after electron impact on N₂ X(v = 0) (Poisson, S = 3.25), and photon rate ∝ ν³ q;
 - survival against collisions: the B state has a radiative lifetime of about 8 µs, so quenching by N₂ (effective coefficient 10⁻¹⁷ m³ s⁻¹) matters only below about 40 km: at auroral heights all of it radiates. O(¹S) (0.7 s) is quenched below about 100 km and O(¹D) (110 s) below about 250 km (effective coefficients of `aurora.mjs`);
@@ -20,3 +20,11 @@ Left out and approximate: monoenergetic electrons going straight down; the Franc
 Look: `bench` palette, a dark sky panel; line colours fixed per emission (green, red, pink, blue). No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/aurora-border/aurora-border.mjs --clips border --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/border-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `bands` at 0.0, 4.0, 9.0, 14.0 s. Why is there a band system instead of one line?
+* `border` at 0.0, 2.0, 4.0, 7.0 s. What gives the lower edge its colour?
+* `survival` at 0.0, 2.0, 4.0, 7.0 s. What gives the lower edge its colour?

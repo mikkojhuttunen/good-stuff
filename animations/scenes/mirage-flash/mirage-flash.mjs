@@ -1,4 +1,6 @@
-// mirage-flash: the green flash with a temperature inversion (a mock-mirage flash), bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// mirage-flash: the green flash with a temperature inversion (a mock-mirage flash), bench look, three clips. Titles in Kolumbus.
 //   setting  18 s. A zoom on the top edge of the setting Sun (40 px per arcmin, a time-lapse of its last minutes: true altitude of the centre -0.83 to -1.33 degrees and back) seen from 10 m above the sea through standard air and inversions of 8 K and 12 K (a layer 15 m thick at 60 m). Each strip of the disc is lit by the wavelengths whose own ray map reaches it. Standard air: a thin green rim for about two seconds. An inversion folds the
 //            and back (a sunrise in reverse); each strip of the disc is lit by the wavelengths whose own ray map reaches it. Standard air: the flash is a thin green rim for about two seconds. An inversion folds the
 //            map, so the top of the Sun is stretched into a tall green-blue rim that lasts longer.
@@ -50,7 +52,7 @@ function stripColour(w, Yfull, cov) {
 }
 const hw = (t, hc) => { if (t === null) return 0; const d = Math.abs(t - hc); return d < RAD ? Math.sqrt(RAD * RAD - d * d) : 0; };
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'setting', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -116,3 +118,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'setting': [0.0, 2.0, 4.0, 8.0],
+  'map': [0.0, 2.0, 4.0, 8.0],
+  'size': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 import { arrow as drawArrow } from '../../engine/arrows.mjs';
 // ewald: 3D X-ray diffraction of cubic crystals, bench look. Three clips.
 //   rotation          Rotating-crystal method with the Ewald construction, in a plane. Left (real space, lab frame): a square-lattice crystal rotates in an X-ray beam
@@ -54,7 +56,7 @@ ATOMS.nacl = [...ATOMS.fcc, ...[0, 1].flatMap((a) => [0, 1].flatMap((b) => [[0.5
 import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const arrow = (x1, y1, x2, y2, color, width, k, op = 1) =>
     drawArrow(o, P, x1, y1, x2, y2, { color, width, k, op, size: 16 });
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
@@ -133,3 +135,11 @@ export function frame(opts = {}) {
     counts.type = type; counts.lines = lines.map((q) => q.N); counts.e = e; counts.rings = Ib.filter((v) => v / Imax > 0.004).length;
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'rotation': [0.0, 2.25, 4.5, 6.75],
+  'rotation-centred': [0.0, 2.25, 4.5, 6.75],
+  'powder': [1.0, 6.0, 11.0, 16.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

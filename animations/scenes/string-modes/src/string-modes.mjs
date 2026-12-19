@@ -1,3 +1,5 @@
+import { withSteps, svgDoc } from '../../../engine/core.mjs';
+import { captions } from './text.mjs';
 // string-modes: vibrating-string animations as pure SVG frames.
 //
 // frame(opts) -> { svg, counts, box, dur }   (deterministic: same opts => same string)
@@ -156,7 +158,7 @@ function stopSvg(P, x, y, w) {
 
 import { PALETTES as course, fontFamily, words as textSvg } from '../../../engine/core.mjs';
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts };
   const P = typeof o.palette === 'string' ? (PALETTES[o.palette] || PALETTES.nightlab) : { ...PALETTES.nightlab, ...o.palette };
   const st = { ...(STYLES[o.style] || STYLES.glow), ...(o.layers || {}) };
@@ -223,9 +225,12 @@ export function frame(opts = {}) {
   }
 
   const defs = '<defs><linearGradient id="' + g + '-core" x1="0" x2="1"><stop offset="0" stop-color="' + P.string + '"/><stop offset=".5" stop-color="' + P.ink + '" stop-opacity=".9"/><stop offset="1" stop-color="' + P.string + '"/></linearGradient></defs>';
-  const ground = o.transparent ? '' : '<rect width="' + W + '" height="' + H + '" fill="' + P.ground + '"/>';
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img"' +
-    (o.text ? ' lang="' + (o.lang === 'fi' ? 'fi' : 'en') + '"' : '') + '><title>' + esc(o.clip + ' n=' + o.n) + '</title>' + defs + ground + body.join('') + textSvg(P, o, words, wordsOp) + '</svg>';
+  if (o.caption && !o.labels && o.clip === 'mode') words = [words[0]];
+  if (o.caption && o.clip === 'shorten' && !words) {
+    words = o.labels || [o.lang === 'fi' ? 'Kielen lyhentäminen' : 'Shortening the string'];
+    wordsOp = 1;
+  }
+  const svg = svgDoc(P, o, defs + body.join('') + textSvg(P, o, words, wordsOp), o.clip + ' n=' + o.n);
   return { svg, counts, box: [0, 0, W, H], dur: duration(o) };
 }
 
@@ -240,3 +245,16 @@ export const CLIPS = {
   harmonics: { clip: 'sequence', n: 4 },
   summary: { clip: 'summary', n: 4 },
 };
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'fundamental': [0.0, 0.379, 0.758, 1.515],
+  'half-length': [0.0, 1.7, 2.4, 3.75],
+  'half-mode': [0.0, 0.189, 0.379, 0.758],
+  'harmonic2': [0.0, 0.189, 0.379, 0.758],
+  'harmonic3': [0.0, 0.126, 0.253, 0.505],
+  'harmonic4': [0.0, 0.095, 0.189, 0.379],
+  'harmonics': [1.5, 3.75, 6.5, 9.38],
+  'summary': [0.5, 1.5, 3.0, 4.5],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -9,3 +9,5 @@ Level: first-year optics, after `twilight-sky.md` and `earth-shadow.md`.
 Left out: particle growth and the physics of the waves, meteoric smoke and rocket exhaust, polar mesospheric summer echoes, lidar and satellite observations.
 
 Next: a sodium laser guide star.
+
+Lecture slides in English and Finnish are drafted for `noctilucent` (`--steps`).

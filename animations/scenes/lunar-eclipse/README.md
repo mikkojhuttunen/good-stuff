@@ -1,6 +1,6 @@
 # lunar-eclipse
 
-The Earth's shadow on the Moon and why the eclipsed Moon is red, in the `bench` look with Openhand Deco titles. It continues `earth-shadow` (shadow geometry) and `green-flash` (refraction). Physics in `engine/physics/optics/eclipse.mjs`:
+The Earth's shadow on the Moon and why the eclipsed Moon is red, in the `bench` look with Kolumbus titles. It continues `earth-shadow` (shadow geometry) and `green-flash` (refraction). Physics in `engine/physics/optics/eclipse.mjs`:
 - the geometry: the umbra and penumbra cones of the Earth at the Moon's distance (angular radii 41.1′ and 73.1′, against the Moon's 15.5′; the umbra enlarged by 2 % for the air, the traditional Danjon rule, in the umbral magnitude);
 - the red light: sunlight that grazes the Earth's atmosphere at tangent height h is bent towards the shadow axis by δ(h) = (n − 1) e^(−h/H) √(2π (R + h)/H), 1.1° at the ground, and reaches the plane of the Moon at distance y = R + h + d (α − δ) from the axis, α being the angle of the ray against the axis across the Sun's disc. Flux conservation (a ring of heights dh maps to a ring dy, dy/dh = 1 + d δ/H) gives the irradiance there in units of full sunlight, with the transmission along the limb path (Rayleigh, aerosol, a smooth Gaussian ozone layer from `skycolour.mjs`). The atmosphere spreads the light out thinly: 10⁻⁶ to 10⁻³ of full sunlight in the umbra, red because the blue is scattered away along the long path.
 
@@ -15,6 +15,14 @@ Tested (`lunar-eclipse.test.mjs`): determinism, loop seam, en/fi; the angular ra
 
 Left out and approximate: one atmosphere for the whole limb ring (no clouds, no local weather, no dependence on where on Earth the limb is: the real umbra shows the sunrises and sunsets all round the world at once); the model is 1D in the plane through the axis (with a smoothing at the axis for the finite Sun); a standard exponential atmosphere with the Gaussian ozone layer; no limb darkening of the Sun; the Moon's brightness is shown on a compressed log scale so that the umbra stays visible (full sunlight is not 10⁵ times brighter on the screen); the turquoise fringe at the umbra's edge seen in photographs is faint in this model.
 
-Look: `bench` palette, computed colours, Openhand Deco titles. No new style.
+Look: `bench` palette, computed colours, Kolumbus titles. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/lunar-eclipse/lunar-eclipse.mjs --clips moon --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/moon-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `geometry` at 0.0, 2.5, 4.0, 6.0 s. Which edge leaves the shadow first?
+* `moon` at 0.0, 2.5, 4.0, 6.0 s. Which edge leaves the shadow first?
+* `limb` at 0.0, 2.0, 4.0, 8.0 s. How can light reach the umbra?

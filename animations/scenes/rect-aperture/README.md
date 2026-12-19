@@ -14,3 +14,11 @@ Left out: no obliquity factor, no circular apertures (the Airy pattern would be 
 Look: `bench` palette, blue for the a direction, orange for the b direction, red for intensity. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/rect-aperture/rect-aperture.mjs --clips both --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/both-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `width` at 0.0, 1.5, 3.0, 6.0 s. Which aperture dimension sets each spacing?
+* `both` at 0.0, 1.5, 3.0, 6.0 s. Which aperture dimension sets each spacing?
+* `square` at 0.0, 1.5, 3.0, 6.0 s. Which aperture dimension sets each spacing?

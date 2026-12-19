@@ -12,3 +12,11 @@ Look: course atoms from `engine/atoms.mjs` (red and blue shaded balls, the FYS-3
 Left out: 3D crystals, thermal motion (Debye-Waller), real atomic form factors, absorption, multiple scattering. The pattern is the reciprocal lattice weighted by |S|², not a calculation of an N × N crystal (the test does check the brute-force sum for a small crystal).
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/xray-diffraction/xray-diffraction.mjs --clips weight --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/weight-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `bragg` at 0.0, 1.63, 2.826, 4.13 s. Can a fourth order occur below a right angle?
+* `weight` at 0.0, 2.0, 3.0, 6.0 s. What makes a spot disappear?
+* `move` at 0.0, 2.0, 3.0, 6.0 s. What makes a spot disappear?

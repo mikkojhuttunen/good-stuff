@@ -9,3 +9,11 @@ Render: `node animations/engine/export-frames.mjs animations/scenes/phonon-polar
 The atoms and springs follow the FYS-310 course look (`engine/atoms.mjs`: shaded ball atoms, red and blue species, coil springs, faded rest positions with dotted lines), taken from `KOF_tikz_styles.tex` (`atom`, `atom*`) and `Custom_tikz_style2.tex` (`spring`) in Course-materials. Drawn directly in SVG, not through TikZ.
 
 Options: `lang` en or fi, `n`, `N`, `text`, `palette`, `style`. Deterministic.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `both` at 0.0, 0.75, 1.5, 2.1 s. Why are the frequencies different?
+* `sequence` at 0.0, 0.7, 4.0, 8.0 s. Which branch lies higher?
+* `travelling` at 0.0, 0.7, 4.0, 8.0 s. Which branch lies higher?

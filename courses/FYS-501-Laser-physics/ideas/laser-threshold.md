@@ -24,3 +24,5 @@ Same kit and options as the string-modes scene; Finnish and English labels.
 ## Rights check
 - [x] Original idea and wording; nothing copied from a textbook, paper or slide deck.
 - [x] No reference figures.
+
+Lecture slides in English and Finnish are drafted for `laser-threshold` (`--steps`).

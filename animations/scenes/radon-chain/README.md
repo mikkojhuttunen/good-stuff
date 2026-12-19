@@ -18,3 +18,10 @@ Physics (all in `engine/physics/decay.mjs`, tested in `decay-chain.test.mjs`): B
 Left out or exaggerated: nothing exaggerated. Half-lives are rounded to the digits shown on screen; the time axis of `equilibrium` is logarithmic (the sealed sample starts at 1 s). Branching (for example the rare alpha branch of Bi-214 and the beta branch of Po-218) is ignored. In `lifelines` the radon decay times themselves are not shown; each row starts there.
 
 Course style followed: the shaded balls of the FYS-310 atom look via `engine/atoms.mjs` (as in the phonon scenes), graph axes from `engine/plot.mjs`, bench palette; the colours come from the palette roles (red, orange, navy, grey, ink), not from the fixed course atom colours, because the chain has five members.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `equilibrium` at 0.5, 3.0, 6.0, 10.0 s. Can equal activities mean different atom counts?
+* `lifelines` at 0.5, 2.0, 5.0, 10.0 s. Does a half-life predict one exact decay time?

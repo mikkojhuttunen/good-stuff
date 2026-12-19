@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // lens-focusing: ray-optics clips built on engine/physics/optics (real ray tracing, so what you see is what the optics does).
 // Clips: focus (parallel rays meet at the focal point), aberration (rays far from the axis focus too early),
 // hg0 / hg1 / hg2 (Hermite-Gaussian beams through a lens: higher modes focus to wider spots),
@@ -120,7 +122,7 @@ function hgPanel(o, P, st, tf, k, m, front) {
 
 // ---- frame ---------------------------------------------------------------------------------------
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, t = o.t;
   const T = TXT[o.lang] || TXT.en, S = 165 * k, ox = 730 * k, cy = H / 2 + (o.text ? 70 * k : 0), tf = ([x, y]) => [ox + S * x, cy - S * y];
   const front = Math.max(0, o.speed * (t - 0.4)), counts = { rays: 0, parts: 0 }, body = [];
@@ -167,3 +169,15 @@ export function frame(opts = {}) {
   const svg = svgDoc(P, o, body.join('') + words(P, o, lines, wordsOp), o.clip + (o.clip === 'hg' ? ' m=' + o.m : ''));
   return { svg, counts, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'focus': [1.0, 2.3, 3.1, 4.5],
+  'aberration': [1.0, 2.6, 3.6, 5.3],
+  'hg0': [1.5, 2.4, 3.3, 4.7],
+  'hg1': [1.5, 2.4, 3.3, 4.7],
+  'hg2': [1.5, 2.4, 3.3, 4.7],
+  'hg-compare': [1.8, 2.8, 3.8, 5.4],
+  'splitter': [1.0, 1.9, 2.6, 4.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

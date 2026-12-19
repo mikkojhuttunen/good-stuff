@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // crepuscular-rays: sunbeams through cloud gaps, why they fan out from the Sun and meet again opposite it, and why haze makes them visible.
 //   sky       18 s. The whole sky, from horizon to horizon (azimuth from the Sun, elevation): beams through cloud gaps are great circles through the Sun and the antisolar point (below the horizon):
 //             crepuscular rays fan out from the Sun, anticrepuscular rays converge on the antisolar point on the far side. The Sun sinks from 21 to 5 degrees and back; the beams brighten where the haze column is long and the scattering strong.
@@ -35,7 +37,7 @@ export const duration = (o = {}) => DURS[(o && o.clip) || 'sky'];
 export const sunElevation = (s) => 13 + 8 * Math.cos(TAU * s);
 import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'sky', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -104,3 +106,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'sky': [0.0, 2.0, 4.0, 8.0],
+  'parallel': [0.0, 2.0, 4.0, 8.0],
+  'phase': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

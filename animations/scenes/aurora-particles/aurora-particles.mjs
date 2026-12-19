@@ -1,4 +1,6 @@
-// aurora-particles: how charged particles from the sun end up at the poles of the Earth, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// aurora-particles: how charged particles from the sun end up at the poles of the Earth, bench look, three clips. Titles in Kolumbus.
 //   solar-wind  16 s. Protons (red) and electrons (blue) stream from the Sun, slow down at the bow shock, flow round the magnetosphere (magnetopause stand-off from pressure balance, which breathes as
 //               the wind speed gusts between 400 and 800 km/s); a few follow the field lines from the tail and the cusps to the poles. Schematic scale: the Sun-Earth gap is broken.
 //   spiral      16 s. 3D view of the dipole field of shell L = 4: a proton trapped on the line (it gyrates, bounces between its mirror points) and an electron in the loss cone (it spirals down into the
@@ -37,7 +39,7 @@ import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const sq = (x) => x * x, D2R = Math.PI / 180, TAU = 2 * Math.PI, sm = (x) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c); };
 export const windSpeed = (t) => 600 + 200 * Math.sin((TAU * t) / DURS['solar-wind'] - Math.PI / 2 + 0.8);   // km/s, gusts between 400 and 800
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'solar-wind', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -159,3 +161,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'solar-wind': [0.0, 2.0, 5.0, 9.0],
+  'spiral': [0.0, 2.0, 4.0, 8.0],
+  'oval': [0.0, 2.0, 4.0, 7.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

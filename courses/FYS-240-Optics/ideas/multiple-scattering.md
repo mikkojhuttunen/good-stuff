@@ -7,3 +7,5 @@ Single Rayleigh scattering predicts 100 % polarisation 90° from the sun; real s
 Level: first-year optics after dipole radiation; a bridge to radiative transfer.
 
 Next: aerosols and haze, the wavelength dependence (red against violet) with the Rayleigh optical depth λ⁻⁴, the sky's colour and the red sunset, the underwater polarisation pattern (Snell's window).
+
+Lecture slides in English and Finnish are drafted for `multiple-scattering` (`--steps`).

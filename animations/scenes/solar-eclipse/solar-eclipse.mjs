@@ -1,4 +1,6 @@
-// solar-eclipse: the Moon's shadow, Baily's beads, the diamond ring and the corona, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// solar-eclipse: the Moon's shadow, Baily's beads, the diamond ring and the corona, bench look, three clips. Titles in Kolumbus.
 //   geometry  16 s. Plan view along the Sun-Moon-Earth line (true scale along the axis, the sideways scale stretched 8 times): the Moon's umbra and penumbra, the Moon's distance swinging between 357 000 km (perigee) and
 //             406 000 km (apogee) so that the tip of the umbra comes up to the Earth and falls short of it: total, then annular. The size ratio Moon/Sun, the path width and the longest duration follow.
 //   contacts  20 s. The Sun and the Moon as seen from the ground (a filtered view; Moon's angular size 1.065 Sun's, option `ratio`; track offset `b` in solar radii), with the time stretched near totality so it can be seen.
@@ -43,7 +45,7 @@ export const realMinutes = (u) => (u * SUN_RADIUS_ARCMIN / REL_RATE) * 60;
 export const phaseOf = (d, m) => { const F = fluxFraction(d, m, 0.6, 60); return d >= 1 + m ? 4 : m > 1 && d <= m - 1 ? 2 : m <= 1 && d <= 1 - m ? 3 : F < 0.02 ? 1 : 0; };
 const FLOOR = 1.5e-6;   // the corona and the sky in totality: about as bright as a full Moon
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'geometry', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -133,3 +135,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'geometry': [0.0, 2.0, 4.0, 8.0],
+  'contacts': [0.0, 2.0, 5.0, 8.0, 10.0],
+  'path': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

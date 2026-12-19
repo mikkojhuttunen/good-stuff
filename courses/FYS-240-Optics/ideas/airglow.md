@@ -9,3 +9,5 @@ Level: first-year optics, after the aurora scenes (`aurora.md`, `aurora-border.m
 Left out: layer variability, gravity-wave ripples, the other night-sky light sources (zodiacal light, starlight, the faint continuum) and the Herzberg and Meinel band structure.
 
 Next: the green flash with the superior mirage (built, `mirage-flash.md`), the colours of the twilight sky (built, `twilight-sky.md`), noctilucent clouds (built, `noctilucent.md`).
+
+Lecture slides in English and Finnish are drafted for `airglow` (`--steps`).

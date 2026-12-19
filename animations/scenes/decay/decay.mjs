@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // decay: radioactive decay. Each nucleus decays at a random time; the crowd follows the exponential law.
 // Clips: decay (100 nuclei, survivors against time, half-lives marked), chain (parent -> daughter -> stable, Bateman curves).
 // frame(opts) -> { svg, counts, box, dur }; deterministic (seeded). Options: style, palette, text, lang en/fi, labels,
@@ -26,7 +28,7 @@ export function duration(o) { o = { ...DEFAULTS, ...o }; return { decay: T0 + 5 
 const cache = new Map();
 const times = (seed, lam) => { const key = seed + '/' + lam; if (!cache.has(key)) cache.set(key, decayTimes(N0, lam, rng(seed))); return cache.get(key); };
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const tt = Math.max(0, o.t - T0);
   if (o.clip === 'decay') {
@@ -66,3 +68,10 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'decay': [0.8, 2.8, 4.8, 6.8, 10.8],
+  'chain': [0.8, 2.5, 5.0, 11.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

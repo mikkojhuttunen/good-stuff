@@ -9,3 +9,5 @@ Level: first-year optics, after the solar eclipse (`solar-eclipse.md`) and the s
 Left out: the clouds themselves, the shadows on the ground, layered haze and wavelength dependence.
 
 Next: mirages and the Novaya Zemlya effect (built, `mirage.md`), the pink lower border of the aurora (N₂ first positive), airglow and the night sky.
+
+Lecture slides in English and Finnish are drafted for `crepuscular-rays` (`--steps`).

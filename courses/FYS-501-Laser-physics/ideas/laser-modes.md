@@ -24,3 +24,5 @@ Same kit and options as the other scenes (font, palette, text on or off, English
 ## Rights check
 - [x] Original idea and wording; nothing copied from a textbook, paper or slide deck.
 - [x] No reference figures.
+
+Lecture slides in English and Finnish are drafted for `laser-modes` (`--steps`).

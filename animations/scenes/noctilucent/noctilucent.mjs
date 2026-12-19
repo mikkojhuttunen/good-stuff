@@ -1,4 +1,6 @@
-// noctilucent: noctilucent clouds, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// noctilucent: noctilucent clouds, bench look, three clips. Titles in Kolumbus.
 //   geometry  16 s. A cross-section of the Earth (true horizontal scale, vertical stretched 2 times): the observer, the ice layer at 83 km, the sun's rays at depression delta below the horizon (0 -> 18 -> 0 degrees) and the
 //             Earth's shadow. The layer stays lit far above the shadow: it can be seen between the horizon and the elevation where the shadow edge crosses the layer, for delta between about 6 degrees (the sky is dark enough)
 //             and 18 degrees (the layer falls into the shadow too).
@@ -54,7 +56,7 @@ export function density(X, Y, tt) {
 }
 const ELT = Array.from({ length: 61 }, (_, i) => thetaOf(i * 0.5));   // theta (degrees) for elevations 0, 0.5, ..., 30
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H_ = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'geometry', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -141,3 +143,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H_], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'geometry': [0.0, 2.0, 4.0, 8.0],
+  'sky': [0.0, 2.0, 4.0, 8.0],
+  'season': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

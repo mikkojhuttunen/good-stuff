@@ -36,3 +36,16 @@ Linear theory gives horizontal and upward displacements a sin(φ) and b cos(φ),
 ## Drift
 
 `drift` zooms into the first example. Compare three cycles at the surface and at 3 m depth. In a progressive wave with no mean Eulerian current the leading Stokes displacement per period is πk(a²+b²). The diagram adds this steady drift to the linear orbit, omitting second-harmonic corrections. Dotted lines mark start positions. Small spheres record each completed cycle at the same phase. Both rows share a scale and the readout gives the drift per cycle, not the instantaneous displacement. Real floats can also be affected by wind, return currents and inertia.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `drift` at 0.8, 2.3, 3.8, 9.8 s. Where is the net drift greatest?
+* `orbits` at 0.0, 0.75, 1.5, 2.25 s. How does depth affect the orbit?
+* `ellipses` at 0.0, 0.75, 1.5, 2.25 s. How does depth affect the orbit?
+* `volume` at 1.0, 3.0, 5.5, 8.0 s. How can the height change at fixed volume?
+* `runup` at 1.0, 6.0, 10.0, 15.0 s. What sets the highest water level?
+* `speed` at 0.5, 3.0, 7.0, 11.0 s. When does depth alone set the speed?
+* `limit` at 0.5, 3.0, 7.0, 11.0 s. When does depth alone set the speed?
+* `tsunami` at 0.8, 2.0, 7.0, 12.7 s. Why does the wave grow in shallow water?

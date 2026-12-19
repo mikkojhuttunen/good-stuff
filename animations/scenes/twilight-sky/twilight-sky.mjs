@@ -1,4 +1,6 @@
-// twilight-sky: the colours of the whole sky in twilight, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// twilight-sky: the colours of the whole sky in twilight, bench look, three clips. Titles in Kolumbus.
 //   dome      18 s. The whole sky (azimuth from the sun -180..180 across, elevation 0..90 up) while the sun sinks from +6 to -9 degrees and rises again: the yellow-orange glow around the sun's azimuth sinks to the
 //             horizon, the zenith goes blue, then violet-blue, the opposite horizon turns dark (the Earth's shadow) with a pink band above it. The picture is adapted to the brightness of the sky (the readout gives the real fall).
 //   fall      16 s. How fast it gets dark: the brightness of the zenith, of the sky 10 degrees up towards the sun and of the sky 10 degrees up opposite it against the sun's elevation (log scale), with the civil and nautical
@@ -44,7 +46,7 @@ export const exposure = (h, aerosol = 0.04) => 60 * (0.013 / Math.max(meanLum(h,
 export const sunH = (s) => -1.5 + 7.5 * Math.cos(TAU * s);   // +6 -> -9 -> +6
 export const latOf = (s) => 52 + 18 * (0.5 - 0.5 * Math.cos(TAU * s));
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'dome', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur;
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -99,3 +101,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'dome': [0.0, 3.0, 5.0, 8.0],
+  'fall': [0.0, 3.0, 5.0, 8.0],
+  'latitude': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

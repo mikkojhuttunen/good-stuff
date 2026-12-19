@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // bow-polarisation: why the rainbow is polarised, and what a polarising filter does to it. Bench look. Three clips (16 s each).
 //   fresnel   One drop and one ray (impact parameter b sweeping 0.05 -> 0.98 -> 0.05). The back reflection at about 40 degrees inside the drop is close to the internal Brewster angle (36.9 degrees):
 //             the component polarised parallel to the plane of incidence (p, double arrow) is hardly reflected, the perpendicular one (s, circle with a dot) is. Right: Fresnel reflectance of both against the
@@ -50,7 +52,7 @@ export function bowPolarisation(aUm, lo, hi, step, discDeg = 0) {
 // Transmitted fraction of light of degree of polarisation P, polarised along the angle tau (degrees), through a filter at angle alpha
 export const transmitted = (P, tau, alpha) => { const d = (alpha - tau) * D2R; return (1 + P) / 2 * Math.cos(d) ** 2 + (1 - P) / 2 * Math.sin(d) ** 2; };
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'fresnel', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, col = [P.main, P.accent];
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -131,3 +133,11 @@ export function frame(opts = {}) {
     counts.alpha = alpha; counts.PP = PP; counts.PS = PS; counts.top = transmitted(PP, 180, alpha); counts.foot = transmitted(PP, 90, alpha); counts.sectors = nsec;
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'fresnel': [0.0, 4.0, 6.0, 8.0],
+  'degree': [0.0, 2.0, 4.0, 8.0],
+  'polariser': [0.0, 2.0, 4.0, 6.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

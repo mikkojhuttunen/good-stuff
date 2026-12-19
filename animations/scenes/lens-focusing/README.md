@@ -18,3 +18,15 @@ node ../../engine/export-frames.mjs lens-focusing.mjs --clips hg-compare --out f
 ```
 
 Simplifications to mention on slides: the wavelength of the HG beams is exaggerated so the focus is visible; the rays reproduce intensity, divergence and M² but not interference fringes; the envelope uses the thin-lens approximation.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `focus` at 1.0, 2.3, 3.1, 4.5 s. Measure the focal length from the lens.
+* `aberration` at 1.0, 2.6, 3.6, 5.3 s. Which rays focus closest to the lens?
+* `hg0` at 1.5, 2.4, 3.3, 4.7 s. How does mode order affect the spread?
+* `hg1` at 1.5, 2.4, 3.3, 4.7 s. How does mode order affect the spread?
+* `hg2` at 1.5, 2.4, 3.3, 4.7 s. How does mode order affect the spread?
+* `hg-compare` at 1.8, 2.8, 3.8, 5.4 s. Which mode diverges fastest?
+* `splitter` at 1.0, 1.9, 2.6, 4.0 s. How is power shared by the screens?

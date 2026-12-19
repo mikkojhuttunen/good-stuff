@@ -11,3 +11,11 @@ Exaggerated or left out: the wave is a plane wave on a patch of an infinite latt
 Course style followed: the FYS-310 atoms and springs (`KOF_tikz_styles.tex`, `Custom_tikz_style2.tex`), through `engine/atoms.mjs`.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/phonon-2d/phonon-2d.mjs --clips oblique --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/oblique-plain-bench png mp4`. A clip has 300 frames of about 300 shapes each, so rendering takes a few minutes; use `--fps 10` for a preview.
+
+## Lecture steps
+
+The FYS-310 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `horizontal` at 0.0, 0.6, 6.0, 6.6 s. Which polarisation is longitudinal?
+* `vertical` at 0.0, 0.6, 6.0, 6.6 s. Which polarisation is longitudinal?
+* `oblique` at 0.0, 0.6, 6.0, 6.6 s. Which polarisation is longitudinal?

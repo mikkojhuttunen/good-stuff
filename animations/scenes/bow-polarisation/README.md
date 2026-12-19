@@ -16,3 +16,11 @@ Left out: the ray model gives 93 % and the exact solution about 95 % at the prim
 Look: `bench` palette, the dark sky panel as in `rainbow` and `fogbow`; the filter icon is a white circle with a bar. No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/bow-polarisation/bow-polarisation.mjs --clips polariser --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/polariser-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `fresnel` at 0.0, 4.0, 6.0, 8.0 s. What does the Brewster angle explain?
+* `degree` at 0.0, 2.0, 4.0, 8.0 s. Is the bow completely polarised?
+* `polariser` at 0.0, 2.0, 4.0, 6.0 s. What is the local polarisation direction?

@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // phonon-chain: a chain of N masses and springs (default N = 15), transverse displacement, course-style atoms and springs.
 // Clips: mode (one normal mode, fixed both ends, param n), sequence (n = 1, 2, 4, N), pluck (one mass displaced, all modes),
 //        halfopen (fixed left end, free right end; sequence of modes), travelling (a wave moving in +k, or -k with dir = -1).
@@ -38,7 +40,7 @@ function plucked(N) {
 const nth = (o) => [1, 2, 4, o.N][Math.min(3, Math.floor(o.t / SEG))];
 const num = (x, lang) => (lang === 'fi' ? x.replace('.', ',') : x);
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const N = o.N, trav0 = o.clip === 'travelling', dx = ((trav0 ? 1500 : 1100) * k) / (N + 1), x0 = (trav0 ? 190 : 410) * k + dx, yc = 400 * k, amp = 120 * k, rr = Math.min(18 * k, dx * 0.24), x = (j) => x0 + j * dx;
   const half = o.clip === 'halfopen', trav = o.clip === 'travelling';
@@ -86,3 +88,14 @@ export function frame(opts = {}) {
   counts.mode = trav ? Math.min(2, Math.floor(o.t / SEG)) : n;
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip](o.pol)), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'mode': [0.0, 0.53, 1.06, 2.12],
+  'sequence': [0.0, 4.0, 8.0, 12.0],
+  'halfopen': [0.0, 4.0, 8.0, 12.0],
+  'pluck': [0.0, 0.8, 2.7, 5.0],
+  'travelling': [0.0, 0.7, 4.0, 8.0],
+  'travellingL': [0.0, 0.7, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -1,4 +1,6 @@
-// lunar-eclipse: the Earth's shadow on the Moon and why the eclipsed Moon is red, bench look, three clips. Titles in Openhand Deco.
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
+// lunar-eclipse: the Earth's shadow on the Moon and why the eclipsed Moon is red, bench look, three clips. Titles in Kolumbus.
 //   geometry  16 s. Plan view along the Sun-Earth-Moon line (the Moon's distance true to scale along the axis, the sideways scale exaggerated 6.4 times): the penumbra and umbra cones of the Earth, and the Moon crossing them
 //             on a central track. Angular radii at the Moon: umbra 41', penumbra 73', Moon 15.5'. The Moon takes the colour computed from the light that reaches its position.
 //   limb      16 s. Zoom on the Earth's edge: sunlight that grazes the atmosphere at height h is bent towards the shadow (1.1 degrees at the ground: the angular radius of the Earth as seen from the Moon is 0.95 degrees,
@@ -42,7 +44,7 @@ export const phase = (rho) => { const m = umbralMagnitude(rho), pen = penumbraRa
 const MARIA = [[-0.25, -0.45, 0.28, 0.45], [0.18, -0.38, 0.2, 0.45], [0.38, -0.05, 0.22, 0.5], [0.7, -0.25, 0.1, 0.5], [-0.65, -0.05, 0.35, 0.4], [-0.2, 0.45, 0.2, 0.35], [-0.25, 0.75, 0.05, -0.4]];
 const albedo = (x, y) => { let a = 0.92; for (const [cx, cy, sg, d] of MARIA) a -= d * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (sg * sg)); return Math.max(0.35, Math.min(1.05, a)); };
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'geometry', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, sky = { aerosol: o.aerosol };
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -124,3 +126,11 @@ export function frame(opts = {}) {
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'geometry': [0.0, 2.5, 4.0, 6.0],
+  'moon': [0.0, 2.5, 4.0, 6.0],
+  'limb': [0.0, 2.0, 4.0, 8.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

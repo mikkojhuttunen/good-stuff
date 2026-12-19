@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 import { arrow as drawArrow } from '../../engine/arrows.mjs';
 // xray-diffraction: X-ray diffraction from a crystal, three clips, bench look.
 //   bragg   Real space. Rays reflect from planes of atoms (spacing d = 2 wavelengths); the glancing angle sweeps from 5 to 60 degrees. The path difference
@@ -41,7 +43,7 @@ export const duration = () => DUR;
 
 import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const arrow = (x1, y1, x2, y2, color, width, k, op = 1) =>
     drawArrow(o, P, x1, y1, x2, y2, { color, width, k, op, size: 16 });
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
@@ -137,3 +139,11 @@ export function frame(opts = {}) {
     return {};
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'bragg': [0.0, 1.63, 2.826, 4.13],
+  'weight': [0.0, 2.0, 3.0, 6.0],
+  'move': [0.0, 2.0, 3.0, 6.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

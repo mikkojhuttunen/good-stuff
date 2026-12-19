@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // phonon-2d: a plane phonon wave in a two-dimensional square lattice of atoms (in-plane motion), course-style atoms and springs.
 // Clips: horizontal (k along x), vertical (k along y), oblique (k at 30 degrees). Each shows a quasi-longitudinal wave, then a quasi-transverse one.
 // The wave is a plane wave imposed on a patch of an infinite lattice (no edge effects). Springs: nearest neighbours (drawn as coils) and diagonal
@@ -31,7 +33,7 @@ export function duration(o) { o = { ...DEFAULTS, ...o }; return o.pol === 'both'
 let wref = 0;
 for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) { const m = squareModes([(Math.PI * i) / 12, (Math.PI * j) / 12], PAR); wref = Math.max(wref, m.omegaL, m.omegaT); }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const ang = ((o.angle == null ? ANGLE[o.clip] ?? 0 : o.angle) * Math.PI) / 180, kk = o.kfrac * Math.PI, kv = [kk * Math.cos(ang), kk * Math.sin(ang)];
   const seg = o.pol === 'both' ? Math.min(1, Math.floor(o.t / SEG)) : o.pol === 'T' ? 1 : 0, tl = o.pol === 'both' ? o.t % SEG : o.t, isT = seg === 1;
@@ -78,3 +80,11 @@ export function frame(opts = {}) {
   counts.pol = isT ? 'T' : 'L'; counts.omega = w;
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'horizontal': [0.0, 0.6, 6.0, 6.6],
+  'vertical': [0.0, 0.6, 6.0, 6.6],
+  'oblique': [0.0, 0.6, 6.0, 6.6],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

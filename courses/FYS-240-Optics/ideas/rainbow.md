@@ -9,3 +9,5 @@ Level: first-year optics, after Snell's law and dispersion; the minimum-deviatio
 Wave theory (clips `airy`, `colors`): near the minimum the amplitude is the Airy integral, I ∝ Ai(t)², so the bow edge is not infinite, the first maximum lies inside the geometric edge and dark fringes (supernumerary bows) follow; the fringe spacing grows as the drop radius to the power −2/3 and the sun's 0.53° disc smears them.
 
 The exact Mie solution and the fogbow are in `fogbow.md`. The polarisation of the bow is in `rainbow-polarisation.md`. Next: third and fourth order bows.
+
+Lecture slides in English and Finnish are drafted for `rainbow` (`--steps`).

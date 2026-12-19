@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 import { palette, style, svgDoc, words, label, glowDot } from '../../engine/core.mjs';
 import { plot, curve, poly } from '../../engine/plot.mjs';
 import { ballDefs, ball, ATOM_RED, ATOM_BLUE } from '../../engine/atoms.mjs';
@@ -67,7 +69,7 @@ const TXT = {
 };
 
 const sample = (n, fn) => Array.from({ length: n + 1 }, (_, i) => fn(i / n));
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), T = TXT[o.lang] || TXT.en;
   const k = o.width / 1920, dur = duration(o), t = o.t % dur, body = [], counts = {};
   const fmt = (v, digits = 2) => v.toFixed(digits).replace('.', o.lang === 'fi' ? ',' : '.');
@@ -87,7 +89,7 @@ export function frame(opts = {}) {
   }
   const single = !['speed','limit'].includes(o.clip), local = single ? t : t % 4;
   const paths = o.clip === 'orbits' || o.clip === 'ellipses';
-  const opacity = paths ? 1 : Math.min(1, local * 3, ((single ? dur : 4) - local) * 3);
+  const opacity = o.caption || paths ? 1 : Math.min(1, local * 3, ((single ? dur : 4) - local) * 3);
   body.push(`<g opacity="${opacity}">`);
   const dashed = 'stroke-dasharray="8 9" opacity=".65"';
   const litres = v => (Math.round(v)*1000).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' l';
@@ -279,3 +281,16 @@ export function frame(opts = {}) {
   body.push('</g>', words(P, o, o.labels || T[o.clip]));
   return { svg: svgDoc(P, o, body.join(''), o.clip), counts, box: [0,0,o.width,o.height], dur };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'drift': [0.8, 2.3, 3.8, 9.8],
+  'orbits': [0.0, 0.75, 1.5, 2.25],
+  'ellipses': [0.0, 0.75, 1.5, 2.25],
+  'volume': [1.0, 3.0, 5.5, 8.0],
+  'runup': [1.0, 6.0, 10.0, 15.0],
+  'speed': [0.5, 3.0, 7.0, 11.0],
+  'limit': [0.5, 3.0, 7.0, 11.0],
+  'tsunami': [0.8, 2.0, 7.0, 12.7],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

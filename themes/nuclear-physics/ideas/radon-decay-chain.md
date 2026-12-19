@@ -21,3 +21,5 @@ Bench palette with the plain style, shaded balls from `engine/atoms.mjs`, graph 
 
 ## Rights check
 - [x] Original idea and wording; half-lives are public physical data; nothing copied from a textbook, paper or slide deck.
+
+Lecture slides in English and Finnish are drafted for `radon-chain` (`--steps`).

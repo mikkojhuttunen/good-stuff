@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // sky-polarisation: the polarisation of blue skylight in the Rayleigh single-scattering model, bench look. Three clips (16 s each).
 //   rayleigh  Sunlight (unpolarised, from the left) scattered by a small particle (a dipole). Polar diagram against the scattering angle gamma: the component perpendicular to the scattering plane (s) is the same in
 //             every direction (circle), the one in the plane (p) goes as cos^2 gamma (two lobes): the light scattered at 90 degrees is completely polarised. Right: the intensities and the degree of
@@ -38,7 +40,7 @@ export const CLIPS = { rayleigh: { clip: 'rayleigh' }, sky: { clip: 'sky' }, fil
 export const duration = (o = {}) => DURS[(o && o.clip) || 'rayleigh'];
 import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const clip = DURS[o.clip] ? o.clip : 'rayleigh', dur = DURS[clip], t = ((o.t % dur) + dur) % dur, s = t / dur, col = [P.main, P.accent];
   const txt = (x, y, str, size, c) => (o.text ? label(P, o, x * k, y * k, str, size, c) : '');
@@ -125,3 +127,11 @@ export function frame(opts = {}) {
     counts.alpha = alpha; counts.h = h; counts.A = val.A; counts.B = val.B;
   }
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'rayleigh': [4, 6, 8, 12],
+  'sky': [0, 2, 4, 12],
+  'filter': [0.0, 2.0, 4.0, 6.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);

@@ -24,3 +24,5 @@ Kit font Openhand for words; white `slide` palette for beamer, dark `nightlab` f
 ## Rights check
 - [x] Original idea and wording; nothing copied from a textbook, paper or slide deck.
 - [x] No reference figures.
+
+Lecture slides in English and Finnish are drafted for `string-modes` (`--steps`).

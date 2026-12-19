@@ -18,3 +18,11 @@ Left out: aerosols, haze and clouds (they add depolarising scattering and move t
 Look: `bench` palette (navy air and single-scattering paths, red for the second scattering, orange sunlight). No new style.
 
 Render: `node animations/engine/export-frames.mjs animations/scenes/multiple-scattering/multiple-scattering.mjs --clips sky --fps 25 --palette bench --style plain --out DIR`, then `animations/engine/render.sh DIR/sky-plain-bench png mp4`.
+
+## Lecture steps
+
+The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
+
+* `orders` at 0.0, 2.0, 4.0, 8.0 s. How does optical depth affect repeated scattering?
+* `plane` at 0.0, 2.0, 4.0, 8.0 s. What can reverse the polarisation direction?
+* `sky` at 0.0, 2.0, 4.0, 8.0 s. What can reverse the polarisation direction?

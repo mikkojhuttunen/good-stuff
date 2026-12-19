@@ -1,3 +1,5 @@
+import { withSteps } from '../../engine/core.mjs';
+import { captions } from './text.mjs';
 // phonon-diatomic: a diatomic chain (masses m1 < m2, same springs) with acoustic and optical branches, as waves travelling in +k.
 // Clips: wave (one branch at one wave number; params branch 'acoustic' | 'optical', kfrac in units of pi/a), branches (four segments:
 //   acoustic small k, acoustic zone edge, optical zone edge, optical small k). Option pol: 'T' (sideways, default) or 'L' (along the chain).
@@ -25,7 +27,7 @@ const TXT = {
 export const CLIPS = { wave: { clip: 'wave', branch: 'acoustic', kfrac: 0.25 }, branches: { clip: 'branches' } };
 export function duration(o) { o = { ...DEFAULTS, ...o }; return o.clip === 'branches' ? PLAN.length * SEG : 8; }
 
-export function frame(opts = {}) {
+function drawFrame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), st = style(o), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   let branch = o.branch, kfrac = o.kfrac, tl = o.t, seg = 0;
   if (o.clip === 'branches') { seg = Math.min(PLAN.length - 1, Math.floor(o.t / SEG)); [branch, kfrac] = PLAN[seg]; tl = o.t % SEG; }
@@ -61,3 +63,10 @@ export function frame(opts = {}) {
   counts.branch = branch; counts.segment = seg;
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[o.clip]()), o.clip), counts, box: [0, 0, W, H], dur: duration(o) };
 }
+
+// Teaching moments in seconds on each preset timeline.
+export const keys = {
+  'wave': [0.0, 0.4, 0.8, 1.2],
+  'branches': [0.0, 5.0, 10.0, 15.0],
+};
+export const { frame, keyCount } = withSteps(drawFrame, CLIPS, keys, captions);
