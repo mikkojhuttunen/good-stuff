@@ -24,7 +24,7 @@ const TXT = {
     colors: () => ['From rainbow to fogbow', 'Smaller drops: the bow broadens, the colours overlap and the bow turns white'],
     phase: () => ['The whole scattering pattern of a water drop', 'Forward diffraction peak, the bows and the glory; green light, log scale'],
     rad: 'drop radius', mic: 'µm', xp: 'size parameter x', mie: 'exact (Mie)', airy: 'Airy theory', angs: 'angle from the antisolar point (degrees)', rel: 'brightness (relative)',
-    prim: 'primary bow', sec: 'secondary bow', glory: 'glory', fwd: 'forward diffraction', scat: 'scattering angle (degrees)', logi: 'log brightness', sundisc: 'sun disc 0.53° smears the fringes · brightness scaled to the maximum',
+    prim: 'primary bow', sec: 'secondary bow', glory: 'glory', fwd: 'forward diffraction', scat: 'scattering angle (degrees)', logi: 'log brightness', sundisc: 'sun disc 0.53° smears the fringes – brightness scaled to the maximum',
     red: 'red', blue: 'blue', fog: 'fogbow', rbw: 'rainbow', edge: 'edge of the primary bow',
   },
   fi: {
@@ -32,7 +32,7 @@ const TXT = {
     colors: () => ['Sateenkaaresta sumukaareen', 'Pienemmät pisarat: kaari leviää, värit limittyvät ja kaari muuttuu valkoiseksi'],
     phase: () => ['Vesipisaran koko sirontakuvio', 'Etuoikuinen diffraktiohuippu, kaaret ja glory; vihreä valo, logaritminen asteikko'],
     rad: 'pisaran säde', mic: 'µm', xp: 'kokoparametri x', mie: 'tarkka (Mie)', airy: 'Airyn teoria', angs: 'kulma vastapisteestä (astetta)', rel: 'kirkkaus (suhteellinen)',
-    prim: 'ensisijainen kaari', sec: 'toissijainen kaari', glory: 'glory', fwd: 'etusironta', scat: 'sirontakulma (astetta)', logi: 'kirkkaus (logaritminen)', sundisc: 'auringon kiekko 0,53° sumentaa juovat · kirkkaus skaalattu maksimiin',
+    prim: 'ensisijainen kaari', sec: 'toissijainen kaari', glory: 'glory', fwd: 'etusironta', scat: 'sirontakulma (astetta)', logi: 'kirkkaus (logaritminen)', sundisc: 'auringon kiekko 0,53° sumentaa juovat – kirkkaus skaalattu maksimiin',
     red: 'punainen', blue: 'sininen', fog: 'sumukaari', rbw: 'sateenkaari', edge: 'ensisijaisen kaaren reuna',
   },
 };

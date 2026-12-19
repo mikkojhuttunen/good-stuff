@@ -70,4 +70,4 @@ The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These 
 * `above-threshold` at 0.3, 3.0, 6.0, 11.5 s. What limits the output power?
 * `above-threshold-photons` at 0.3, 3.0, 6.0, 11.5 s. What limits the output power?
 * `curve` at 0.3, 1.5, 2.4, 3.4 s. How does extra pump power affect the output?
-* `summary` at 0.3, 1.5, 2.4, 3.4 s. How does extra pump power affect the output?
+* `summary` at 0.3, 1.5, 2.4, 3.4 s. Where does the strongest output emerge?

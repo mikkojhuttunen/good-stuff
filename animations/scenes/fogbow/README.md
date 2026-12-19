@@ -21,6 +21,6 @@ Render: `node animations/engine/export-frames.mjs animations/scenes/fogbow/fogbo
 
 The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
 
-* `compare` at 0.0, 2.0, 4.0, 8.0 s. Why can colours overlap in fog?
+* `compare` at 0.0, 2.0, 4.0, 8.0 s. How well does the approximation work for tiny drops?
 * `colors` at 0.0, 2.0, 4.0, 8.0 s. Why can colours overlap in fog?
-* `phase` at 0.0, 2.0, 4.0, 8.0 s. Why can colours overlap in fog?
+* `phase` at 0.0, 2.0, 4.0, 8.0 s. How does drop size affect the angular structure?

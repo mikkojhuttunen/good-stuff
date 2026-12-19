@@ -7,10 +7,10 @@ export const captions = {
       "How does the transition determine colour?",
     ],
     'altitude': [
-      "Compare the emission heights.",
-      "How does density change with height?",
-      "Can a collision prevent emission?",
-      "Why is long-lived emission rare low down?",
+      "Start with energetic electrons.",
+      "Read the height of peak energy deposition.",
+      "How does a lower electron energy move the peak?",
+      "Which colour dominates high in the atmosphere?",
     ],
     'quenching': [
       "Compare the emission heights.",
@@ -27,10 +27,10 @@ export const captions = {
       "Miten siirtymä määrää värin?",
     ],
     'altitude': [
-      "Vertaa säteilykorkeuksia.",
-      "Miten tiheys muuttuu korkeuden mukana?",
-      "Voiko törmäys estää säteilyn?",
-      "Miksi pitkäikäisen tilan säteily on harvinaista alhaalla?",
+      "Aloita suurienergiaisista elektroneista.",
+      "Lue korkeus, jolla energiaa vapautuu eniten.",
+      "Miten elektronien pienempi energia siirtää huippua?",
+      "Mikä väri hallitsee korkealla ilmakehässä?",
     ],
     'quenching': [
       "Vertaa säteilykorkeuksia.",

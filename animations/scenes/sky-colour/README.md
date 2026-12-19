@@ -23,6 +23,6 @@ Render: `node animations/engine/export-frames.mjs animations/scenes/sky-colour/s
 
 The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
 
-* `lambda` at 0.0, 2.0, 4.0, 8.0 s. How does scattering change when wavelength doubles?
+* `lambda` at 0.0, 2.0, 4.0, 8.0 s. With Rayleigh scattering, doubling the wavelength cuts scattering to 1 in 16.
 * `sunset` at 0.0, 2.0, 4.0, 8.0 s. Why does the sky change colour after sunset?
-* `twilight` at 0.0, 2.0, 4.0, 8.0 s. Why does the sky change colour after sunset?
+* `twilight` at 0.0, 2.0, 4.0, 8.0 s. How does ozone affect the blue of twilight?

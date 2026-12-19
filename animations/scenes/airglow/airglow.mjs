@@ -71,7 +71,7 @@ function drawFrame(opts = {}) {
     const R2 = RE + h, ee = e * Math.PI / 180, d = Math.sqrt(R2 * R2 - (RE * Math.cos(ee)) ** 2) - RE * Math.sin(ee), x1 = ox + d * Math.cos(ee) * sc, y1 = oy - d * Math.sin(ee) * sc;
     const dz = h;       // path through the shell of thickness 8 km at 90 deg is 8 km
     body.push(line(ox, oy, x1, y1, P.main, 4), circ(ox, oy, 9, P.ink), circ(x1, y1, 9, P.main));
-    body.push(txt(ox - 20, oy + 40, T.obs, 22, P.ink), txt(120, 285, T.shell + ' ' + h + ' km · ' + T.scale, 22, P.ink));
+    body.push(txt(ox - 20, oy + 40, T.obs, 22, P.ink), txt(120, 285, T.shell + ' ' + h + ' km – ' + T.scale, 22, P.ink));
     const vr = vanRhijn(e, h), tr = transmission(e, o.nm);
     const pl = plot(P, o, { x: 1180, y: 330, w: 620, h: 430, xlim: [0, 90], ylim: [0, 6.5], xlabel: T.el, ylabel: '', k, ticks: { x: [[0, '0'], [30, '30'], [60, '60'], [90, '90']], y: [[0, '0'], [2, '2'], [4, '4'], [6, '6']] } });
     body.push(pl.axes, txt(1180, 305, T.rel2 + ' (' + fmt(o, o.nm, 1) + ' nm)', 22, P.ink));
@@ -79,7 +79,7 @@ function drawFrame(opts = {}) {
     for (const [f, c] of series) { const pts = []; for (let x = 1; x <= 90; x += 1) pts.push([x, Math.min(6.4, f(x))]); body.push(curve(pts, pl.tf, c, 4.5, k)); }
     const m = back(pl.tf([e, observed(e, h, o.nm)])); body.push(circ(m[0], m[1], 10, P.main));
     const pe = peakElevation(h, o.nm);
-    body.push(txt(1180, 880, T.vr, 22, P.accent), txt(1180, 915, T.tr, 22, P.ink), txt(1180, 960, T.prod + ': ' + fmt(o, observed(e, h, o.nm), 2) + ' · ' + T.pk + ' ' + fmt(o, pe, 0) + '°', 24, P.main), txt(120, 1000, T.el + ': ' + fmt(o, e, 0) + '° · ' + T.pth + ': ' + fmt(o, 8 * vr, 0) + ' km', 24, P.ink));
+    body.push(txt(1180, 880, T.vr, 22, P.accent), txt(1180, 915, T.tr, 22, P.ink), txt(1180, 960, T.prod + ': ' + fmt(o, observed(e, h, o.nm), 2) + ' – ' + T.pk + ' ' + fmt(o, pe, 0) + '°', 24, P.main), txt(120, 1000, T.el + ': ' + fmt(o, e, 0) + '° – ' + T.pth + ': ' + fmt(o, 8 * vr, 0) + ' km', 24, P.ink));
     counts.e = e; counts.vr = vr; counts.tr = tr; counts.peak = pe;
   } else {
     const m = sm(0.3, 0.7, s), pl = plot(P, o, { x: 160, y: 320, w: 1600, h: 480, xlim: [520, 900], ylim: [-1, 5], xlabel: T.nm, ylabel: '', k, ticks: { x: [[550, '550'], [600, '600'], [650, '650'], [700, '700'], [750, '750'], [800, '800'], [850, '850'], [900, '900']], y: [[-1, '0,1'], [0, '1'], [1, '10'], [2, '100'], [3, '1 000'], [4, '10 000']].map(([a, b]) => [a, o.lang === 'fi' ? b : b.replace(',', '.')]) } });

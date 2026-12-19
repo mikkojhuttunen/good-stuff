@@ -53,3 +53,62 @@ keeps the original timing and the 650 px/s guideline. This applies to
 the entire video timeline, including holds and fades. Steps ignore it.
 Use a fresh output directory for each speed. The existing scene parameter
 `--set speed=...` still controls the light front in optical scenes.
+
+
+### Deck index
+
+Use the identifier in the first column as `scene` in the command above.
+To select one deck, add `--clips` followed by its clip name. Page counts
+are per language. The linked scene notes give the key times.
+
+| Scene | Clips and pages |
+|---|---|
+| [airglow](scenes/airglow/README.md) | `layers` (4), `spectrum` (4), `vanrhijn` (4) |
+| [airy](scenes/airy/README.md) | `aperture` (4), `resolution` (4) |
+| [aurora-atoms](scenes/aurora-atoms/README.md) | `altitude` (4), `levels` (4), `quenching` (4) |
+| [aurora-border](scenes/aurora-border/README.md) | `bands` (4), `border` (4), `survival` (4) |
+| [aurora-particles](scenes/aurora-particles/README.md) | `oval` (4), `solar-wind` (4), `spiral` (4) |
+| [beats](scenes/beats/README.md) | `beat` (4), `intervals` (4) |
+| [bow-polarisation](scenes/bow-polarisation/README.md) | `degree` (4), `fresnel` (4), `polariser` (4) |
+| [collisions](scenes/collisions/README.md) | `compare` (4), `mass10` (6), `mass100` (6), `mass2` (6) |
+| [crepuscular-rays](scenes/crepuscular-rays/README.md) | `parallel` (4), `phase` (4), `sky` (4) |
+| [decay](scenes/decay/README.md) | `chain` (4), `decay` (5) |
+| [diamond](scenes/diamond/README.md) | `basis` (4), `compare` (4) |
+| [diffraction](scenes/diffraction/README.md) | `double` (4), `single` (4) |
+| [earth-shadow](scenes/earth-shadow/README.md) | `height` (4), `panorama` (4), `profile` (4) |
+| [ewald](scenes/ewald/README.md) | `powder` (4), `rotation-centred` (4), `rotation` (4) |
+| [fogbow](scenes/fogbow/README.md) | `colors` (4), `compare` (4), `phase` (4) |
+| [gaussian-beam](scenes/gaussian-beam/README.md) | `cavity` (4), `focus` (4), `propagation` (4) |
+| [grating](scenes/grating/README.md) | `envelope` (4), `slits` (4) |
+| [green-flash](scenes/green-flash/README.md) | `dispersion` (4), `refraction` (4), `timeline` (4) |
+| [ice-halos](scenes/ice-halos/README.md) | `halo` (4), `prism` (4), `sundogs` (4) |
+| [interference](scenes/interference/README.md) | `fringes` (4), `michelson` (5) |
+| [laser-modes](scenes/laser-modes/README.md) | `hole-burning` (4), `mode-locked` (4), `ring-no-holes` (4), `several-modes` (4), `standing-vs-travelling` (4) |
+| [laser-threshold](scenes/laser-threshold/README.md) | `above-threshold-photons` (4), `above-threshold` (4), `at-threshold` (4), `below-threshold` (4), `cavity` (4), `curve` (4), `summary` (4) |
+| [laue](scenes/laue/README.md) | `construction` (4), `film` (4) |
+| [lens-focusing](scenes/lens-focusing/README.md) | `aberration` (4), `focus` (4), `hg-compare` (4), `hg0` (4), `hg1` (4), `hg2` (4), `splitter` (4) |
+| [lunar-eclipse](scenes/lunar-eclipse/README.md) | `geometry` (4), `limb` (4), `moon` (4) |
+| [mirage](scenes/mirage/README.md) | `duct` (4), `road` (4), `sunl` (4) |
+| [mirage-flash](scenes/mirage-flash/README.md) | `map` (4), `setting` (4), `size` (4) |
+| [multiple-scattering](scenes/multiple-scattering/README.md) | `orders` (4), `plane` (4), `sky` (4) |
+| [noctilucent](scenes/noctilucent/README.md) | `geometry` (4), `season` (4), `sky` (4) |
+| [phonon-2d](scenes/phonon-2d/README.md) | `horizontal` (4), `oblique` (4), `vertical` (4) |
+| [phonon-chain](scenes/phonon-chain/README.md) | `halfopen` (4), `mode` (4), `pluck` (4), `sequence` (4), `travelling` (4), `travellingL` (4) |
+| [phonon-diatomic](scenes/phonon-diatomic/README.md) | `branches` (4), `wave` (4) |
+| [phonon-polarisations](scenes/phonon-polarisations/README.md) | `both` (4), `sequence` (4), `travelling` (4) |
+| [pipes](scenes/pipes/README.md) | `closed` (4), `open` (4), `pressure` (4) |
+| [radon-chain](scenes/radon-chain/README.md) | `equilibrium` (4), `lifelines` (4) |
+| [rainbow](scenes/rainbow/README.md) | `airy` (4), `bow` (4), `colors` (4), `drop` (4), `drop2` (4), `sun` (4) |
+| [ramp](scenes/ramp/README.md) | `blocks` (5), `liquid` (4) |
+| [random-walk](scenes/random-walk/README.md) | `diffusion` (4), `histogram` (4) |
+| [rect-aperture](scenes/rect-aperture/README.md) | `both` (4), `square` (4), `width` (4) |
+| [sky-colour](scenes/sky-colour/README.md) | `lambda` (4), `sunset` (4), `twilight` (4) |
+| [sky-polarisation](scenes/sky-polarisation/README.md) | `filter` (4), `rayleigh` (4), `sky` (4) |
+| [solar-eclipse](scenes/solar-eclipse/README.md) | `contacts` (5), `geometry` (4), `path` (4) |
+| [sparkle](scenes/sparkle/README.md) | `powder` (4), `snow` (4) |
+| [string-modes](scenes/string-modes/README.md) | `fundamental` (4), `half-length` (4), `half-mode` (4), `harmonic2` (4), `harmonic3` (4), `harmonic4` (4), `harmonics` (4), `summary` (4) |
+| [throws](scenes/throws/README.md) | `angle` (5), `maxrange` (5), `sideways` (5), `up` (5) |
+| [timbre](scenes/timbre/README.md) | `build` (4), `shapes` (4) |
+| [twilight-sky](scenes/twilight-sky/README.md) | `dome` (4), `fall` (4), `latitude` (4) |
+| [water-waves](scenes/water-waves/README.md) | `drift` (4), `ellipses` (4), `limit` (4), `orbits` (4), `runup` (4), `speed` (4), `tsunami` (4), `volume` (4) |
+| [xray-diffraction](scenes/xray-diffraction/README.md) | `bragg` (4), `move` (4), `weight` (4) |

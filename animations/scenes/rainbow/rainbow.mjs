@@ -199,7 +199,7 @@ function drawFrame(opts = {}) {
     const prof = (w) => { const n = waterIndex(w), out = []; for (let th = lo; th <= hi; th += 0.1) out.push([th, airyIntensity(th, n, 1, a, w * 1e-3) * weight(minDeviationB(n, 1), n, 1) + airyIntensity(th, n, 2, a, w * 1e-3) * weight(minDeviationB(n, 2), n, 2)]); return out; };
     const pr = prof(0.65), pb = prof(0.47), pm = Math.max(...pr.map((p) => p[1]), ...pb.map((p) => p[1]), 1e-30);
     body.push(curve(pr.map(([x, y]) => [x, Math.min(1.15, y / pm)]), pl.tf, col[0], 4.5, k), curve(pb.map(([x, y]) => [x, Math.min(1.15, y / pm)]), pl.tf, col[1], 4.5, k));
-    body.push(txt(1200, 290, T.red + ' / ' + T.blue + ': ' + T.wave, 26, P.ink), txt(110, 940, T.rad + ' ' + fmt(o, a, 2) + ' mm', 34, P.main), txt(110, 995, T.sundisc + ' · ' + T.expo, 26, P.ink));
+    body.push(txt(1200, 290, T.red + ' / ' + T.blue + ': ' + T.wave, 26, P.ink), txt(110, 940, T.rad + ' ' + fmt(o, a, 2) + ' mm', 34, P.main), txt(110, 995, T.sundisc + ' – ' + T.expo, 26, P.ink));
     counts.a = a; counts.rings = rings.length; counts.maxLum = mx; counts.peakRed = pr.reduce((m, p) => (p[1] > m[1] ? p : m), [0, -1])[0]; counts.peakBlue = pb.reduce((m, p) => (p[1] > m[1] ? p : m), [0, -1])[0];
   }
 

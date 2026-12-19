@@ -21,8 +21,8 @@ export function draw(e) {
   }
   if (flying) add(vector(xd * k, Y(pd), xd * k, Y(pd) - 10 * vd[1] * k, { color: P.accent, k, o }), vector(Xt(pt), Y(pt), Xt(pt), Y(pt) - 10 * vt[1] * k, { color: P.accent, k, o }), vector(Xt(pt), Y(pt), Xt(pt) + 10 * vt[0] * k, Y(pt), { color: P.accent, k, o }));
   add(ball(xd * k, Y(pd), r * k, ATOM_BLUE), ball(Xt(pt), Y(pt), r * k, ATOM_RED));
-  W(1400, 280, T.clock(fmt(u, 2)), 38, P.ink);
-  W(1400, 330, T.red + T.side(fmt(vt[0])), 36, e.dark(ATOM_RED)); W(1400, 380, T.red + T.down(fmt(-vt[1])), 36, e.dark(ATOM_RED)); W(1400, 430, T.blue + T.down(fmt(-vd[1])), 36, e.dark(ATOM_BLUE));
-  if (s >= Tf) W(1400, 520, T.land + ' ' + fmt(Tf, 2) + ' s', 36, P.ink);
+  W(1180, 280, T.clock(fmt(u, 2)), 38, P.ink);
+  W(1180, 330, T.red + T.side(fmt(vt[0])), 36, e.dark(ATOM_RED)); W(1180, 380, T.red + T.down(fmt(-vt[1])), 36, e.dark(ATOM_RED)); W(1180, 430, T.blue + T.down(fmt(-vd[1])), 36, e.dark(ATOM_BLUE));
+  if (s >= Tf) W(1180, 520, T.land + ' ' + fmt(Tf, 2) + ' s', 36, P.ink);
   return { u, Tf, drop: pd, thrown: pt, vDrop: vd, vThrown: vt, landDrop: drop.tFlight, range: thr.range };
 }

@@ -96,7 +96,7 @@ function drawFrame(opts = {}) {
     const defs = [[effS, COL.green, T.s1], [effD, COL.red, T.s2], [effB, COL.pink, T.s3]];
     defs.forEach(([f, c, name], j) => { const pts = []; for (let h = 60; h <= 300; h += 2) pts.push([h, f(h)]); body.push(curve(pts, pl.tf, c, 5, k)); const m = back(pl.tf([z, f(z)])); body.push(circ(m[0], m[1], 10, c), txt(1290, 400 + 90 * j, name + ': ' + fmt(o, 100 * f(z), 0) + T.pc, 26, c)); });
     const a = back(pl.tf([z, 0])), b = back(pl.tf([z, 1.05])); body.push(line(a[0], a[1], b[0], b[1], P.ink, 2, 0.5, '8 8'), txt(1290, 340, T.ht.split(' ')[0] + ': ' + fmt(o, z, 0) + ' ' + T.km, 30, P.ink));
-    body.push(txt(140, 960, T.s1 + ' 50 %: ' + fmt(o, half(effS), 0) + ' ' + T.km + ' · ' + T.s2 + ': ' + fmt(o, half(effD), 0) + ' ' + T.km + ' · ' + T.s3 + ': < 60 ' + T.km, 24, P.ink));
+    body.push(txt(140, 960, T.s1 + ' 50 %: ' + fmt(o, half(effS), 0) + ' ' + T.km + ' – ' + T.s2 + ': ' + fmt(o, half(effD), 0) + ' ' + T.km + ' – ' + T.s3 + ': < 60 ' + T.km, 24, P.ink));
     counts.z = z; counts.S = effS(z); counts.D = effD(z); counts.B = effB(z);
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };

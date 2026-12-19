@@ -96,7 +96,7 @@ function drawFrame(opts = {}) {
     const cur = blend(DATA.TS, 'tau', tau).plane[ZERO], curTot = classSums(cur).I, x = pl.tf([tau, 0])[0]; body.push('<path d="M' + r1(x) + ' ' + r1(pl.tf([0, 0])[1]) + ' V' + r1(pl.tf([0, 1])[1]) + '" stroke="' + P.ink + '" stroke-opacity=".35" stroke-width="' + r1(3 * k) + '"/>');
     for (let c = 0; c < 4; c++) { const q = pl.tf([tau, cur[2 * c] / curTot]); body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(9 * k) + '" fill="' + lc[c] + '"/>'); }
     body.push(txt(1230, 250, T.once + ' (—)', 26, lc[0]), txt(1230, 285, T.twice + ' (—)', 26, lc[1]), txt(1230, 320, T.thrice + ' (—)', 26, lc[2]), txt(1230, 355, T.viaG + ' (- - -)', 26, lc[3]));
-    const zp = classSums(cur).P; body.push(txt(120, 1000, T.taul + ' = ' + fmt(o, tau, 2) + '  ·  ' + T.zp + ' ' + fmt(o, 100 * zp, 0) + ' %  ·  ' + fmt(o, 100 * cur[0] / curTot, 0) + ' % ' + T.once, 30, P.main), txt(120, 1040, T.note, 22, P.ink));
+    const zp = classSums(cur).P; body.push(txt(120, 1000, T.taul + ' = ' + fmt(o, tau, 2) + '  –  ' + T.zp + ' ' + fmt(o, 100 * zp, 0) + ' %  –  ' + fmt(o, 100 * cur[0] / curTot, 0) + ' % ' + T.once, 30, P.main), txt(120, 1040, T.note, 22, P.ink));
     counts.tau = tau; counts.scatterings = nsc; counts.zenithP = zp; counts.single = cur[0] / curTot;
   }
 
@@ -118,7 +118,7 @@ function drawFrame(opts = {}) {
       body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(13 * k) + '" fill="' + P.ground + '" stroke="' + P.ink + '" stroke-width="' + r1(4 * k) + '"/>', txt(Math.round(q[0] / k) - 40, Math.round(q[1] / k) + 62, name, 28, P.ink));
     }
     body.push(txt(170, 935, '← ' + T.antis, 26, P.ink), txt(1500, 935, T.tosun + ' →', 26, P.ink));
-    const mx = Math.max(...multi.map((m) => m[1])); body.push(txt(170, 245, T.single, 26, P.accent), txt(170, 282, T.multi, 26, P.main), txt(120, 1020, T.hel + ' ' + fmt(o, h, 0) + '°  ·  ' + T.maxp + ' ' + fmt(o, 100 * mx, 0) + ' %  (' + fmt(o, 100 * Math.max(...sing.map((m) => m[1])), 0) + ' %)', 30, P.main), txt(120, 1058, T.note + ', τ = 0,3'.replace(',', o.lang === 'fi' ? ',' : '.'), 22, P.ink));
+    const mx = Math.max(...multi.map((m) => m[1])); body.push(txt(170, 245, T.single, 26, P.accent), txt(170, 282, T.multi, 26, P.main), txt(120, 1020, T.hel + ' ' + fmt(o, h, 0) + '°  –  ' + T.maxp + ' ' + fmt(o, 100 * mx, 0) + ' %  (' + fmt(o, 100 * Math.max(...sing.map((m) => m[1])), 0) + ' %)', 30, P.main), txt(120, 1058, T.note + ', τ = 0,3'.replace(',', o.lang === 'fi' ? ',' : '.'), 22, P.ink));
     counts.h = h; counts.neutral = np.length; counts.maxP = mx; counts.points = names; counts.minP = Math.min(...multi.map((m) => m[1]));
   }
 
@@ -145,7 +145,7 @@ function drawFrame(opts = {}) {
     body.push(curve(cm, pl.tf, P.main, 5, k), '<g stroke-dasharray="' + r1(10 * k) + ' ' + r1(8 * k) + '">' + curve(cz, pl.tf, P.accent, 4, k) + '</g>');
     const pm = Math.max(...b.plane.map((r) => classSums(r).P)), zp = classSums(b.plane[ZERO]).P; for (const [v, c] of [[pm, P.main], [zp, P.accent]]) { const q = pl.tf([tau, v]); body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(10 * k) + '" fill="' + c + '"/>'); }
     body.push(txt(1230, 245, T.maxp + ' (—)', 26, P.main), txt(1230, 280, T.ptz + ' (- - -)', 26, P.accent), txt(1230, 315, '○ ' + T.neutral, 24, P.ink), txt(1230, 900, '—  ' + T.pos, 26, P.main), txt(1230, 940, '●  ' + T.neg, 26, P.accent));
-    body.push(txt(120, 1035, T.hel + ' ' + 15 + '°  ·  ' + T.taul + ' = ' + fmt(o, tau, 2) + '  ·  ' + T.maxp + ' ' + fmt(o, 100 * pm, 0) + ' %', 30, P.main));
+    body.push(txt(120, 1035, T.hel + ' ' + 15 + '°  –  ' + T.taul + ' = ' + fmt(o, tau, 2) + '  –  ' + T.maxp + ' ' + fmt(o, 100 * pm, 0) + ' %', 30, P.main));
     counts.tau = tau; counts.bars = nb; counts.reversed = nneg; counts.maxP = pm; counts.zenithP = zp; counts.neutral = np.length;
   }
 }

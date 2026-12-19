@@ -25,4 +25,4 @@ Render: `node animations/engine/export-frames.mjs animations/scenes/sparkle/spar
 The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
 
 * `powder` at 0.0, 2.0, 4.0, 8.0 s. How does viewing angle affect brightness?
-* `snow` at 0.0, 2.0, 4.0, 8.0 s. How does viewing angle affect brightness?
+* `snow` at 0.0, 2.0, 4.0, 8.0 s. Why is the glare broad compared with a powder line?

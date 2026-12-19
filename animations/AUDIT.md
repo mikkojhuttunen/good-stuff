@@ -77,3 +77,25 @@ not every transition. No private look modules were present.
 | twilight-sky | plot |
 | water-waves | plot, atoms |
 | xray-diffraction | plot, atoms |
+
+## Follow-up
+
+* Core now supplies the bench title, the laser labels and the preset
+  slide layout. Ewald and X-ray diffraction use the shared arrow renderer.
+  A second pass with the private marker and tip options exercised the
+  X-ray basis vectors. Private modules are external to this repository.
+* The music plots leave room below the axes. The pipe pressure summary
+  and interval hint give way to the slide caption. Ramp keeps its
+  common starting point and separates the readouts from the footer.
+* Contact sheets covered every key in both languages. PDF text bounds
+  exposed the long Finnish Earth-shadow subtitle and the pair of
+  nitrogen wavelengths. The subtitle was shortened and the wavelength
+  labels staggered.
+* Font inspection found that the middle dot and some mathematical
+  punctuation selected another kit font. Bench now uses supported
+  separators and the renderer limits Kolumbus-only exports to that
+  font directory, including the regular face for missing bold glyphs.
+* The last Finnish sideways landing readout ran past the right edge.
+  Moving the readouts left keeps the landing time in view. The Finnish
+  mirage note is shorter. The sky polarisation filter angle now sits
+  clear of the vertical axis label and the band legend below the axis.

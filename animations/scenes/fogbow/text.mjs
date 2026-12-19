@@ -1,10 +1,10 @@
 export const captions = {
   en: { keys: {
     'compare': [
-      "Locate the rainbow maximum.",
-      "Now reduce the drop size.",
-      "Compare the angular widths.",
-      "Why can colours overlap in fog?",
+      "Compare the exact result and the Airy approximation.",
+      "Do the peaks coincide?",
+      "Where do the curves begin to differ?",
+      "How well does the approximation work for tiny drops?",
     ],
     'colors': [
       "Locate the rainbow maximum.",
@@ -13,18 +13,18 @@ export const captions = {
       "Why can colours overlap in fog?",
     ],
     'phase': [
-      "Locate the rainbow maximum.",
-      "Now reduce the drop size.",
-      "Compare the angular widths.",
-      "Why can colours overlap in fog?",
+      "Find the forward peak on the logarithmic scale.",
+      "Locate the rainbow in the full pattern.",
+      "What changes near backward scattering?",
+      "How does drop size affect the angular structure?",
     ],
   } },
   fi: { keys: {
     'compare': [
-      "Paikanna sateenkaaren maksimi.",
-      "Pienennä nyt pisarakokoa.",
-      "Vertaa kulmaleveyksiä.",
-      "Miksi värit voivat limittyä sumussa?",
+      "Vertaa tarkkaa tulosta ja Airyn approksimaatiota.",
+      "Osuvatko huiput yhteen?",
+      "Missä käyrät alkavat erota toisistaan?",
+      "Kuinka hyvin approksimaatio toimii pienillä pisaroilla?",
     ],
     'colors': [
       "Paikanna sateenkaaren maksimi.",
@@ -33,10 +33,10 @@ export const captions = {
       "Miksi värit voivat limittyä sumussa?",
     ],
     'phase': [
-      "Paikanna sateenkaaren maksimi.",
-      "Pienennä nyt pisarakokoa.",
-      "Vertaa kulmaleveyksiä.",
-      "Miksi värit voivat limittyä sumussa?",
+      "Etsi etusuunnan huippu logaritmisella asteikolla.",
+      "Paikanna sateenkaari koko kuviossa.",
+      "Mikä muuttuu takaisinsironnan lähellä?",
+      "Miten pisarakoko vaikuttaa kulmajakaumaan?",
     ],
   } },
 };

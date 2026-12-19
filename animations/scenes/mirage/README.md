@@ -25,5 +25,5 @@ Render: `node animations/engine/export-frames.mjs animations/scenes/mirage/mirag
 The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
 
 * `road` at 0.0, 2.0, 4.0, 8.0 s. Where would a straight ray appear to originate?
-* `duct` at 0.0, 2.0, 4.0, 8.0 s. Where would a straight ray appear to originate?
-* `sunl` at 0.0, 2.0, 4.0, 8.0 s. Where would a straight ray appear to originate?
+* `duct` at 0.0, 2.0, 4.0, 8.0 s. Can a distant object appear above the horizon?
+* `sunl` at 0.0, 2.0, 4.0, 8.0 s. What makes the last strip vanish?

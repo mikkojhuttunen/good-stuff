@@ -16,6 +16,11 @@ here=$(cd "$(dirname "$0")" && pwd)
 if [ "${ALLOW_SYSTEM_FONTS:-0}" != 1 ]; then
   kitfonts="$here/../../kit/fonts"
   [ -d "$kitfonts" ] || { echo "kit/fonts not found at $kitfonts" >&2; exit 1; }
+  # Keep mathematical symbols in the regular Kolumbus face when the
+  # bold face lacks them. Respect explicit choices of other kit fonts.
+  if ! grep -ho 'font-family="[^"]*"' "$1"/f_*.svg | grep -v 'font-family="Kolumbus_variable, cursive"' >/dev/null; then
+    kitfonts="$kitfonts/kolumbus"
+  fi
   tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
   cat > "$tmp/fonts.conf" <<EOF
 <?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd">

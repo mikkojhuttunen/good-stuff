@@ -52,23 +52,23 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 const TXT = {
   en: {
-    cavity: (o) => ['A laser cavity', 'light is slower in the gain medium (n = ' + o.n + ') · light leaves only where it hits the output mirror'],
+    cavity: (o) => ['A laser cavity', 'light is slower in the gain medium (n = ' + o.n + ') – light leaves only where it hits the output mirror'],
     'below-threshold': () => ['Below threshold', 'gain < loss: spontaneous photons die out'],
     'at-threshold': () => ['At threshold', 'gain = loss: the light just survives each round trip'],
     'above-threshold': () => ['Above threshold', 'light grows until the gain is clamped at the loss'],
     curve: () => ['More pump → more light, not more gain', 'above threshold the gain stays at the loss level'],
-    summary: () => ['Below · at · above threshold', 'gain vs. loss decides whether light builds up'],
+    summary: () => ['Below – at – above threshold', 'gain vs. loss decides whether light builds up'],
     gain: 'gain', loss: 'loss', pump: 'pump', medium: 'gain medium', output: 'output', power: 'output power',
     threshold: 'threshold', below: 'below', at: 'at', above: 'above', nolight: 'gain without light', out: 'out',
     slow: '~10⁹× slower',
   },
   fi: {
-    cavity: (o) => ['Laserin resonaattori', 'valo on hitaampaa vahvistavassa aineessa (n = ' + o.n + ') · valoa pääsee ulos vain peilin kohdalla'],
+    cavity: (o) => ['Laserin resonaattori', 'valo on hitaampaa vahvistavassa aineessa (n = ' + o.n + ') – valoa pääsee ulos vain peilin kohdalla'],
     'below-threshold': () => ['Kynnyksen alapuolella', 'vahvistus < häviöt: spontaanit fotonit sammuvat'],
     'at-threshold': () => ['Kynnyksellä', 'vahvistus = häviöt: valo juuri ja juuri säilyy kierroksen'],
     'above-threshold': () => ['Kynnyksen yläpuolella', 'valo kasvaa, kunnes vahvistus lukittuu häviötasolle'],
     curve: () => ['Lisää pumppausta → lisää valoa, ei vahvistusta', 'kynnyksen yläpuolella vahvistus pysyy häviötasolla'],
-    summary: () => ['Alle · kynnyksellä · yli', 'vahvistus vs. häviöt ratkaisee, kasvaako valo'],
+    summary: () => ['Alle – kynnyksellä – yli', 'vahvistus vs. häviöt ratkaisee, kasvaako valo'],
     gain: 'vahvistus', loss: 'häviöt', pump: 'pumppaus', medium: 'vahvistava aine', output: 'ulos', power: 'lähtöteho',
     threshold: 'kynnys', below: 'alle', at: 'kynnyksellä', above: 'yli', nolight: 'vahvistus ilman valoa', out: 'ulos',
     slow: '~10⁹× hidastettuna',
@@ -281,7 +281,7 @@ export function scene(P, o, st, G, t, state, xMax) {
 export function mirrorLabels(P, o, G, T) {
   const k = G.k;
   return anchoredLabel(P, o, G.xL, G.yc - 160 * G.s, 'R = ' + Math.round(o.Rback * 100) + ' %', 28, P.ink, 'middle', 0.85) +
-    anchoredLabel(P, o, G.xR, G.yc - 160 * G.s, 'R = ' + Math.round(o.Rout * 100) + ' % · T = ' + Math.round((1 - o.Rout) * 100) + ' %', 28, P.ink, 'middle', 0.85) +
+    anchoredLabel(P, o, G.xR, G.yc - 160 * G.s, 'R = ' + Math.round(o.Rout * 100) + ' % – T = ' + Math.round((1 - o.Rout) * 100) + ' %', 28, P.ink, 'middle', 0.85) +
     anchoredLabel(P, o, (G.xL + G.xR) / 2, G.yc + 215 * G.s, T.medium + ' (n = ' + o.n + ') + ' + T.pump, 28, P.extra, 'middle') + (k ? '' : '');
 }
 

@@ -66,7 +66,7 @@ function drawFrame(opts = {}) {
     body.push('<ellipse cx="' + A(ex) + '" cy="' + A(cy) + '" rx="' + A(RE * sx) + '" ry="' + A(RE * sy) + '" fill="#CFE0EE" stroke="' + P.ink + '" stroke-width="' + A(3) + '"/>');
     body.push(txt(mx - 30, cy - R_MOON * sy - 14, T.moonw, 26, P.ink), txt(ex - 30, cy - RE * sy - 14, T.earth, 26, P.ink), txt(px(120000), cy - penumbraRadiusAt(120000, dist) * sy - 14, T.pen, 24, P.ink), txt(px(130000), cy + 6, T.umbra, 24, P.ink));
     const ratio = sizeRatio(dist), tot = isTotal(dist), wd = pathWidth(dist), du = maxDuration(dist);
-    body.push(txt(60, 900, T.dist + ' ' + Math.round(dist / 1000) + ' 000 ' + T.km + ' · ' + T.ratio + ' ' + fmt(o, ratio, 3), 28, P.ink), txt(60, 945, (tot ? T.total : T.annular) + ' · ' + T.width + ' ' + Math.round(wd) + ' ' + T.km + ' · ' + T.dur + ' ' + fmt(o, du / 60, 1) + ' ' + T.min, 30, tot ? P.main : P.accent), txt(60, 1000, T.stretch, 22, P.ink));
+    body.push(txt(60, 900, T.dist + ' ' + Math.round(dist / 1000) + ' 000 ' + T.km + ' – ' + T.ratio + ' ' + fmt(o, ratio, 3), 28, P.ink), txt(60, 945, (tot ? T.total : T.annular) + ' – ' + T.width + ' ' + Math.round(wd) + ' ' + T.km + ' – ' + T.dur + ' ' + fmt(o, du / 60, 1) + ' ' + T.min, 30, tot ? P.main : P.accent), txt(60, 1000, T.stretch, 22, P.ink));
     counts.dist = dist; counts.ratio = ratio; counts.total = tot;
   } else if (clip === 'contacts') {
     const cx = 560, cy = 640, R = 200, m = o.ratio, b = o.b, u = separation(s, m), d = Math.hypot(u, b), F = fluxFraction(d, m), ph = phaseOf(d, m), ztot = m > 1 && d < m - 1;

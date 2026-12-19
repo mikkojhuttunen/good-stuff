@@ -45,8 +45,8 @@ export const DEFAULTS = {
 
 const TXT = {
   en: {
-    'standing-vs-travelling': ['Standing wave vs. travelling wave', 'two mirrors: waves both ways → fixed nodes · ring: one way → even intensity'],
-    'hole-burning': ['Spatial hole burning', 'the lasing mode uses gain only at its antinodes · a neighbour lases in the holes between'],
+    'standing-vs-travelling': ['Standing wave vs. travelling wave', 'two mirrors: waves both ways → fixed nodes – ring: one way → even intensity'],
+    'hole-burning': ['Spatial hole burning', 'the lasing mode uses gain only at its antinodes – a neighbour lases in the holes between'],
     'ring-no-holes': ['Ring cavity: no hole burning', 'a travelling wave saturates the gain evenly → one mode wins'],
     'several-modes': ['Several longitudinal modes', 'random phases: the output beats and fluctuates'],
     'mode-locked': ['Locked phases: mode locking', 'equal phases: the modes add up to one pulse per round trip'],
@@ -56,8 +56,8 @@ const TXT = {
     diode: 'one way', field: 'total field', medium: 'gain medium',
   },
   fi: {
-    'standing-vs-travelling': ['Seisova vs. etenevä aalto', 'kaksi peiliä: aallot molempiin suuntiin → kiinteät solmut · rengas: yhteen suuntaan → tasainen intensiteetti'],
-    'hole-burning': ['Spatiaalinen reikien poltto', 'laseroiva moodi kuluttaa vahvistusta vain kupuistaan · naapuri laseroi väliin jääneissä rei\'issä'],
+    'standing-vs-travelling': ['Seisova vs. etenevä aalto', 'kaksi peiliä: aallot molempiin suuntiin → kiinteät solmut – rengas: yhteen suuntaan → tasainen intensiteetti'],
+    'hole-burning': ['Spatiaalinen reikien poltto', 'laseroiva moodi kuluttaa vahvistusta vain kupuistaan – naapuri laseroi väliin jääneissä rei\'issä'],
     'ring-no-holes': ['Rengasresonaattori: ei reikien polttoa', 'etenevä aalto kyllästää vahvistuksen tasaisesti → yksi moodi voittaa'],
     'several-modes': ['Useita pitkittäismoodeja', 'satunnaiset vaiheet: ulostulo huojuu ja vaihtelee'],
     'mode-locked': ['Lukitut vaiheet: moodilukitus', 'samat vaiheet: moodit summautuvat yhdeksi pulssiksi kierrosta kohti'],
@@ -196,7 +196,7 @@ function spectrumPanel(P, o, st, T, sim, snap, x0, y0, w, h, k) {
     if (Iv > 0.004) out.push('<rect x="' + r1(x - 14 * k) + '" y="' + r1(y0 + h + 14 * k) + '" width="' + r1(28 * k) + '" height="' + r1(bh * clamp01(Iv / Imax)) + '" fill="' + col + '" fill-opacity=".9"/>');
     out.push(glowDot(st, P, x, Y(snap.G[m]), 8 * k, P.extra, 1));
   });
-  out.push(anchoredLabel(P, o, x0, y0 - 14 * k, T.gain + ' · ' + T.modes, 28, P.extra));
+  out.push(anchoredLabel(P, o, x0, y0 - 14 * k, T.gain + ' – ' + T.modes, 28, P.extra));
   out.push(anchoredLabel(P, o, x0 - 12 * k, y0 + h + 40 * k, T.power, 22, P.main, 'end', 0.9));
   out.push(anchoredLabel(P, o, x0 + w, y0 + 20 * k, T.pump + ' ' + snap.g0.toFixed(1), 24, P.extra, 'end', 0.85));
   return out.join('');

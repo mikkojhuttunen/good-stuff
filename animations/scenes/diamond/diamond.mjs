@@ -86,7 +86,7 @@ function drawFrame(opts = {}) {
       body.push('<path d="M' + r1(pcx - 1.2 * R) + ' ' + r1(pcy) + ' H' + r1(pcx + 2.2 * R) + ' M' + r1(pcx) + ' ' + r1(pcy - 1.5 * R) + ' V' + r1(pcy + 1.5 * R) + '" stroke="' + P.ink + '" stroke-opacity=".25" stroke-width="' + r1(2 * k) + '"/>');
       const t1 = [pcx + R, pcy], t2 = [pcx + R * sx, pcy - R * sy];
       body.push(arrow(pcx, pcy, t1[0], t1[1], P.main, 6, k), arrow(t1[0], t1[1], t2[0], t2[1], P.accent, 6, k, fB > 0.02 ? 1 : 0.3), arrow(pcx, pcy + 16 * k, t2[0], t2[1] + 16 * k, P.extra, 4, k, 0.95));
-      body.push(txt(1330, pcy / k - 50, '(' + hkl.join(' ') + ')', 44, P.extra), txt(1330, pcy / k - 8, 'φ = ' + Math.round((phi * 180) / Math.PI) % 360 + '°', 30, P.accent), txt(1330, pcy / k + 30, '|·|² = ' + fmt(o, sx * sx + sy * sy), 32, P.main));
+      body.push(txt(1330, pcy / k - 50, '(' + hkl.join(' ') + ')', 44, P.extra), txt(1330, pcy / k - 8, 'φ = ' + Math.round((phi * 180) / Math.PI) % 360 + '°', 30, P.accent), txt(1330, pcy / k + 30, '|S|² = ' + fmt(o, sx * sx + sy * sy), 32, P.main));
     });
     body.push(txt(1330, 250, T.fac, 32, P.ink), txt(1330, 292, T.phase, 28, P.ink), txt(110, 950, T.fB + ' = ' + fmt(o, fB), 38, P.accent), txt(110, 1000, T.note, 26, P.ink), txt(110, 330, T.cell, 34, P.accent));
   }

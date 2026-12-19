@@ -1,10 +1,10 @@
 export const captions = {
   en: { keys: {
     'lambda': [
-      "Compare the ends of the spectrum.",
-      "Follow the selected wavelength.",
-      "Which colour scatters more strongly?",
-      "How does scattering change when wavelength doubles?",
+      "All wavelengths scatter equally here.",
+      "Which end of the spectrum gains weight?",
+      "What happens when the wavelength doubles at this exponent?",
+      "With Rayleigh scattering, doubling the wavelength cuts scattering to 1 in 16.",
     ],
     'sunset': [
       "Identify the direction of sunlight.",
@@ -13,18 +13,18 @@ export const captions = {
       "Why does the sky change colour after sunset?",
     ],
     'twilight': [
-      "Identify the direction of sunlight.",
-      "How long is the path through air?",
-      "Which colours reach the observer?",
-      "Why does the sky change colour after sunset?",
+      "Compare the sky with and without ozone.",
+      "Follow the transmission of yellow light.",
+      "Why does a long path amplify absorption?",
+      "How does ozone affect the blue of twilight?",
     ],
   } },
   fi: { keys: {
     'lambda': [
-      "Vertaa spektrin päitä.",
-      "Seuraa valittua aallonpituutta.",
-      "Kumpi väri siroaa voimakkaammin?",
-      "Miten sironta muuttuu aallonpituuden kaksinkertaistuessa?",
+      "Kaikki aallonpituudet siroavat tässä yhtä voimakkaasti.",
+      "Kumpi spektrin pää korostuu?",
+      "Mitä aallonpituuden kaksinkertaistus tekee tällä eksponentilla?",
+      "Aallonpituuden kaksinkertaistus heikentää Rayleigh-sironnan kuudestoistaosaan.",
     ],
     'sunset': [
       "Tunnista auringonvalon suunta.",
@@ -33,10 +33,10 @@ export const captions = {
       "Miksi taivaan väri muuttuu auringonlaskun jälkeen?",
     ],
     'twilight': [
-      "Tunnista auringonvalon suunta.",
-      "Kuinka pitkä on matka ilmakehässä?",
-      "Mitkä värit saavuttavat havaitsijan?",
-      "Miksi taivaan väri muuttuu auringonlaskun jälkeen?",
+      "Vertaa taivasta otsonin kanssa ja ilman.",
+      "Seuraa keltaisen valon läpäisyä.",
+      "Miksi pitkä matka voimistaa absorptiota?",
+      "Miten otsoni vaikuttaa hämärän siniseen väriin?",
     ],
   } },
 };

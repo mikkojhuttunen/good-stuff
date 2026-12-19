@@ -91,7 +91,7 @@ function drawFrame(opts = {}) {
     const mx = pl.tf([Math.max(0, Math.min(30, h)), 0])[0]; body.push('<path d="M' + r1(mx) + ' ' + r1(330 * k) + ' V' + r1(776 * k) + '" stroke="' + P.ink + '" stroke-opacity=".5" stroke-width="' + r1(3 * k) + '"/>');
     body.push(txt(980, 810, T.sunc, 26, P.ink), txt(980, 255, T.blue, 26, colr[450]), txt(1250, 255, T.green, 26, colr[550]), txt(1520, 255, T.red, 26, colr[650]));
     const m = h > 0 ? airMass(h) : airMass(0.0), phase = phaseOf(h), sunHex = chroma(sunSpectrum(Math.max(h, 0), ao));
-    body.push(txt(120, 960, T.hel + ' ' + fmt(o, h, 0) + '°  ·  ' + (h > 0 ? T.am + ' ' + fmt(o, m, 1) + '  ·  ' : '') + T[phase], 32, P.main), txt(120, 1020, T.note, 22, P.ink));
+    body.push(txt(120, 960, T.hel + ' ' + fmt(o, h, 0) + '°  –  ' + (h > 0 ? T.am + ' ' + fmt(o, m, 1) + '  –  ' : '') + T[phase], 32, P.main), txt(120, 1020, T.note, 22, P.ink));
     counts.h = h; counts.airMass = m; counts.sunHex = sunHex; counts.pixels = nPix; counts.phase = phase;
   }
 
@@ -111,7 +111,7 @@ function drawFrame(opts = {}) {
     const F = Math.min(40, ozonePath(Math.max(h, -9))), pl = plot(P, o, { x: 160 * k, y: 735 * k, w: 760 * k, h: 190 * k, xlim: [400, 700], ylim: [0, 1], k, xlabel: T.wl, ylabel: T.ozt, ticks: { x: [400, 500, 600, 700].map((v) => [v, String(v)]), y: [0, 0.5, 1].map((v) => [v, fmt(o, v, 1)]) } });
     body.push(pl.axes); for (let nm = 400; nm < 700; nm += 4) { const y = Math.exp(-ozoneTau(nm + 2) * F), a = pl.tf([nm, y]), b = pl.tf([nm + 4, 0]); body.push('<rect x="' + r1(a[0]) + '" y="' + r1(a[1]) + '" width="' + r1(b[0] - a[0] + 0.6) + '" height="' + r1(b[1] - a[1]) + '" fill="' + wavelengthColour(nm + 2) + '" fill-opacity=".85"/>'); }
     const cz = []; for (let nm = 400; nm <= 700; nm += 5) cz.push([nm, Math.exp(-ozoneTau(nm) * F)]); body.push(curve(cz, pl.tf, P.ink, 4, k));
-    body.push(txt(1020, 780, T.path + ': ' + fmt(o, F, 1) + ' ' + T.times, 28, P.ink), txt(1020, 830, T.hel + ' ' + fmt(o, h, 1) + '°  ·  ' + T[phaseOf(h)], 30, P.main), txt(1020, 880, T.zen + ' (log): ' + fmt(o, Math.log10(Math.max(luminance(skySpectrum(90, 1, h, ao)), 1e-12) / 0.013), 1), 28, P.ink), txt(160, 1062, T.hue, 22, P.ink));
+    body.push(txt(1020, 780, T.path + ': ' + fmt(o, F, 1) + ' ' + T.times, 28, P.ink), txt(1020, 830, T.hel + ' ' + fmt(o, h, 1) + '°  –  ' + T[phaseOf(h)], 30, P.main), txt(1020, 880, T.zen + ' (log): ' + fmt(o, Math.log10(Math.max(luminance(skySpectrum(90, 1, h, ao)), 1e-12) / 0.013), 1), 28, P.ink), txt(160, 1062, T.hue, 22, P.ink));
     counts.h = h; counts.blueOverRedOzone = b0; counts.blueOverRedNoOzone = b1; counts.ozonePath = F;
   }
 }

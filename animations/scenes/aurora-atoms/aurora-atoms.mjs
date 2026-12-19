@@ -31,7 +31,7 @@ const TXT = {
     s6: 'The ion recombines: the cycle can start again', pre: 'An auroral electron (keV) hits the atmosphere',
     energy: 'electron energy', stops: 'deposition peaks at', peaks: 'peak heights', km: 'km', green: 'green 557.7 nm', red: 'red 630.0 nm', blue: 'blue 427.8 nm', violet: 'violet 391.4 nm', col: 'lines of the column', height: 'height (km)', rel: 'relative emission',
     rate: 'rate (1/s)', coll: 'collisions', rad: 'radiative decay', share: 'share of atoms that radiate', quench: 'quenched below', at: 'at', n: 'number of collisions per second',
-    hint: 'hard electrons: low · soft electrons: high',
+    hint: 'hard electrons: low – soft electrons: high',
   },
   fi: {
     levels: () => ['Törmäykset sytyttävät revontulet', 'Energinen elektroni virittää atomin; atomi luovuttaa energian yhden värisenä fotonina'],
@@ -46,7 +46,7 @@ const TXT = {
     s6: 'Ioni yhdistyy elektroniin: kierto voi alkaa alusta', pre: 'Revontulielektroni (keV) osuu ilmakehään',
     energy: 'elektronin energia', stops: 'energia purkautuu huipussaan', peaks: 'huippukorkeudet', km: 'km', green: 'vihreä 557,7 nm', red: 'punainen 630,0 nm', blue: 'sininen 427,8 nm', violet: 'violetti 391,4 nm', col: 'pylvään viivat', height: 'korkeus (km)', rel: 'suhteellinen säteily',
     rate: 'nopeus (1/s)', coll: 'törmäykset', rad: 'säteilevä purkautuminen', share: 'säteilevien atomien osuus', quench: 'sammuu alle', at: 'korkeudessa', n: 'törmäystä sekunnissa',
-    hint: 'kovat elektronit: matalalla · pehmeät: korkealla',
+    hint: 'kovat elektronit: matalalla – pehmeät: korkealla',
   },
 };
 export const CLIPS = { levels: { clip: 'levels' }, altitude: { clip: 'altitude' }, quenching: { clip: 'quenching' } };
@@ -74,10 +74,10 @@ function drawFrame(opts = {}) {
     // panel titles
     body.push(txt(xO - wl / 2, 280, T.O + ' O', 30, P.ink), txt(xN - wl / 2, 280, T.N2 + ' N₂', 30, P.ink));
     // oxygen levels
-    O_LEVELS.forEach((L, i) => { body.push(line(xO - wl / 2, yO(L.E), xO + wl / 2, yO(L.E), P.ink, 4)); body.push(txt(xO + wl / 2 + 12, yO(L.E) + 8, (i === 0 ? '³P' : i === 1 ? '¹D' : '¹S') + ' · ' + fmt(o, L.E, 2) + ' ' + T.ev, 26, P.ink)); });
+    O_LEVELS.forEach((L, i) => { body.push(line(xO - wl / 2, yO(L.E), xO + wl / 2, yO(L.E), P.ink, 4)); body.push(txt(xO + wl / 2 + 12, yO(L.E) + 8, (i === 0 ? '³P' : i === 1 ? '¹D' : '¹S') + ' – ' + fmt(o, L.E, 2) + ' ' + T.ev, 26, P.ink)); });
     // nitrogen levels
     N2_LEVELS.forEach((L) => { body.push(line(xN - wl / 2, yN(L.E), xN, yN(L.E), P.ink, 3.5)); body.push(txt(xN - wl / 2 - 6 - (L.name === 'X' ? 36 : 36), yN(L.E) + 8, L.name, 24, P.ink)); });
-    N2P_LEVELS.forEach((L) => { body.push(line(xN + 30, yN(L.E), xN + wl / 2, yN(L.E), P.accent, 3.5)); body.push(txt(xN + wl / 2 + 10, yN(L.E) + 8, 'N₂⁺ ' + L.name + ' · ' + fmt(o, L.E, 2), 24, P.accent)); });
+    N2P_LEVELS.forEach((L) => { body.push(line(xN + 30, yN(L.E), xN + wl / 2, yN(L.E), P.accent, 3.5)); body.push(txt(xN + wl / 2 + 10, yN(L.E) + 8, 'N₂⁺ ' + L.name + ' – ' + fmt(o, L.E, 2), 24, P.accent)); });
     body.push(line(xN, y0 + 2, xN, yN(18.75) - 20, P.ink, 1.5, 0.15));
     // markers
     const oi = level(t, O_JUMPS, 0), oy = oi <= 1 ? yO(O_LEVELS[0].E + (O_LEVELS[1].E - O_LEVELS[0].E) * oi) : yO(O_LEVELS[1].E + (O_LEVELS[2].E - O_LEVELS[1].E) * (oi - 1));
@@ -99,7 +99,7 @@ function drawFrame(opts = {}) {
     body.push(electron(0.2, 1.6, [90, 330], [xO, oy - 20], [xO - 150, 1020], T.fast + ' 5 keV'));
     body.push(electron(11.2, 12.6, [xN - 330, 330], [nxm, ny - 18], [nxm + 160, 1020], T.fast + ' 5 keV'));
     // photons: wave packets
-    const photon = (tA, x0, ya, dx, dy, color, nm) => { if (t < tA || t > tA + 2.6) return ''; const u = (t - tA) / 2.6, d = u * 520, len = 150, n = 40, nx = -dy, ny2 = dx, pts = []; for (let i = 0; i <= n; i++) { const a = d - len + (len * i) / n; if (a < 0) continue; const w = 12 * Math.sin(a / 11) * (1 - Math.abs((i / n) * 2 - 1) ** 3 * 0.0); pts.push([x0 + dx * a + nx * w, ya + dy * a + ny2 * w]); } const op = u < 0.8 ? 1 : (1 - u) / 0.2; return pts.length > 1 ? '<path d="' + pts.map((p, i) => (i ? 'L' : 'M') + A_(p[0]) + ' ' + A_(p[1])).join('') + '" fill="none" stroke="' + color + '" stroke-width="' + A_(4.5) + '" stroke-opacity="' + op.toFixed(2) + '" stroke-linecap="round"/>' + (o.text ? label(P, o, (x0 + dx * (d + 10)) * k, (ya + dy * (d + 10) - 14) * k, nm, 24, color) : '') : ''; };
+    const photon = (tA, x0, ya, dx, dy, color, nm) => { if (t < tA || t > tA + 2.6) return ''; const u = (t - tA) / 2.6, d = u * 520, len = 150, n = 40, nx = -dy, ny2 = dx, pts = []; for (let i = 0; i <= n; i++) { const a = d - len + (len * i) / n; if (a < 0) continue; const w = 12 * Math.sin(a / 11) * (1 - Math.abs((i / n) * 2 - 1) ** 3 * 0.0); pts.push([x0 + dx * a + nx * w, ya + dy * a + ny2 * w]); } const op = u < 0.8 ? 1 : (1 - u) / 0.2; return pts.length > 1 ? '<path d="' + pts.map((p, i) => (i ? 'L' : 'M') + A_(p[0]) + ' ' + A_(p[1])).join('') + '" fill="none" stroke="' + color + '" stroke-width="' + A_(4.5) + '" stroke-opacity="' + op.toFixed(2) + '" stroke-linecap="round"/>' + (o.text ? label(P, o, (x0 + dx * (d + 10)) * k, (ya + dy * (d + 10) - (color === COL.blue ? 48 : 14)) * k, nm, 24, color) : '') : ''; };
     const SQ = Math.SQRT1_2;
     body.push(photon(7.0, xO + 30, (yO(O_LEVELS[2].E) + yO(O_LEVELS[1].E)) / 2, -SQ, -SQ, COL.green, fmt(o, LINES.green, 1) + ' nm'));
     body.push(photon(10.5, xO + 30, (yO(O_LEVELS[1].E) + yO(0)) / 2, SQ, -SQ, COL.red, fmt(o, LINES.red, 1) + ' nm'));
@@ -152,7 +152,7 @@ function drawFrame(opts = {}) {
     const mkx = pl.tf([-3, zm])[0] / k, mky = pl.tf([-3, zm])[1] / k; body.push(line(mkx, mky, pl.tf([4, zm])[0] / k, mky, P.ink, 2, 0.5, '6 8'), dot(mkx, mky, 8, P.ink));
     body.push(txt(280, top - 26, T.height, 24, P.ink), txt(1120, 330, T.n, 24, P.ink), line(1120, 345, 1120, 345, P.ink, 1));
     body.push(txt(1120, 372, '— ' + T.coll + ' O(¹D)', 26, COL.red), txt(1120, 410, '— ' + T.coll + ' O(¹S)', 26, COL.green), txt(1120, 460, '- - ' + T.rad + ' ¹D: 1/110 s', 26, COL.red), txt(1120, 498, '- - ' + T.rad + ' ¹S: 1/0,7 s'.replace(',', o.lang === 'fi' ? ',' : '.'), 26, COL.green));
-    body.push(txt(1120, 570, Math.round(zm) + ' ' + T.km + ' · ' + T.share + ':', 28, P.ink));
+    body.push(txt(1120, 570, Math.round(zm) + ' ' + T.km + ' – ' + T.share + ':', 28, P.ink));
     const eD = effD(zm), eS = effS(zm), bw = 520;
     body.push(rect(1120, 600, bw, 34, '#E6EBF0'), rect(1120, 600, bw * eS, 34, COL.green), txt(1120 + bw + 14, 628, Math.round(100 * eS) + ' %', 26, COL.green));
     body.push(rect(1120, 654, bw, 34, '#E6EBF0'), rect(1120, 654, bw * eD, 34, COL.red), txt(1120 + bw + 14, 682, Math.round(100 * eD) + ' %', 26, COL.red));

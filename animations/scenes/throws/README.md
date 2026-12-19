@@ -28,3 +28,6 @@ Built from clip modules with `engine/scene-kit.mjs`: `throws.mjs` (the scene), `
 * Sources: Course-materials `FYS-310_SSP_booklet/Tikz_preamble/KOF_tikz_styles.tex` and `Custom_tikz_style2.tex`.
 
 Left out or changed: air resistance; in `angle` the balls differ slightly in radius (steepest largest) only so that the two balls sharing the landing point both stay visible, which carries no physical meaning.
+
+The sideways readout starts at x = 1180 so the Finnish landing time fits.
+The five physical times and the projectile model are unchanged.

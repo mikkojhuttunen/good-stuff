@@ -93,7 +93,7 @@ function drawFrame(opts = {}) {
     const pl = plot(P, o, { x: 1100 * k, y: 330 * k, w: 640 * k, h: 360 * k, xlim: [0, 10], ylim: [0, 40], k, xlabel: T.alt, ylabel: T.ref, ticks: { x: [0, 5, 10].map((v) => [v, String(v)]), y: [0, 20, 40].map((v) => [v, String(v)]) } });
     body.push(pl.axes); const c = []; for (let a = 0; a <= 10.001; a += 0.1) c.push([a, refractionDeg(a, 550) * 60]); body.push(curve(c, pl.tf, P.main, 5.5, k));
     const am = Math.max(0, ac / 60), q = pl.tf([am, refractionDeg(am, 550) * 60]); body.push('<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + r1(10 * k) + '" fill="' + P.extra + '"/>');
-    body.push(txt(1100, 930, '- - -  ' + T.real, 28, P.accent), txt(1100, 970, '■  ' + T.app, 28, P.extra), txt(1100, 830, T.h + ' ' + fmt(o, hc * 60, 0) + '′  ·  ' + T.ht + ' ' + fmt(o, h0, 1) + '′ (32′)', 28, P.main), txt(1100, 875, T.ref + ' ' + fmt(o, refractionDeg(Math.max(0, am), 550) * 60, 1) + '′', 28, P.ink), txt(160, 1050, T.note, 22, P.ink));
+    body.push(txt(1100, 930, '- - -  ' + T.real, 28, P.accent), txt(1100, 970, '■  ' + T.app, 28, P.extra), txt(1100, 830, T.h + ' ' + fmt(o, hc * 60, 0) + '′  –  ' + T.ht + ' ' + fmt(o, h0, 1) + '′ (32′)', 28, P.main), txt(1100, 875, T.ref + ' ' + fmt(o, refractionDeg(Math.max(0, am), 550) * 60, 1) + '′', 28, P.ink), txt(160, 1050, T.note, 22, P.ink));
     counts.h = hc; counts.apparentCentre = ac; counts.height = h0; counts.R0 = refractionDeg(0, 550) * 60;
   }
 
@@ -104,7 +104,7 @@ function drawFrame(opts = {}) {
     const pl = plot(P, o, { x: 1100 * k, y: 330 * k, w: 640 * k, h: 360 * k, xlim: [400, 700], ylim: [0, 70], k, xlabel: T.wl, ylabel: T.dr, ticks: { x: [400, 500, 600, 700].map((v) => [v, String(v)]), y: [0, 30, 60].map((v) => [v, String(v)]) } });
     body.push(pl.axes); const r700 = refractionDeg(0, 700); for (let nm = 400; nm < 700; nm += 4) { const y = (refractionDeg(0, nm + 2) - r700) * 3600, a = pl.tf([nm, y]), b = pl.tf([nm + 4, 0]); body.push('<rect x="' + r1(a[0]) + '" y="' + r1(a[1]) + '" width="' + r1(b[0] - a[0] + 0.6) + '" height="' + r1(b[1] - a[1]) + '" fill="' + wavelengthColour(nm + 2) + '" fill-opacity=".85"/>'); }
     const cc = []; for (let nm = 400; nm <= 700; nm += 10) cc.push([nm, (refractionDeg(0, nm) - r700) * 3600]); body.push(curve(cc, pl.tf, P.ink, 4.5, k));
-    body.push(txt(160, 255, T.exag + o.E, 28, P.main), txt(1100, 840, T.ref + ' (0°): 400 nm ' + fmt(o, refractionDeg(0, 400) * 60, 2) + '′ · 700 nm ' + fmt(o, r700 * 60, 2) + '′', 26, P.ink), txt(160, 1050, T.note, 22, P.ink));
+    body.push(txt(160, 255, T.exag + o.E, 28, P.main), txt(1100, 840, T.ref + ' (0°): 400 nm ' + fmt(o, refractionDeg(0, 400) * 60, 2) + '′ – 700 nm ' + fmt(o, r700 * 60, 2) + '′', 26, P.ink), txt(160, 1050, T.note, 22, P.ink));
     counts.ac = ac; counts.topHex = pic.topHex; counts.visibleHeight = pic.visibleHeight; counts.offset400 = (refractionDeg(0, 400) - r700) * 3600;
   }
 

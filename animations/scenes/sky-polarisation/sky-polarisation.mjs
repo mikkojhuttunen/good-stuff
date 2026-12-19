@@ -92,7 +92,7 @@ function drawFrame(opts = {}) {
     const pl = plot(P, o, { x: 1180 * k, y: 400 * k, w: 580 * k, h: 340 * k, xlim: [0, 90], ylim: [0, 1.05], k, xlabel: T.hel, ylabel: T.zdeg, ticks: { x: [0, 30, 60, 90].map((v) => [v, String(v)]), y: [0, 0.5, 1].map((v) => [v, fmt(o, v, 1)]) } });
     body.push(pl.axes); const cz = []; for (let e = 0; e <= 90; e += 1) cz.push([e, rayleighDegree(90 - e)]); body.push(curve(cz, pl.tf, P.main, 5, k));
     const [mx, my] = pl.tf([h, rayleighDegree(90 - h)]); body.push('<circle cx="' + r1(mx) + '" cy="' + r1(my) + '" r="' + r1(10 * k) + '" fill="' + P.extra + '"/>');
-    body.push(txt(1180, 820, T.band + ' (- - -)', 26, P.extra), txt(110, 1035, T.elv + ' ' + fmt(o, h, 0) + '°  ·  ' + T.zp + ' ' + fmt(o, 100 * rayleighDegree(90 - h), 0) + ' %', 30, P.main), txt(1180, 860, '○ ' + T.neutral, 22, P.accent), txt(1180, 300, T.n, 24, P.ink));
+    body.push(txt(1180, 890, T.band + ' (- - -)', 26, P.extra), txt(110, 1035, T.elv + ' ' + fmt(o, h, 0) + '°  –  ' + T.zp + ' ' + fmt(o, 100 * rayleighDegree(90 - h), 0) + ' %', 30, P.main), txt(1180, 935, '○ ' + T.neutral, 22, P.accent), txt(1180, 300, T.n, 24, P.ink));
     counts.h = h; counts.zenithDegree = rayleighDegree(90 - h); counts.bars = nb; counts.maxDegree = maxP;
   }
 
@@ -111,7 +111,7 @@ function drawFrame(opts = {}) {
     const sp = img(90 - h, 0); body.push('<circle cx="' + r1(sp[0]) + '" cy="' + r1(sp[1]) + '" r="' + r1(14 * k) + '" fill="' + P.extra + '"/><circle cx="' + r1(C[0]) + '" cy="' + r1(C[1]) + '" r="' + r1(90 * S) + '" fill="none" stroke="' + P.ink + '" stroke-opacity=".5" stroke-width="' + r1(3 * k) + '"/>');
     const fx = 1010 * k, fy = 300 * k, fr = 36 * k, ax = Math.cos(alpha * D2R), ay = -Math.sin(alpha * D2R);
     body.push('<circle cx="' + r1(fx) + '" cy="' + r1(fy) + '" r="' + r1(fr) + '" fill="none" stroke="' + P.ink + '" stroke-width="' + r1(3 * k) + '"/><path d="M' + r1(fx - ax * fr) + ' ' + r1(fy - ay * fr) + ' L' + r1(fx + ax * fr) + ' ' + r1(fy + ay * fr) + '" stroke="' + P.ink + '" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/>');
-    body.push(txt(950, 380, T.alpha + ' = ' + fmt(o, alpha, 0) + '°', 30, P.ink));
+    body.push(txt(845, 380, T.alpha + ' = ' + fmt(o, alpha, 0) + '°', 30, P.ink));
     // right: two sky points against the filter angle
     const A = [90 - h + 0, 0], pts = [[T.ptA, 60, 90, col[1]], [T.ptB, 90 - h - 20 > 0 ? 90 - h - 20 : 20, 0, col[0]]];   // A: choose a point 90 degrees from the sun; B: 20 degrees from the sun
     const pa = (() => { let best = null; for (let z = 5; z <= 85; z += 1) for (let ph = 0; ph < 360; ph += 2) { const g = scatterAngle(viewDir(z, ph), sun); if (!best || Math.abs(g - 90) < Math.abs(best.g - 90) - 1e-9 || (Math.abs(Math.abs(g - 90) - Math.abs(best.g - 90)) < 1e-9 && Math.abs(ph - 90) < Math.abs(best.ph - 90))) best = { z, ph, g }; } return best; })();

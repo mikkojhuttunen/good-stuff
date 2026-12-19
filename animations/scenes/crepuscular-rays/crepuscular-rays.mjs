@@ -101,7 +101,7 @@ function drawFrame(opts = {}) {
       body.push(txt(1040, 960 + 44 * j, names[j], 24, cols[j]));
     });
     body.push(txt(1020, 270, T.lg, 22, P.ink));
-    body.push(txt(160, 960, T.fw + ' ← 0° … 180° → ' + T.bk, 24, P.ink), txt(160, 1010, T.crep + ': 0°–60° · ' + T.acrep + ': 120°–180°', 24, P.ink));
+    body.push(txt(160, 960, T.fw + ' ← 0° … 180° → ' + T.bk, 24, P.ink), txt(160, 1010, T.crep + ': 0°–60° – ' + T.acrep + ': 120°–180°', 24, P.ink));
     counts.psi = psi;
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };

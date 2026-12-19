@@ -130,7 +130,7 @@ function drawFrame(opts = {}) {
     if (tp >= 0.78) { const f = (tp - 0.78) / 0.22, pf = proj([L * Math.cos(footprint(L)) ** 3, 0, L * Math.cos(footprint(L)) ** 2 * Math.sin(footprint(L))].map((v, i) => v)); const q = Math.cos(footprint(L)); const ff = proj([q, 0, Math.sin(footprint(L))]); if (!ff[2]) body.push(dot(ff[0], ff[1], 10 + 60 * f, '#2ECC71', 0.5 * (1 - f)), dot(ff[0], ff[1], 7, '#2ECC71', 0.9 * (1 - f))); }
     // text
     const e1 = gyro('electron', 10, equatorB(L)), pr1 = gyro('proton', 10, equatorB(L));
-    body.push(txt(60, 930, T.trapped, 26, P.main), txt(60, 968, T.pitch + ' 30° · ' + T.mirror + ' ' + fmt(o, mirrorLat(30 * D2R, L) / D2R, 0) + '°', 24, P.ink), txt(60, 1006, T.real, 22, P.ink), txt(60, 1038, fmt(o, pr1.rg / 1000, 0) + ' km (10 keV ' + T.proton + '), ' + fmt(o, e1.rg, 0) + ' m (10 keV ' + T.electron + ')', 22, P.ink));
+    body.push(txt(60, 930, T.trapped, 26, P.main), txt(60, 968, T.pitch + ' 30° – ' + T.mirror + ' ' + fmt(o, mirrorLat(30 * D2R, L) / D2R, 0) + '°', 24, P.ink), txt(60, 1006, T.real, 22, P.ink), txt(60, 1038, fmt(o, pr1.rg / 1000, 0) + ' km (10 keV ' + T.proton + '), ' + fmt(o, e1.rg, 0) + ' m (10 keV ' + T.electron + ')', 22, P.ink));
     body.push(txt(1060, 930, T.precip, 26, P.accent), txt(1060, 968, T.pitch + ' ' + fmt(o, 3.5, 1) + '° < ' + T.lc + ' ' + fmt(o, lossCone(L) / D2R, 1) + '°', 24, P.ink), txt(1060, 1006, T.foot + ' ' + fmt(o, footprint(L) / D2R, 0) + '° (' + T.shell + ' = 4)', 22, P.ink), txt(1060, 1038, T.exag, 22, P.ink));
     counts.lossCone = lossCone(L) / D2R; counts.mirror = mirrorLat(30 * D2R, L) / D2R;
   } else {

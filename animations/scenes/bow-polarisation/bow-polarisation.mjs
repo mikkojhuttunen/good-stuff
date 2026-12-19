@@ -96,7 +96,7 @@ function drawFrame(opts = {}) {
     body.push(pd.axes); let run = []; const flush = () => { if (run.length > 1) body.push(curve(run, pd.tf, P.main, 3.5, k)); run = []; }; for (const [th, i1, i2] of d) { if (i1 + i2 > 0.04 * mx) run.push([th, Math.max(0, (i1 - i2) / (i1 + i2))]); else flush(); } flush();
     const peak = d.filter((p) => p[0] < 46).reduce((m, p) => (p[1] + p[2] > m[1] + m[2] ? p : m), [0, 0, 0]), Pk = (peak[1] - peak[2]) / (peak[1] + peak[2]);
     const [mx0, my0] = pd.tf([peak[0], Pk]); body.push('<circle cx="' + r1(mx0) + '" cy="' + r1(my0) + '" r="' + r1(9 * k) + '" fill="' + P.extra + '"/>');
-    body.push(txt(110, 330, T.tang + ' (blue) · ' + T.radl + ' (red)', 26, P.ink), txt(1010, 300, T.peak + ': ' + fmt(o, 100 * Pk, 0) + ' %', 28, P.extra));
+    body.push(txt(110, 330, T.tang + ' (blue) – ' + T.radl + ' (red)', 26, P.ink), txt(1010, 300, T.peak + ': ' + fmt(o, 100 * Pk, 0) + ' %', 28, P.extra));
     body.push(txt(110, 900, T.rad + ' ' + fmt(o, a, a < 10 ? 1 : 0) + ' ' + T.mic, 36, P.main), txt(110, 955, T.model + ' ' + fmt(o, 100 * polarisedWeight(minDeviationB(NG, 1), NG, 1).degree, 0) + ' %', 28, P.ink));
     counts.a = a; counts.peak = peak[0]; counts.degreePeak = Pk; counts.degreeBetween = (() => { const b = d.filter((p) => p[0] > 43 && p[0] < 49); return b.length ? Math.max(...b.map((p) => (p[1] - p[2]) / (p[1] + p[2]))) : 0; })();
   }
@@ -124,7 +124,7 @@ function drawFrame(opts = {}) {
     // the filter: a circle with a line at the angle alpha
     const fx = 150 * k, fy = 420 * k, fr = 40 * k, ax = Math.cos(alpha * D2R), ay = -Math.sin(alpha * D2R);
     body.push('<circle cx="' + r1(fx) + '" cy="' + r1(fy) + '" r="' + r1(fr) + '" fill="none" stroke="#FFFFFF" stroke-width="' + r1(3 * k) + '"/><path d="M' + r1(fx - ax * fr) + ' ' + r1(fy - ay * fr) + ' L' + r1(fx + ax * fr) + ' ' + r1(fy + ay * fr) + '" stroke="#FFFFFF" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/>');
-    body.push(txt(210, 418, T.alpha + ' = ' + fmt(o, alpha, 0) + '°', 30, '#FFFFFF'), txt(110, 372, T.prim + ' ' + fmt(o, 100 * PP, 0) + ' %  ·  ' + T.sec + ' ' + fmt(o, 100 * PS, 0) + ' %', 24, '#FFFFFF'));
+    body.push(txt(210, 418, T.alpha + ' = ' + fmt(o, alpha, 0) + '°', 30, '#FFFFFF'), txt(110, 372, T.prim + ' ' + fmt(o, 100 * PP, 0) + ' %  –  ' + T.sec + ' ' + fmt(o, 100 * PS, 0) + ' %', 24, '#FFFFFF'));
     // right: transmitted brightness against alpha at the top and the left foot of the primary bow
     const pl = plot(P, o, { x: 1180 * k, y: 400 * k, w: 560 * k, h: 340 * k, xlim: [0, 180], ylim: [0, 1.05], k, xlabel: T.alpha + ' (°)', ylabel: T.trans, ticks: { x: [0, 45, 90, 135, 180].map((v) => [v, String(v)]), y: [0, 0.5, 1].map((v) => [v, fmt(o, v, 1)]) } });
     body.push(pl.axes);

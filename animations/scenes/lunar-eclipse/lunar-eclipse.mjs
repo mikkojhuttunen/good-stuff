@@ -72,9 +72,9 @@ function drawFrame(opts = {}) {
     // labels
     body.push(txt(60, 270, T.sun, 24, P.extra), txt(ex - 30, py(RE) - 14, T.earth, 26, P.ink), txt(xm + 40, cy + 8, T.moonw, 26, P.ink), txt(1000, py(rP(1.0e6 * 0 + 330000)) - 14, T.pen, 26, P.ink), txt(1000, py(rUa(330000)) + 36, T.umbra, 26, P.ink));
     body.push(txt(60, 1000, T.stretch, 22, P.ink));
-    body.push(txt(60, 940, T.ang + ': ' + T.umbra + ' ' + fmt(o, angularRadius(U), 0) + '′ · ' + T.pen + ' ' + fmt(o, angularRadius(PEN), 0) + '′ · ' + T.moonw + ' ' + fmt(o, angularRadius(R_MOON), 1) + '′', 26, P.ink));
+    body.push(txt(60, 940, T.ang + ': ' + T.umbra + ' ' + fmt(o, angularRadius(U), 0) + '′ – ' + T.pen + ' ' + fmt(o, angularRadius(PEN), 0) + '′ – ' + T.moonw + ' ' + fmt(o, angularRadius(R_MOON), 1) + '′', 26, P.ink));
     const phn = [T.ph0, T.ph1, T.ph2, T.ph3][ph], um = Math.max(0, umbralMagnitude(rho));
-    body.push(txt(1180, 940, phn + (ph >= 2 ? ' · ' + T.um + ' ' + fmt(o, um, 2) : ''), 30, ph === 3 ? P.main : P.ink), txt(1180, 985, (o.lang === 'fi' ? 'Kuun nopeus varjossa ' : 'Moon’s speed through the shadow ') + fmt(o, SPEED / 3600, 2) + ' ' + T.km + '/s', 22, P.ink));
+    body.push(txt(1180, 940, phn + (ph >= 2 ? ' – ' + T.um + ' ' + fmt(o, um, 2) : ''), 30, ph === 3 ? P.main : P.ink), txt(1180, 985, (o.lang === 'fi' ? 'Kuun nopeus varjossa ' : 'Moon’s speed through the shadow ') + fmt(o, SPEED / 3600, 2) + ' ' + T.km + '/s', 22, P.ink));
     counts.rho = rho; counts.phase = ph;
   } else if (clip === 'limb') {
     const x0 = 120, x1 = 900, gy = 980, kh = 9.2, tx = 510, SL = 8;   // ground level y, px per km, tangent point x
@@ -89,7 +89,7 @@ function drawFrame(opts = {}) {
     const hs = 1 + 40 * (1 - Math.cos(TAU * s)) / 2, hp = pathFor(hs);   // the swept ray, 1 -> 41 km -> 1
     body.push('<path d="' + hp.map((p, i) => (i ? 'L' : 'M') + A(p[0]) + ' ' + A(p[1])).join('') + '" fill="none" stroke="' + P.main + '" stroke-width="' + A(5) + '"/></g>');
     const dl = (deflection(hs, nmRef) * 180) / Math.PI, y = RE + hs - D_MOON * deflection(hs, nmRef);
-    body.push(txt(x0, 270, T.hr + ' = ' + fmt(o, hs, 1) + ' ' + T.km + ' · ' + T.bend + ' ' + fmt(o, dl, 2) + '° (' + T.drawn + ')', 28, P.main), txt(x0, 312, T.lands + ' ' + fmt(o, Math.abs(y), 0) + ' ' + T.km + ' ' + T.fromAxis + (y < 0 ? ' (' + (o.lang === 'fi' ? 'toisella puolella' : 'on the far side') + ')' : ''), 26, P.ink));
+    body.push(txt(x0, 270, T.hr + ' = ' + fmt(o, hs, 1) + ' ' + T.km + ' – ' + T.bend + ' ' + fmt(o, dl, 2) + '° (' + T.drawn + ')', 28, P.main), txt(x0, 312, T.lands + ' ' + fmt(o, Math.abs(y), 0) + ' ' + T.km + ' ' + T.fromAxis + (y < 0 ? ' (' + (o.lang === 'fi' ? 'toisella puolella' : 'on the far side') + ')' : ''), 26, P.ink));
     body.push(txt(x0, 354, T.earthAng, 22, P.ink), txt(x0, 392, T.centre + ' ' + fmt(o, solveHeight(0, 0, 550), 1) + ' ' + T.km, 22, P.ink));
     // plots
     const pl1 = plot(P, o, { x: 1060, y: 300, w: 720, h: 250, xlim: [0, 60], ylim: [0, 1.2], xlabel: '', ylabel: '', k, ticks: { x: [[0, '0'], [20, '20'], [40, '40'], [60, '60']], y: [[0, '0'] , [0.5, '0,5'.replace(',', o.lang === 'fi' ? ',' : '.')], [1, '1']] } });
@@ -121,7 +121,7 @@ function drawFrame(opts = {}) {
     body.push(pl.axes); const cc = []; for (let r = 0; r <= rmax; r += 50) cc.push([r, Math.log10(Math.max(brightness(r, sky), 1e-9))]); body.push(curve(cc, pl.tf, P.main, 5, k));
     const qb = pl.tf([Math.min(rho, rmax), Math.log10(Math.max(brightness(rho, sky), 1e-9))]); body.push(circ(qb[0] / k, qb[1] / k, 10, P.ink), txt(sx0, 500, T.bri, 24, P.ink));
     const um = umbralMagnitude(rho), ph = phase(rho), Y0 = brightness(0, sky);
-    body.push(txt(60, 1030, [T.ph0, T.ph1, T.ph2, T.ph3][ph] + (ph >= 2 ? ' · ' + T.um + ' ' + fmt(o, um, 2) : ''), 30, ph === 3 ? P.main : P.ink), txt(1220, 990, T.rel + ': ' + Y0.toExponential(1).replace('e-', '·10⁻').replace('.', o.lang === 'fi' ? ',' : '.') + ' ' + T.full, 22, P.ink), txt(1220, 1030, T.track + ': ' + (o.lang === 'fi' ? 'etäisyys akselista' : 'closest to the axis') + ' ' + Math.round(g) + ' ' + T.km, 22, P.ink));
+    body.push(txt(60, 1030, [T.ph0, T.ph1, T.ph2, T.ph3][ph] + (ph >= 2 ? ' – ' + T.um + ' ' + fmt(o, um, 2) : ''), 30, ph === 3 ? P.main : P.ink), txt(1220, 990, T.rel + ': ' + Y0.toExponential(1).replace('e-', '×10⁻').replace('.', o.lang === 'fi' ? ',' : '.') + ' ' + T.full, 22, P.ink), txt(1220, 1030, T.track + ': ' + (o.lang === 'fi' ? 'etäisyys akselista' : 'closest to the axis') + ' ' + Math.round(g) + ' ' + T.km, 22, P.ink));
     counts.rho = rho; counts.um = um; counts.Y0 = Y0;
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };

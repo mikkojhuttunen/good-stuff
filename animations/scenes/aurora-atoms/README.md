@@ -22,5 +22,5 @@ Render: `node animations/engine/export-frames.mjs animations/scenes/aurora-atoms
 The FYS-240 drawing conventions in STYLE-GUIDE.md use bench and Kolumbus. These older clips have their own clocks, so keys use seconds on the preset timeline. The diagram scales about the title to leave a caption line. Use `--steps --lang en` or `--steps --lang fi`.
 
 * `levels` at 1.0, 6.0, 11.0, 16.0 s. How does the transition determine colour?
-* `altitude` at 0.0, 2.0, 4.0, 6.0 s. Why is long-lived emission rare low down?
+* `altitude` at 0.0, 2.0, 4.0, 6.0 s. Which colour dominates high in the atmosphere?
 * `quenching` at 0.0, 2.0, 4.0, 6.0 s. Why is long-lived emission rare low down?

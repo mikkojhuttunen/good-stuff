@@ -30,7 +30,7 @@ const TXT = {
     sunl: () => ['Novaja Zemljan ilmiö', 'Loukkuun jäänyt valo nostaa ja litistää Auringon: se näkyy horisontin yläpuolella laskettuaan geometrisesti'],
     eye: 'silmä 1,7 m', ground: 'tie', sky: 'säteet, jotka jatkavat taivaalle: näkyvät taivaana tiellä', hit: 'säteet, jotka osuvat tiehen', crit: 'kriittinen kulma', dT: 'tie ilmaa kuumempi', apart: 'mirage alkaa etäisyydeltä', m: 'm', km: 'km', ver: 'korkeusasteikko venytetty noin 60-kertaiseksi', deg: '°',
     obs: 'havaitsija 10 m', inv: 'inversiokerros', anom: 'lämpötilapoikkeama (K)', h: 'korkeus (m)', d: 'etäisyys (km)', trap: 'jäävät aaltoputkeen', esc: 'poistuvat putkesta', hs: 'korkeusasteikko venytetty',
-    app: 'näennäinen korkeus (°)', tru: 'todellinen korkeus (°)', std: 'ei taittumista', hor: 'horisontti', al: 'Auringon todellinen korkeus', ap: 'näkyy korkeudella', none: 'ei kuvaa', sunt: 'Aurinko on horisontin alla, mutta näkyy sen yläpuolella',
+    app: 'näennäinen korkeus (°)', tru: 'todellinen korkeus (°)', std: 'ei taittumista', hor: 'horisontti', al: 'Auringon todellinen korkeus', ap: 'näkyy korkeudella', none: 'ei kuvaa', sunt: 'Aurinko näkyy laskun jälkeenkin',
   },
 };
 export const CLIPS = { road: { clip: 'road' }, duct: { clip: 'duct' }, sunl: { clip: 'sunl' } };
@@ -63,7 +63,7 @@ function drawFrame(opts = {}) {
     }
     const e = back(pl.tf([0, 1.7])); body.push(circ(e[0], e[1], 9, P.ink));
     const ca = criticalAngle(dT);
-    body.push(txt(e[0] + 20, e[1] - 22, T.eye, 22, P.ink), txt(1000, 880, T.hit, 22, P.main), txt(1000, 925, T.sky, 22, P.accent), txt(120, 880, T.dT + ' ' + fmt(o, dT, 0) + ' K', 30, P.ink), txt(120, 932, T.crit + ': ' + fmt(o, ca, 2) + T.deg + (dT > 0.5 ? ' · ' + T.apart + ' ' + Math.round(1.7 / Math.tan((ca * Math.PI) / 180)) + ' ' + T.m : ''), 28, P.ink), txt(120, 985, T.ver, 22, P.ink));
+    body.push(txt(e[0] + 20, e[1] - 22, T.eye, 22, P.ink), txt(1000, 880, T.hit, 22, P.main), txt(1000, 925, T.sky, 22, P.accent), txt(120, 880, T.dT + ' ' + fmt(o, dT, 0) + ' K', 30, P.ink), txt(120, 932, T.crit + ': ' + fmt(o, ca, 2) + T.deg + (dT > 0.5 ? ' – ' + T.apart + ' ' + Math.round(1.7 / Math.tan((ca * Math.PI) / 180)) + ' ' + T.m : ''), 28, P.ink), txt(120, 985, T.ver, 22, P.ink));
     counts.dT = dT; counts.turn = nTurn; counts.crit = ca;
   } else if (clip === 'duct') {
     const dT = ductDT(s, o.dTmax || 24);
@@ -97,7 +97,7 @@ function drawFrame(opts = {}) {
     body.push(p.axes, curve([[-0.5, -0.5], [1.5, 1.5]], p.tf, P.ink, 2, k, 'stroke-opacity=".35" stroke-dasharray="10 8"'), curve(rows.map(([a, b]) => [a, b]), p.tf, P.main, 5, k));
     body.push(txt(1080, 305, T.tru + ' — ' + T.std + ' (dashed)', 22, P.ink));
     if (apps.length) { const m = back(p.tf([apps[0], htrue])); body.push(circ(m[0], m[1], 10, P.ink)); }
-    body.push(txt(1080, 940, T.al + ': ' + fmt(o, htrue, 2) + '°', 28, P.ink), txt(1080, 985, apps.length ? T.ap + ' ' + fmt(o, apps[0], 2) + '°' + (htrue < 0 && apps[0] > 0 ? ' · ' + T.sunt : '') : T.none, 26, apps.length ? P.accent : P.main), txt(1080, 1030, T.inv + ': ' + fmt(o, dT, 0) + ' K', 22, P.ink));
+    body.push(txt(1080, 940, T.al + ': ' + fmt(o, htrue, 2) + '°', 28, P.ink), txt(1080, 985, apps.length ? T.ap + ' ' + fmt(o, apps[0], 2) + '°' + (htrue < 0 && apps[0] > 0 ? ' – ' + T.sunt : '') : T.none, 26, apps.length ? P.accent : P.main), txt(1080, 1030, T.inv + ': ' + fmt(o, dT, 0) + ' K', 22, P.ink));
     counts.htrue = htrue; counts.apparent = apps.length ? apps[0] : null; counts.nstrips = strips.length;
   }
   return { svg: svgDoc(P, o, body.join('') + words(P, o, o.labels || T[clip]()), clip), counts, box: [0, 0, W, H], dur };

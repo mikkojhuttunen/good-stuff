@@ -37,10 +37,10 @@ export const captions = {
       "How does extra pump power affect the output?",
     ],
     'summary': [
-      "Start below threshold.",
-      "Follow the pump level.",
-      "Where does the slope change?",
-      "How does extra pump power affect the output?",
+      "Compare the three gain levels.",
+      "Which cavity loses light each round trip?",
+      "At threshold the gain balances the losses.",
+      "Where does the strongest output emerge?",
     ],
   } },
   fi: { keys: {
@@ -81,10 +81,10 @@ export const captions = {
       "Miten pumppaustehon lisäys vaikuttaa lähtöön?",
     ],
     'summary': [
-      "Aloita kynnyksen alapuolelta.",
-      "Seuraa pumppaustasoa.",
-      "Missä kulmakerroin muuttuu?",
-      "Miten pumppaustehon lisäys vaikuttaa lähtöön?",
+      "Vertaa kolmea vahvistustasoa.",
+      "Missä resonaattorissa valo heikkenee kierroksittain?",
+      "Kynnyksellä vahvistus korvaa häviöt.",
+      "Mistä saadaan voimakkain lähtövalo?",
     ],
   } },
 };

@@ -24,7 +24,7 @@ const TXT = {
     none: 'the sun is above the horizon: no shadow yet', note: 'single scattering plus a faint floor of multiply scattered light (5 % of the zenith light); no refraction, no clouds', hor: 'horizon', day: 'daytime sky', strip: 'sky colour opposite the sun', edgeAt: 'edge at', beltAt: 'belt at',
   },
   fi: {
-    panorama: () => ['Maan varjo ja Venuksen vyö', 'Auringonlaskun jälkeen vastakkaisella taivaalla on horisontista nouseva tumma kaista ja sen yläpuolella vaaleanpunainen kaista'],
+    panorama: () => ['Maan varjo ja Venuksen vyö', 'Auringon vastapuolella tumma varjo nousee vaaleanpunaisen vyön alla'],
     profile: () => ['Leikkaus hämärän taivaan läpi', 'Auringon vastapuolella: kirkkaus hyppää varjon reunalla, vaaleanpunainen valo huipentuu juuri sen yläpuolella'],
     height: () => ['Miksi varjon reuna nousee', 'Mitä matalammalla aurinko on, sitä korkeammalle katseen on noustava ennen kuin se jättää Maan varjon'],
     shadow: 'Maan varjo', belt: 'Venuksen vyö', azim: 'atsimuutti auringosta (°)', anti: 'auringon vastapuoli', hel: 'auringon korkeus', elev: 'korkeus (°)', logy: 'kirkkaus (log, suhteessa aurinkoon)', rb: 'punainen / sininen', edge: 'reuna', alt: 'korkeus, jossa katse jättää varjon (km)',
