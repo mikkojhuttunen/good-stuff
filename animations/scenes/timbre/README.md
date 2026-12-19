@@ -23,3 +23,10 @@ Reference: the graph style of the existing scenes (`phonon-diatomic`, `grating`)
 
 - The pitch is the first harmonic: the clip says so on the picture.
 - The idea note: `themes/physics-of-music/ideas/harmonics-and-timbre.md`. Plucked-string spectra (`pluckedModes`) are not drawn yet.
+
+## Lecture steps
+
+Use `--steps --palette bench --style plain --lang fi` or `--lang en`. The FYS-310 course diagram conventions in STYLE-GUIDE.md and the throws layout keep Kolumbus captions below the drawing. Times are model seconds from release, using the displayed phase for music.
+
+* `build` at 0.7, 2.2, 5.2, 11.2 s. Kahdeksallakin osaäänellä hyppykohdan lähellä näkyy värähtelyä.
+* `shapes` at 0.0, 0.714, 1.429, 2.143 s. Aallot siirtyvät. Miksi pylväiden korkeudet eivät muutu?

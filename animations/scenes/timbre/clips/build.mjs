@@ -4,6 +4,7 @@ import { plot } from '../../../engine/plot.mjs';
 import { trace } from '../../../engine/trace.mjs';
 import { harmonicAmps, toneAt } from '../../../engine/physics/music.mjs';
 
+export const keys = [0.7, 2.2, 5.2, 11.2];
 export const spec = { dur: 15, t0: 0.8, slow: 1 };
 export const N = 8, STEP = 1.5;
 

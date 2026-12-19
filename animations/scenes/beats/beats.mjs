@@ -8,4 +8,4 @@ import * as intervals from './clips/intervals.mjs';
 export { F1, F2, WIN } from './clips/beat.mjs';
 const clips = { beat, intervals };
 export const SPEC = Object.fromEntries(Object.entries(clips).map(([n, c]) => [n, c.spec]));
-export const { DEFAULTS, CLIPS, duration, frame } = makeScene({ uid: 'beats', clips, txt: TXT });
+export const { DEFAULTS, CLIPS, duration, frame, keyCount } = makeScene({ uid: 'beats', clips, txt: TXT });

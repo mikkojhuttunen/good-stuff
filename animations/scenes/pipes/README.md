@@ -25,3 +25,11 @@ Reference: course hatched surface for the wall; atoms-style navy dots; Kolumbus 
 
 - `open` and `closed` show displacement (antinode at an open end, node at the closed end); `pressure` shows the pressure view of the same modes.
 - Idea note: `themes/physics-of-music/ideas/resonance-in-pipes.md`.
+
+## Lecture steps
+
+Use `--steps --palette bench --style plain --lang fi` or `--lang en`. The FYS-310 course diagram conventions in STYLE-GUIDE.md and the throws layout keep Kolumbus captions below the drawing. Times are model seconds from release, using the displayed phase for music.
+
+* `open` at 0.0, 0.417, 0.83333, 1.667 s. Laske kunkin putken puolikkaat aallonpituudet.
+* `closed` at 0.0, 0.417, 0.83333, 1.667 s. Miksi toinen harmoninen osaääni puuttuu?
+* `pressure` at 0.0, 0.59524, 1.19048, 1.78571 s. Tihentymä vaihtui harventumaksi. Mikä pysyi paikallaan?

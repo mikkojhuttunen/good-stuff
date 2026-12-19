@@ -3,6 +3,7 @@ import { plot } from '../../../engine/plot.mjs';
 import { trace } from '../../../engine/trace.mjs';
 import { harmonicAmps, toneAt } from '../../../engine/physics/music.mjs';
 
+export const keys = [0.0, 0.714, 1.429, 2.143];
 export const spec = { dur: 12, t0: 0.5, slow: 1 };
 export const ROWS = ['sawtooth', 'square', 'triangle'], N = 12;
 

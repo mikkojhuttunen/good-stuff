@@ -8,4 +8,4 @@ import * as pressure from './clips/pressure.mjs';
 
 const clips = { open, closed, pressure };
 export const SPEC = Object.fromEntries(Object.entries(clips).map(([n, c]) => [n, c.spec]));
-export const { DEFAULTS, CLIPS, duration, frame } = makeScene({ uid: 'pipes', clips, txt: TXT });
+export const { DEFAULTS, CLIPS, duration, frame, keyCount } = makeScene({ uid: 'pipes', clips, txt: TXT });

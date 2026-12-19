@@ -9,3 +9,5 @@ Play it. Read the speeds at the bottom: equal, because the same height of drop g
 The bars make the bookkeeping visible: potential energy goes down, kinetic goes up, the total never changes and is the same for all three blocks. Ask what would change with friction (the lost energy becomes heat and the blocks no longer end equal) and carry on to the [rolling can](rolling-liquid.md).
 
 Original drawings in the bench style with kit lettering. No source artwork.
+
+Lecture slides in English and Finnish are drafted for ramp (`--steps`).

@@ -25,6 +25,7 @@
         "themes/*/ideas/README.md",
         "animations/**/README.md",
         "animations/DECISIONS.md",
+        "animations/AUDIT.md",
         "animations/STYLE-GUIDE.md",
         "animations/TODO.md",
         "kit/README.md",

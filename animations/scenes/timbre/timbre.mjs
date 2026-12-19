@@ -7,4 +7,4 @@ import * as shapes from './clips/shapes.mjs';
 
 const clips = { build, shapes };
 export const SPEC = Object.fromEntries(Object.entries(clips).map(([n, c]) => [n, c.spec]));
-export const { DEFAULTS, CLIPS, duration, frame } = makeScene({ uid: 'timbre', clips, txt: TXT });
+export const { DEFAULTS, CLIPS, duration, frame, keyCount } = makeScene({ uid: 'timbre', clips, txt: TXT });

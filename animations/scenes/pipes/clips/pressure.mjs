@@ -7,6 +7,7 @@ import { surface } from '../../../engine/surfaces.mjs';
 import { pipeShape, pipePressureShape, pipeFrequency } from '../../../engine/physics/music.mjs';
 import { L, C, X0, X1, TUBE_H, AMP, W1 } from './tubes.mjs';
 
+export const keys = [0.0, 0.59524, 1.19048, 1.78571];
 export const spec = { dur: 14, t0: 0.6, slow: 0.4 };
 const SEG = 60;
 
@@ -36,6 +37,6 @@ export function draw(e) {
   });
   W(X0 / 1, 245, T.compress, 28, P.main); W(X0 + 220, 245, T.rarefy, 28, P.accent);
   W(1100, 245, T.dispCurve, 28, P.accent); W(1100, 285, T.presCurve, 28, P.main);
-  W(120, 948, T.swap, 30, P.ink);
+  if (!Number.isInteger(e.o.key)) W(120, 997, T.swap, 30, P.ink);
   return {};
 }

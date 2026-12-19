@@ -22,3 +22,21 @@ Fonts and style files come from [`../kit/`](../kit/) and are never copied into s
 What to do next, and the demo round that comes first: [`TODO.md`](TODO.md).
 
 Open design questions and the options considered: [`DECISIONS.md`](DECISIONS.md).
+
+## Click-through slides
+
+Throws, ramp, timbre, beats and pipes support English and Finnish slides.
+From the repository root, use a fresh directory per scene and language.
+
+```sh
+scene=ramp
+lang=fi
+out=/tmp/lecture/$scene/$lang
+node animations/engine/export-frames.mjs animations/scenes/$scene/$scene.mjs --steps --lang "$lang" --palette bench --style plain --out "$out"
+for dir in "$out"/*-steps-plain-bench; do
+  animations/engine/render.sh "$dir" png deck
+done
+```
+
+Each PDF sits beside its frame directory. For the Beamer overlays run
+`render.sh "$dir" pdf` as well. See [the layout audit](AUDIT.md).

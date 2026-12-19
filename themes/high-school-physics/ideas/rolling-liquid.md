@@ -11,3 +11,5 @@ Use the energy bars: the energy given up by gravity ends up in the motion of the
 This is a model with a lumped pool and a drag torque, not a fluid simulation (see the scene README). Say so when presenting it.
 
 Original drawings in the bench style with kit lettering. No source artwork.
+
+Lecture slides in English and Finnish are drafted for ramp (`--steps`).

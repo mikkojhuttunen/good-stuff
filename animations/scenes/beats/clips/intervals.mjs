@@ -3,6 +3,7 @@
 import { plot } from '../../../engine/plot.mjs';
 import { JUST, centsError, cents, tuningBeat } from '../../../engine/physics/music.mjs';
 
+export const keys = [0.2, 3.2, 6.2, 11.2];
 export const spec = { dur: 16, t0: 0.8, slow: 1 };
 export const STEP = 1.0, F0 = 220;
 

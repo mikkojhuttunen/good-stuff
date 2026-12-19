@@ -9,6 +9,7 @@ import { stack, baseline, level } from '../../../engine/bars.mjs';
 import { slideAlong } from '../../../engine/physics/mechanics.mjs';
 
 export const G = 9.81, H_DROP = 0.8, W_RUN = 1.7, Q_FLAT = 0.2;
+export const keys = [0.0, 0.45, 0.81, 0.95, 1.47];
 export const spec = { dur: 12, t0: 0.8, slow: 0.3 };
 // u = x / W runs from 0 to 1, the path height is H f(u).
 export const PATHS = {

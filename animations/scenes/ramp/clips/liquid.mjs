@@ -10,6 +10,7 @@ import { stack, baseline } from '../../../engine/bars.mjs';
 import { glowDot } from '../../../engine/core.mjs';
 import { rollingCan } from '../../../engine/physics/rolling.mjs';
 
+export const keys = [0.0, 0.6, 1.1, 1.33];
 export const spec = { dur: 10, t0: 1.0, slow: 0.25 };
 // slope angle, can radius, distance rolled along the slope, drag of the thin and the thick liquid, wall and liquid masses
 export const THETA = (20 * Math.PI) / 180, R_CAN = 0.12, L_RAMP = 1.6, C_THIN = 0.002, C_THICK = 3, M_SHELL = 0.5, M_LIQUID = 1.5;

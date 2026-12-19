@@ -11,4 +11,4 @@ export { G, H_DROP, W_RUN, Q_FLAT, PATHS } from './clips/blocks.mjs';
 export { THETA, R_CAN, L_RAMP, C_THIN, C_THICK } from './clips/liquid.mjs';
 const clips = { blocks, liquid };
 export const SPEC = Object.fromEntries(Object.entries(clips).map(([n, c]) => [n, c.spec]));
-export const { DEFAULTS, CLIPS, duration, frame } = makeScene({ uid: 'ramp', clips, txt: TXT });
+export const { DEFAULTS, CLIPS, duration, frame, keyCount } = makeScene({ uid: 'ramp', clips, txt: TXT });

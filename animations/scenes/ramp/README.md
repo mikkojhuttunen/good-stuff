@@ -38,3 +38,10 @@ Built from clip modules with `engine/scene-kit.mjs`: `ramp.mjs` (the scene), `te
 * Can: a ring with a half-full pool; thin liquid in the optics figures' lens colours (light blue fill, darker edge), thick liquid in the palette's orange. Tick marks on the wall show the turning.
 * Graph and axes: `engine/plot.mjs`; bars: `engine/bars.mjs` on the same grey axis look. Text: Kolumbus; a PDF frame checked with `pdffonts` lists only Kolumbus.
 * Sources: Course-materials `FYS-310_SSP_booklet/Tikz_preamble/KOF_tikz_styles.tex` and `Custom_tikz_style2.tex`; FYS-240 optics figure colours.
+
+## Lecture steps
+
+Use `--steps --palette bench --style plain --lang fi` or `--lang en`. The FYS-310 course diagram conventions in STYLE-GUIDE.md and the throws layout keep Kolumbus captions below the drawing. Times are model seconds from release, using the displayed phase for music.
+
+* `blocks` at 0.0, 0.45, 0.81, 0.95, 1.47 s. Loppunopeus on sama, matka-ajat eri suuria.
+* `liquid` at 0.0, 0.6, 1.1, 1.33 s. Mihin vapautunut potentiaalienergia siirtyi?

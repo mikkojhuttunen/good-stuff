@@ -9,7 +9,7 @@ Each video opens with a comparison. Pause before the outcome, ask the question, 
 | 3 | [Throw sideways](throws.md) | Which lands first? Release one ball and launch another horizontally from the same height without air resistance. | drafted (`throws`, clip `sideways`) |
 | 4 | [Launch at an angle](throws.md) | Can two angles give the same range? Overlay complementary launches on level ground in vacuum. | drafted (`throws`, clips `angle` and `maxrange`) |
 | 5 | Forces and motion | What happens when the push ends? Compare a frictionless track with a rough one. | seed |
-| 6 | [Energy on a ramp](ramp.md) | Does path shape change the final speed? Slide identical blocks through the same vertical drop without friction. | drafted (`ramp`, clip `blocks`) |
+| 6 | [Energy on a ramp](ramp.md) | Does path shape change the final speed? Slide identical blocks through the same vertical drop without friction. | drafted (`ramp`, clip `blocks`) · EN/FI slides (ramp) |
 | 7 | Charge and distance | What happens when separation doubles? Compare equal and opposite force arrows as charges move apart and change sign. | seed |
 | 8 | Electric fields | Where does the field vanish? Add the field vectors of two equal positive charges at a movable probe. | seed |
 | 9 | Current in a circuit | Is charge used up in a lamp? Count crossings on both sides in steady state. | seed |
@@ -22,4 +22,4 @@ Each video opens with a comparison. Pause before the outcome, ask the question, 
 | 16 | [How fast do water waves travel?](wave-speed.md) | Change wavelength at fixed depth, then test the long-wave approximation at three depths. | drafted (`water-waves`) |
 | 17 | [What does a water wave carry?](water-waves.md) | Will a cork keep up with a crest? Compare its path with submerged tracers and measure drift over several periods. | drafted (`water-waves`, `orbits`, `ellipses`, `drift`) |
 | 18 | [A tsunami from seabed to shore](tsunami.md) | Why does a long wave slow down and grow taller near shore? Compare depth and speed, then track excess water as the beach floods and drains. | drafted (`water-waves`, offshore and beach) |
-| 19 | [A rolling can with a liquid inside](rolling-liquid.md) | Does the liquid matter? Roll two identical cans down one slope, one with a thin liquid and one with a thick one, and follow speed and energy. | drafted (`ramp`, clip `liquid`) |
+| 19 | [A rolling can with a liquid inside](rolling-liquid.md) | Does the liquid matter? Roll two identical cans down one slope, one with a thin liquid and one with a thick one, and follow speed and energy. | drafted (`ramp`, clip `liquid`) · EN/FI slides (ramp) |

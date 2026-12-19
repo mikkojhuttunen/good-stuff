@@ -21,3 +21,10 @@ Reference: the graph style of the existing scenes (grey L-axes, Kolumbus text, `
 
 - Idea note: `themes/physics-of-music/ideas/tuning-and-beats.md`.
 - Pure ratios are five-limit just intonation; the choice of one tuning is written into `JUST` in `music.mjs`.
+
+## Lecture steps
+
+Use `--steps --palette bench --style plain --lang fi` or `--lang en`. The FYS-310 course diagram conventions in STYLE-GUIDE.md and the throws layout keep Kolumbus captions below the drawing. Times are model seconds from release, using the displayed phase for music.
+
+* `beat` at 0.1, 0.5, 1.0, 4.0 s. Kuinka monta huojuntajaksoa mahtuu neljään sekuntiin?
+* `intervals` at 0.2, 3.2, 6.2, 11.2 s. Oktaavi kaksinkertaistaa taajuuden kummassakin virityksessä.
