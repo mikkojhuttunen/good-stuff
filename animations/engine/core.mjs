@@ -108,3 +108,9 @@ export function loopLength(period, minSeconds = 2, minCycles = 2) {
 }
 
 export const BASE = { t: 0, style: 'glow', palette: 'nightlab', font: 'Kolumbus', text: true, lang: 'en', labels: null, transparent: false, width: 1920, height: 1080, uid: 'a' };
+
+export function anchoredLabel(P, o, x, y, s, size, color, anchor = 'start', op = 1) {
+  if (!o.text || !s) return '';
+  return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-family="' + fontFamily(o) + '" font-size="' + r1(size * o.width / 1920) +
+    '" font-weight="700" fill="' + (color || P.accent) + '"' + (op < 1 ? ' fill-opacity="' + r1(op) + '"' : '') + '>' + esc(s) + '</text>';
+}

@@ -51,7 +51,7 @@ const TXT = {
 };
 export const CLIPS = { drop: { clip: 'drop', k: 1 }, drop2: { clip: 'drop', k: 2 }, bow: { clip: 'bow' }, sun: { clip: 'sun' }, airy: { clip: 'airy' }, colors: { clip: 'colors' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'drop'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
 // wavelength (nm) -> hex colour (the usual piecewise spectrum approximation)
 export function spectrumHex(nm) {

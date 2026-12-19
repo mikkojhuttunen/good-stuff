@@ -31,7 +31,7 @@ const TXT = {
 };
 export const CLIPS = { panorama: { clip: 'panorama' }, profile: { clip: 'profile' }, height: { clip: 'height' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'panorama'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const sunH = (s) => -2.5 + 4.5 * Math.cos(2 * Math.PI * s);
 
 // the antisolar sky at (e, phi) with the floor of multiply scattered light; returns { spec, single } (single: without the floor)

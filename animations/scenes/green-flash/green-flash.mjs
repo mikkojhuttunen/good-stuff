@@ -34,7 +34,7 @@ const TXT = {
 };
 export const CLIPS = { refraction: { clip: 'refraction' }, dispersion: { clip: 'dispersion' }, timeline: { clip: 'timeline' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'refraction'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
 // light of the visible parts: colour of a strip covered by the wavelengths in `mask`, brightness (a boosted fraction of the full disc's) in the hue
 export function rimColour(weights, mask, Yfull) {

@@ -1,3 +1,4 @@
+import { arrow as drawArrow } from '../../engine/arrows.mjs';
 // ewald: 3D X-ray diffraction of cubic crystals, bench look. Three clips.
 //   rotation          Rotating-crystal method with the Ewald construction, in a plane. Left (real space, lab frame): a square-lattice crystal rotates in an X-ray beam
 //                     from the left; scattered rays appear when a reflection is allowed. Right (reciprocal space): the reciprocal lattice rotates, the Ewald circle
@@ -50,15 +51,12 @@ const ATOMS = {   // sites in the cell [x, y, z, 'A' | 'B']
   fcc: [...[0, 1].flatMap((x) => [0, 1].flatMap((y) => [0, 1].map((z) => [x, y, z, 'A']))), [0.5, 0.5, 0, 'A'], [0.5, 0.5, 1, 'A'], [0.5, 0, 0.5, 'A'], [0.5, 1, 0.5, 'A'], [0, 0.5, 0.5, 'A'], [1, 0.5, 0.5, 'A']],
 };
 ATOMS.nacl = [...ATOMS.fcc, ...[0, 1].flatMap((a) => [0, 1].flatMap((b) => [[0.5, a, b, 'B'], [a, 0.5, b, 'B'], [a, b, 0.5, 'B']])), [0.5, 0.5, 0.5, 'B']];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
-const arrow = (x1, y1, x2, y2, color, w, k, op = 1) => {
-  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return '';
-  const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(16 * k, L * 0.5), hw = 7 * k;
-  return '<path d="M' + r1(x1) + ' ' + r1(y1) + ' L' + r1(x2 - ux * hl * 0.6) + ' ' + r1(y2 - uy * hl * 0.6) + '" stroke="' + color + '" stroke-opacity="' + op + '" stroke-width="' + r1(w * k) + '" stroke-linecap="round" fill="none"/>' +
-    '<path d="M' + r1(x2) + ' ' + r1(y2) + ' L' + r1(x2 - ux * hl - uy * hw) + ' ' + r1(y2 - uy * hl + ux * hw) + ' L' + r1(x2 - ux * hl + uy * hw) + ' ' + r1(y2 - uy * hl - ux * hw) + ' Z" fill="' + color + '" fill-opacity="' + op + '"/>';
-};
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
+
 
 export function frame(opts = {}) {
+  const arrow = (x1, y1, x2, y2, color, width, k, op = 1) =>
+    drawArrow(o, P, x1, y1, x2, y2, { color, width, k, op, size: 16 });
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const dur = DURS[o.clip] || 18, t = ((o.t % dur) + dur) % dur;
   body.push(ballDefs([ATOM_RED, ATOM_BLUE]));

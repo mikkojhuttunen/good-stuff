@@ -39,7 +39,7 @@ const TXT = {
 };
 export const CLIPS = { prism: { clip: 'prism' }, halo: { clip: 'halo' }, sundogs: { clip: 'sundogs' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'prism'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
 // ---- random crystal samples (cached) ----
 const CACHE = {};

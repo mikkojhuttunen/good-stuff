@@ -39,7 +39,7 @@ const TXT = {
 };
 export const CLIPS = { fresnel: { clip: 'fresnel' }, degree: { clip: 'degree' }, polariser: { clip: 'polariser' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'fresnel'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 // Mie intensities of the two polarisations at the bow angle theta, smoothed over the sun disc; returns arrays of [theta, i1, i2]
 export function bowPolarisation(aUm, lo, hi, step, discDeg = 0) {
   const co = mieCoefficients(NG, 2 * Math.PI * aUm / WLG), th = [], i1 = [], i2 = [];

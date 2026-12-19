@@ -33,7 +33,7 @@ const TXT = {
 };
 export const CLIPS = { 'solar-wind': { clip: 'solar-wind' }, spiral: { clip: 'spiral' }, oval: { clip: 'oval' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'solar-wind'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const sq = (x) => x * x, D2R = Math.PI / 180, TAU = 2 * Math.PI, sm = (x) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c); };
 export const windSpeed = (t) => 600 + 200 * Math.sin((TAU * t) / DURS['solar-wind'] - Math.PI / 2 + 0.8);   // km/s, gusts between 400 and 800
 

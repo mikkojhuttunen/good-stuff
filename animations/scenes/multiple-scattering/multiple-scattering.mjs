@@ -40,7 +40,7 @@ const TXT = {
 };
 export const CLIPS = { orders: { clip: 'orders' }, plane: { clip: 'plane' }, sky: { clip: 'sky' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'orders'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
 // linear interpolation of the tabulated runs (sorted by `key`) at `v`: returns { plane, disc } with the numbers blended
 export function blend(runs, key, v) {

@@ -33,7 +33,7 @@ const TXT = {
 export const CLIPS = { sky: { clip: 'sky' }, parallel: { clip: 'parallel' }, phase: { clip: 'phase' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'sky'];
 export const sunElevation = (s) => 13 + 8 * Math.cos(TAU * s);
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
 export function frame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};

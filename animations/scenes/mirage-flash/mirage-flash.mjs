@@ -32,7 +32,7 @@ const TXT = {
 };
 export const CLIPS = { setting: { clip: 'setting' }, map: { clip: 'map' }, size: { clip: 'size' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'setting'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 // the Sun's centre altitude (degrees): -0.83 -> -1.33 -> -0.83 (a time-lapse of the last minutes of the setting Sun)
 export const centreAlt = (s) => -1.075 + 0.25 * Math.cos(TAU * s);
 export const swing = (s, max) => (max / 2) * (1 - Math.cos(TAU * s));

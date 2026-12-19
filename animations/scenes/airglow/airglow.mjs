@@ -34,7 +34,7 @@ const TXT = {
 };
 export const CLIPS = { layers: { clip: 'layers' }, vanrhijn: { clip: 'vanrhijn' }, spectrum: { clip: 'spectrum' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'layers'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const sm = (a, b, x) => { const c = Math.max(0, Math.min(1, (x - a) / (b - a))); return c * c * (3 - 2 * c); };
 export const elevation = (s) => 48 - 42 * Math.cos(TAU * s);          // 6 -> 90 -> 6 degrees
 export const sweepHeight = (s) => 75 + 190 * (0.5 - 0.5 * Math.cos(TAU * s));

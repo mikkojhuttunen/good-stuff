@@ -1,3 +1,4 @@
+import { arrow as drawArrow } from '../../engine/arrows.mjs';
 // xray-diffraction: X-ray diffraction from a crystal, three clips, bench look.
 //   bragg   Real space. Rays reflect from planes of atoms (spacing d = 2 wavelengths); the glancing angle sweeps from 5 to 60 degrees. The path difference
 //           of two neighbouring planes is 2 d sin(theta) (orange). The graph shows the intensity from N = 8 planes: sharp peaks where 2 d sin(theta) = n lambda.
@@ -37,15 +38,12 @@ const TXT = {
 };
 export const CLIPS = { bragg: { clip: 'bragg' }, weight: { clip: 'weight' }, move: { clip: 'move' } };
 export const duration = () => DUR;
-const arrow = (x1, y1, x2, y2, color, w, k, op = 1) => {
-  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return '';
-  const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(14 * k, L * 0.5), hw = 6 * k;
-  return '<path d="M' + r1(x1) + ' ' + r1(y1) + ' L' + r1(x2 - ux * hl * 0.6) + ' ' + r1(y2 - uy * hl * 0.6) + '" stroke="' + color + '" stroke-opacity="' + op + '" stroke-width="' + r1(w * k) + '" stroke-linecap="round" fill="none"/>' +
-    '<path d="M' + r1(x2) + ' ' + r1(y2) + ' L' + r1(x2 - ux * hl - uy * hw) + ' ' + r1(y2 - uy * hl + ux * hw) + ' L' + r1(x2 - ux * hl + uy * hw) + ' ' + r1(y2 - uy * hl - ux * hw) + ' Z" fill="' + color + '" fill-opacity="' + op + '"/>';
-};
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
 export function frame(opts = {}) {
+  const arrow = (x1, y1, x2, y2, color, width, k, op = 1) =>
+    drawArrow(o, P, x1, y1, x2, y2, { color, width, k, op, size: 16 });
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};
   const t = ((o.t % DUR) + DUR) % DUR, ph = 2 * Math.PI * (t / DUR);
   body.push(ballDefs([ATOM_RED, ATOM_BLUE]));

@@ -36,7 +36,7 @@ const TXT = {
 };
 export const CLIPS = { geometry: { clip: 'geometry' }, limb: { clip: 'limb' }, moon: { clip: 'moon' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'geometry'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 export const phase = (rho) => { const m = umbralMagnitude(rho), pen = penumbraRadius() + R_MOON; return rho >= pen ? 0 : m <= 0 ? 1 : m < 1 ? 2 : 3; };
 // albedo of the Moon's face (1 = bright): a few dark maria as soft blobs, and Tycho bright
 const MARIA = [[-0.25, -0.45, 0.28, 0.45], [0.18, -0.38, 0.2, 0.45], [0.38, -0.05, 0.22, 0.5], [0.7, -0.25, 0.1, 0.5], [-0.65, -0.05, 0.35, 0.4], [-0.2, 0.45, 0.2, 0.35], [-0.25, 0.75, 0.05, -0.4]];

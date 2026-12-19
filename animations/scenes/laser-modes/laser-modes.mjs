@@ -28,7 +28,7 @@
 // - Modes are drawn in separate rows for clarity; they occupy the same space.
 // - No gain diffusion (it washes the holes out), no inhomogeneous broadening, one transverse mode,
 //   interference between different modes in the gain averaged out (fast beating).
-import { fontFamily, BASE, r1, clamp01, seg, lerp, eio, rng, palette, style, glowPath, glowDot, words, svgDoc, poly, esc } from '../../engine/core.mjs';
+import { anchoredLabel as txt, BASE, r1, clamp01, seg, lerp, eio, rng, palette, style, glowPath, glowDot, words, svgDoc, poly } from '../../engine/core.mjs';
 
 export const DEFAULTS = {
   ...BASE, clip: 'standing-vs-travelling',
@@ -82,11 +82,7 @@ export function duration(o) {
 
 // ---------- helpers ----------
 const TAU = 2 * Math.PI;
-function txt(P, o, x, y, s, size, color, anchor = 'start', op = 1) {
-  if (!o.text || !s) return '';
-  return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-family="' + fontFamily(o) + '" font-size="' + r1(size * o.width / 1920) +
-    '" font-weight="700" fill="' + (color || P.accent) + '"' + (op < 1 ? ' fill-opacity="' + r1(op) + '"' : '') + '>' + esc(s) + '</text>';
-}
+
 const line = (P, x1, y1, x2, y2, col, w, op = 1, dash) => '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + col + '" stroke-width="' + r1(w) + '"' + (op < 1 ? ' stroke-opacity="' + r1(op) + '"' : '') + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
 function mirrorV(P, x, yc, h, k, out = false, bulge = 1) {
   return '<path d="M' + r1(x) + ' ' + r1(yc - h) + 'Q' + r1(x - bulge * 30 * k) + ' ' + r1(yc) + ' ' + r1(x) + ' ' + r1(yc + h) + '" fill="none" stroke="' + P.ink + '" stroke-opacity="' + (out ? '.55' : '1') + '" stroke-width="' + r1((out ? 7 : 11) * k) + '" stroke-linecap="round"/>';

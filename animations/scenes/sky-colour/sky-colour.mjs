@@ -36,7 +36,7 @@ const TXT = {
 };
 export const CLIPS = { lambda: { clip: 'lambda' }, sunset: { clip: 'sunset' }, twilight: { clip: 'twilight' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'lambda'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const SUNN = SUN0.map((v) => v / SUN0[LAMBDAS.indexOf(540)] ), lamIdx = (nm) => LAMBDAS.indexOf(nm);
 // sun elevation with phase names
 export const phaseOf = (h) => (h > 6 ? 'day' : h > 0 ? 'gold' : h > -6 ? 'civil' : h > -12 ? 'naut' : 'below');

@@ -49,7 +49,7 @@ const TXT = {
 };
 export const CLIPS = { levels: { clip: 'levels' }, altitude: { clip: 'altitude' }, quenching: { clip: 'quenching' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'levels'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const sm = (x) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c); }, TAU = 2 * Math.PI;
 export const electronEnergy = (s) => 10 ** (1 - 1.8 * (1 - Math.cos(TAU * s)) / 2);   // keV, 10 -> 0.16 -> 10
 

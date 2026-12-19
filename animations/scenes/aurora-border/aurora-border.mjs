@@ -36,7 +36,7 @@ const TXT = {
 export const CLIPS = { bands: { clip: 'bands' }, border: { clip: 'border' }, survival: { clip: 'survival' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'bands'];
 export const electronEnergy = (s) => 3 * 4 ** ((1 - Math.cos(TAU * s)) / 2);   // keV: 3 -> 12 -> 3
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const NM_RGB = (nm) => (nm <= 700 ? wavelengthColour(nm) : '#7A1F1F');
 
 export function frame(opts = {}) {

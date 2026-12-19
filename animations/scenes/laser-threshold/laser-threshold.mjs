@@ -34,7 +34,7 @@
 //   standing wave of ~10^15 photons. One mode; no transverse modes, hole burning, thermal effects.
 // - Gain recovers with tau_g = 0.5 Trt (real solid-state media: ~10^5 round trips), which damps
 //   the relaxation oscillations quickly.
-import { fontFamily, BASE, r1, clamp01, seg, lerp, eio, eo, rng, palette, style, glowPath, glowDot, words, svgDoc, poly, esc } from '../../engine/core.mjs';
+import { anchoredLabel as txt, BASE, r1, clamp01, seg, lerp, eio, eo, rng, palette, style, glowPath, glowDot, words, svgDoc, poly } from '../../engine/core.mjs';
 
 export const DEFAULTS = {
   ...BASE, clip: 'cavity', mode: 'pulse',
@@ -189,11 +189,7 @@ export class PhotonSim {
 }
 
 // ---------- drawing ----------
-function txt(P, o, x, y, s, size, color, anchor = 'start', op = 1) {
-  if (!o.text || !s) return '';
-  return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-family="' + fontFamily(o) + '" font-size="' + r1(size * o.width / 1920) +
-    '" font-weight="700" fill="' + (color || P.accent) + '"' + (op < 1 ? ' fill-opacity="' + r1(op) + '"' : '') + '>' + esc(s) + '</text>';
-}
+
 function mirrors(P, G) {
   const mh = 130 * G.s, k = G.s, b = 16 * k;
   return '<path d="M' + r1(G.xL) + ' ' + r1(G.yc - mh) + 'Q' + r1(G.xL - 2 * b) + ' ' + r1(G.yc) + ' ' + r1(G.xL) + ' ' + r1(G.yc + mh) + '" fill="none" stroke="' + P.ink + '" stroke-width="' + r1(11 * k) + '" stroke-linecap="round"/>' +

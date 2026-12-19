@@ -35,7 +35,7 @@ const TXT = {
 };
 export const CLIPS = { geometry: { clip: 'geometry' }, contacts: { clip: 'contacts' }, path: { clip: 'path' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'geometry'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const sm = (a, b, x) => { const c = Math.max(0, Math.min(1, (x - a) / (b - a))); return c * c * (3 - 2 * c); };
 // separation of the centres (solar radii) at the stretched time x = cos(2 pi s): runs -(1 + m) -> +(1 + m) -> -(1 + m)
 export const separation = (s, m) => { const c = Math.cos(TAU * s), a = (1 + m) * Math.sign(c) * Math.abs(c) ** 3; return -a; };

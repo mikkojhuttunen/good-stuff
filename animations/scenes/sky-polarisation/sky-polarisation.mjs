@@ -36,7 +36,7 @@ const TXT = {
 };
 export const CLIPS = { rayleigh: { clip: 'rayleigh' }, sky: { clip: 'sky' }, filter: { clip: 'filter' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'rayleigh'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 
 export function frame(opts = {}) {
   const o = { ...DEFAULTS, ...opts }, P = palette(o.palette), k = o.width / 1920, W = o.width, H = o.height, T = TXT[o.lang] || TXT.en, body = [], counts = {};

@@ -33,7 +33,7 @@ const TXT = {
 };
 export const CLIPS = { road: { clip: 'road' }, duct: { clip: 'duct' }, sunl: { clip: 'sunl' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'road'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 // the critical angle of a road mirage: the ray that just touches the road: n(0) = n(h0) cos(alpha)
 export const criticalAngle = (dT, h0 = 1.7) => (Math.acos(Math.min(1, nOf(0, dT, 'road') / nOf(h0, dT, 'road'))) * 180) / Math.PI;
 export const roadDT = (s, max = 40) => (max / 2) * (1 - Math.cos(TAU * s));

@@ -36,7 +36,7 @@ const TXT = {
 };
 export const CLIPS = { compare: { clip: 'compare' }, colors: { clip: 'colors' }, phase: { clip: 'phase' } };
 export const duration = (o = {}) => DURS[(o && o.clip) || 'compare'];
-const fmt = (o, x, n = 1) => (o.lang === 'fi' ? x.toFixed(n).replace('.', ',') : x.toFixed(n));
+import { fmtNum as fmt } from '../../engine/scene-kit.mjs';
 const xOf = (aUm, wlUm) => 2 * Math.PI * aUm / wlUm;
 // Mie intensity at the bow angle theta (degrees from the antisolar point), for a coefficient set
 const atBow = (co, th) => intensity(co, 180 - th);
