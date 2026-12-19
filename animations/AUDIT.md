@@ -97,5 +97,5 @@ not every transition. No private look modules were present.
   font directory, including the regular face for missing bold glyphs.
 * The last Finnish sideways landing readout ran past the right edge.
   Moving the readouts left keeps the landing time in view. The Finnish
-  mirage note is shorter. The sky polarisation filter angle now sits
+  mirage note is shorter. The sky polarisation filter angle uses α and sits
   clear of the vertical axis label and the band legend below the axis.

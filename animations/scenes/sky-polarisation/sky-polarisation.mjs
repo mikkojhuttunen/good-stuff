@@ -111,7 +111,7 @@ function drawFrame(opts = {}) {
     const sp = img(90 - h, 0); body.push('<circle cx="' + r1(sp[0]) + '" cy="' + r1(sp[1]) + '" r="' + r1(14 * k) + '" fill="' + P.extra + '"/><circle cx="' + r1(C[0]) + '" cy="' + r1(C[1]) + '" r="' + r1(90 * S) + '" fill="none" stroke="' + P.ink + '" stroke-opacity=".5" stroke-width="' + r1(3 * k) + '"/>');
     const fx = 1010 * k, fy = 300 * k, fr = 36 * k, ax = Math.cos(alpha * D2R), ay = -Math.sin(alpha * D2R);
     body.push('<circle cx="' + r1(fx) + '" cy="' + r1(fy) + '" r="' + r1(fr) + '" fill="none" stroke="' + P.ink + '" stroke-width="' + r1(3 * k) + '"/><path d="M' + r1(fx - ax * fr) + ' ' + r1(fy - ay * fr) + ' L' + r1(fx + ax * fr) + ' ' + r1(fy + ay * fr) + '" stroke="' + P.ink + '" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/>');
-    body.push(txt(845, 380, T.alpha + ' = ' + fmt(o, alpha, 0) + '°', 30, P.ink));
+    body.push(txt(950, 380, 'α = ' + fmt(o, alpha, 0) + '°', 30, P.ink));
     // right: two sky points against the filter angle
     const A = [90 - h + 0, 0], pts = [[T.ptA, 60, 90, col[1]], [T.ptB, 90 - h - 20 > 0 ? 90 - h - 20 : 20, 0, col[0]]];   // A: choose a point 90 degrees from the sun; B: 20 degrees from the sun
     const pa = (() => { let best = null; for (let z = 5; z <= 85; z += 1) for (let ph = 0; ph < 360; ph += 2) { const g = scatterAngle(viewDir(z, ph), sun); if (!best || Math.abs(g - 90) < Math.abs(best.g - 90) - 1e-9 || (Math.abs(Math.abs(g - 90) - Math.abs(best.g - 90)) < 1e-9 && Math.abs(ph - 90) < Math.abs(best.ph - 90))) best = { z, ph, g }; } return best; })();
