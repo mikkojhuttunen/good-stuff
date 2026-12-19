@@ -64,3 +64,11 @@ test('wrapCaption breaks at spaces and keeps every word', async () => {
   const lines = wrapCaption(s); assert.ok(lines.length >= 1 && lines.every((l) => l.length <= 78)); assert.equal(lines.join(' '), s);
   assert.deepEqual(wrapCaption('short'), ['short']);
 });
+
+test('export playback rate changes the clock note without moving the model or the slides', () => {
+  const opts = { clip: 'blocks', t: 2 };
+  const slow = ramp.frame({ ...opts, playbackRate: 0.5 });
+  assert.deepEqual(slow.counts, ramp.frame(opts).counts);
+  assert.match(slow.svg, /0\.15 × real time/);
+  assert.equal(ramp.frame({ ...opts, key: 1, playbackRate: 0.5 }).svg, ramp.frame({ ...opts, key: 1 }).svg);
+});

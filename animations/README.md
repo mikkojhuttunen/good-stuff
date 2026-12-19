@@ -46,3 +46,10 @@ done
 
 Each PDF sits beside its frame directory. For the Beamer overlays run
 `render.sh "$dir" pdf` as well. See [the layout audit](AUDIT.md).
+
+For slower video exports add `--speed 0.5` to double the duration at the
+same frame rate. Values above zero through 1 are supported. The default
+keeps the original timing and the 650 px/s guideline. This applies to
+the entire video timeline, including holds and fades. Steps ignore it.
+Use a fresh output directory for each speed. The existing scene parameter
+`--set speed=...` still controls the light front in optical scenes.

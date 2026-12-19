@@ -181,7 +181,7 @@ function drawFrame(opts = {}) {
     if (o.len < 1 && o.stopMark) body.push(stopSvg(P, x0 + len, y, k));
     const hz = Math.round(o.f1 * n / o.len);
     Object.assign(counts, { strings: 1, nodes: n - 1, harmonic: n, hz });
-    words = o.labels || T.mode({ n, hz, f1: o.f1, slow: o.slow });
+    words = o.labels || T.mode({ n, hz, f1: o.f1, slow: o.slow / (o.playbackRate ?? 1) });
   } else if (o.clip === 'shorten') {
     // old length rings and dies away, a stop slides, the shorter string rings at the new frequency
     const t1 = 0.6, t2 = 1.7, t3 = 3.0;

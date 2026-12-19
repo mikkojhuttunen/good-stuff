@@ -37,7 +37,12 @@ export function makeScene({ uid, clips, txt, defaults = {} }) {
     const e = { o: { ...o, clip: o.clip in clips ? o.clip : first }, P, st, k, T, t, s, fmt: (x, n) => fmtNum(o, x, n), clamp, dark, add: (...a) => inner.push(...a), W: (x, y, str, size, color) => inner.push(label(P, o, x * k, y * k, str, size, color)) };
     const counts = c.draw({ ...e, params: c.params || {} });
     if (key !== null) { const cap = (T.keys && T.keys[e.o.clip] || [])[key]; if (cap) wrapCaption(cap).forEach((ln, i) => e.W(120, 1018 + i * 38, ln, 34, P.ink)); }   // below the ground line, up to two lines
-    else e.W(120, 1040, T.slow(e.fmt(S.slow, Math.abs(S.slow * 10 - Math.round(S.slow * 10)) < 1e-9 ? 1 : 2)), 28, P.ink);
+    else {
+      const rate = S.slow * (o.playbackRate ?? 1);
+      const digits = o.playbackRate && o.playbackRate !== 1 ? Math.max(1, 2 - Math.floor(Math.log10(rate))) :
+        (Math.abs(rate * 10 - Math.round(rate * 10)) < 1e-9 ? 1 : 2);
+      e.W(120, 1040, T.slow(e.fmt(rate, digits).replace(/([.,]\d*?[1-9])0+$/, '$1')), 28, P.ink);
+    }
     // Hide only the reset: the picture fades out and in at the loop point, the title stays.
     const body = ['<g opacity="' + (key !== null ? 1 : r1(clamp01(Math.min((t - 0.1) * 2, (S.dur - 0.1 - t) * 2)))) + '">', ...inner, '</g>', words(P, o, o.labels || T.titles[e.o.clip])];
     return { svg: svgDoc(P, o, body.join(''), e.o.clip), counts, box: [0, 0, o.width, o.height], dur: S.dur };

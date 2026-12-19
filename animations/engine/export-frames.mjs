@@ -1,6 +1,6 @@
 // Export SVG frames of a topic's clips (+ frames.json, + clips.tex for beamer).
 //   node export-frames.mjs <topic.mjs> [--clips a,b] [--style glow] [--palette nightlab] [--text 0|1] [--font Kolumbus]
-//        [--transparent 0|1] [--lang en|fi] [--fps 25] [--w 1920 --h 1080] [--out frames] [--set key=value,...] [--look module.mjs] [--steps]
+//        [--transparent 0|1] [--lang en|fi] [--fps 25] [--speed 1] [--w 1920 --h 1080] [--out frames] [--set key=value,...] [--look module.mjs] [--steps]
 // Then: render.sh frames/<dir> pdf png webm mp4
 import { mkdirSync, writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -15,15 +15,18 @@ if (lookArg > 0) {
 }
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const clips = arg('clips', Object.keys(M.CLIPS).join(',')).split(',');
-const fps = +arg('fps', 25), style = arg('style', 'glow'), palette = arg('palette', 'nightlab');
+const slides = process.argv.includes('--steps');
+const fps = +arg('fps', 25), style = arg('style', slides ? 'plain' : 'glow'), palette = arg('palette', slides ? 'bench' : 'nightlab');
+// Keep playback separate from optical front speed (the existing --set speed).
+const speed = +arg('speed', 1);
+if (!(speed > 0 && speed <= 1)) throw new RangeError('--speed must be greater than 0 and at most 1');
 const text = arg('text', '1') !== '0', transparent = arg('transparent', '0') !== '0', lang = arg('lang', 'en'), font = arg('font', 'Kolumbus');
 const width = +arg('w', 1920), height = +arg('h', 1080), out = arg('out', 'frames');
 const set = Object.fromEntries(arg('set', '').split(',').filter(Boolean).map((kv) => { const [k, v] = kv.split('='); return [k, isNaN(+v) ? v : +v]; }));
-const steps = process.argv.includes('--steps');   // keyframe slides: one frame per key moment of a clip (clip.keys), with its caption, plus a beamer file
-if (steps && !M.keyCount) { console.error('this scene has no key moments (keyCount missing)'); process.exit(1); }
+if (slides && !M.keyCount) { console.error('this scene has no key moments (keyCount missing)'); process.exit(1); }
 for (const name of clips) {
   const c = M.CLIPS[name];
-  if (steps) {
+  if (slides) {
     const n = M.keyCount(name); if (!n) { console.error(name, ': no key moments, skipped'); continue; }
     const o = { ...c, ...set, style, palette, text, transparent, lang, font, width, height, uid: name.replace(/[^a-z0-9]/gi, '') };
     const dir = out + '/' + [name, 'steps', style, palette].join('-') + (text ? '' : '-notext') + (transparent ? '-alpha' : '');
@@ -35,15 +38,16 @@ for (const name of clips) {
     continue;
   } if (!c) { console.error('unknown clip', name); continue; }
   const o = { ...c, ...set, style, palette, text, transparent, lang, font, width, height, uid: name.replace(/[^a-z0-9]/gi, '') };
-  const dur = M.duration(o), count = Math.max(1, Math.round(dur * fps));
+  const timeline = M.duration(o), dur = timeline / speed, count = Math.max(1, Math.round(dur * fps));
+  if (!Number.isSafeInteger(count)) throw new RangeError('Invalid frame count');
   const dir = out + '/' + [name, style, palette].join('-') + (text ? '' : '-notext') + (transparent ? '-alpha' : '');
   mkdirSync(dir, { recursive: true });
   for (let i = 0; i < count; i++) {
-    const { svg } = M.frame({ ...o, t: i * dur / count });          // t in [0, dur): loops close exactly
+    const { svg } = M.frame({ ...o, playbackRate: speed, t: i * timeline / count });          // t in [0, timeline): loops close exactly
     if (/NaN|undefined|Infinity/.test(svg.replace(/href="data:[^"]*"/g, ''))) throw new Error(name + ': bad number in frame ' + i);
     writeFileSync(dir + '/f_' + String(i).padStart(4, '0') + '.svg', svg);
   }
-  writeFileSync(dir + '/frames.json', JSON.stringify({ clip: name, fps, count, duration: dur, style, palette, text, transparent, lang, font, set }, null, 1));
+  writeFileSync(dir + '/frames.json', JSON.stringify({ clip: name, fps, count, duration: dur, speed, style, palette, text, transparent, lang, font, set }, null, 1));
   console.log(dir, count, 'frames,', dur.toFixed(2), 's');
 }
 const lines = ['% written by export-frames.mjs; needs \\usepackage{animate}', '\\providecommand{\\animclippath}{frames/}',
