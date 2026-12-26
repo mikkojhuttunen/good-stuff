@@ -27,7 +27,7 @@ animations/
   scenes/laser-modes/  modes, hole burning, mode locking
   engine/              core.mjs, export-frames, build-player, line styles, render.sh
   engine/physics/      waves, ode, kinematics, mechanics, fourier, optics/ (tracer 1D-3D, parts, Gaussian beams); pure, tested; more planned in its README
-  instructables/       making-an-animation, slides-and-obs, 3d-models-from-photos
+  instructables/       making-an-animation, slides-and-obs, 3d-models-from-photos, tikz-figures (public geometry/private finishing), with standalone TikZ preview
   catalog/             records of published renders (spec hash, versions, URL)
 .github/               CI that runs the checks; pull request checklist
 FYS_1400_Optics.pdf    2021 upload, rights unrecorded (awaiting owner decision)
