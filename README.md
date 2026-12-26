@@ -42,6 +42,11 @@ Habits that keep the look consistent:
 - Before drawing something new, look at a rendered frame of the closest existing scene, and compare yours to it afterwards.
 - When you add a new look, record it in [`animations/README.md`](animations/README.md) so it can be found and reused.
 
+
+### TikZ pictures: public geometry, private finishing
+
+For reusable TikZ illustrations, follow [the public geometry/private finishing guide](animations/instructables/tikz-figures.md). Write original paths and semantic fill roles here, with a working flat-color fallback. Authorized private slide builds may load a separate look adapter to apply HandColor (watercolor, wet-on-wet, point mosaics and other decorations) without changing geometry. Never copy private decoration implementations, texture assets or uncleared finished slides here. Existing SVG animation rules still apply.
+
 ## After you make a demo or animation: update the records
 
 A new scene or render is not finished until the repository's records match it. Do all of these in the same change:
