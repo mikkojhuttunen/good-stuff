@@ -79,6 +79,53 @@ pigment chips can partially overlap: start at a medium mark size, reduce it
 for visible paper grain, increase it for fuller coverage. Keep the scene
 legible when scaled down to the actual slide size.
 
+## Hand-drawn doodle workflow
+
+Start with the exact silhouette, then divide it into independently coloured
+regions: e.g. a car body, tyres and windows; a windmill tower, roof and
+each sail; a tree trunk and canopy. Give each region its own stable seed and
+a local bounding rectangle. Add internal features, outlines and labels
+after fills. Use straight lines or well-conditioned curves for fine details.
+
+The private libraries now include reusable graphite/coloured-pencil
+pressure-hatch motifs and an expanded multiscale pigment-mosaic bank.
+For a hand-drawn look, the authorized builder can choose from graphite,
+coloured pencil, irregular pointillist pigments, ink-and-wash or wax crayon.
+Choose the finish by material (not by object type alone):
+
+| Material | Recommended finish |
+|---|---|
+| Wood, canvas sails, stone | Directional coloured pencil; vary the stroke direction with the object |
+| Leaves, grass, rough stone | Pointillist pigment mosaic; large chips, fine flecks, coherent colours and overlap |
+| Clouds, sky, sea | Original watercolor or wet-on-wet; omit unnecessary outlines, retain clear boundaries |
+| Painted car or roof | Wax crayon, pigment mosaic, or coloured pencil; use neighbouring hues |
+| Sketch / notebook | Graphite with light-to-dense crosshatching |
+| Quantitative diagram | Flat fill and exact lines, no texture encoding |
+
+A public geometry fragment can optionally mark **illustrative** outlines
+with a second, backwards-compatible fallback. These are ordinary TikZ
+paths; the private renderer changes the ink stroke only.
+
+~~~tex
+\providecommand{\GSOutline}[3][]{\draw[#1] #3;}
+% optional normal TikZ draw options, seed, path
+\GSOutline[draw=gs-ink,line width=.45pt]{21}{\BladePath}
+~~~
+
+Do not use GSOutline for axes, rays, vectors, construction lines, quantitative
+curves or text. Keep ordinary draw commands for those. The default preview
+uses exact strokes; the private builder can optionally load a separate
+contour adapter and choose a hand-drawn finish. Existing geometry without
+GSOutline remains compatible and unaffected. Do not copy the private package,
+its contour implementation, preset definitions, or any motif data here.
+
+For private usage, see the HandDoodle guide in graphics-styles
+(docs/doodle-style/handcolor/HANDDOODLE.md) or Course-materials
+(math-videos/_shared/HANDDOODLE.md). The public geometry does not require
+either. Compare the public preview with the authorized finished render at
+the actual slide size. Verify that only intended illustrative ink and fills
+change, not silhouette geometry, anchors, mathematical meaning or labels.
+
 ## Private slide finishing
 
 The authorized builder can access the private graphics-styles HandColor
@@ -111,7 +158,7 @@ public source.
    the private packages; check geometry and label placement.
 2. In the private checkout, compile the same geometry with the adapter.
    Compare side by side: positions, shapes, bounds and physics remain
-   fixed; only fill coloration changes. Repeat with the same seed.
+   fixed; only fill coloration changes unless illustrative GSOutline contour finishing was explicitly enabled. Repeat with the same seed.
 3. At actual slide size inspect clipping, opacity, contrast, line readability
    and rendering time; keep plain scientific elements plain.
 4. Commit public source and documentation only after reviewing the diff,
