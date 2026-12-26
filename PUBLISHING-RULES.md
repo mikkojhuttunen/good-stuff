@@ -21,6 +21,10 @@ Material enters only if (1) you or the project owner hold the rights, (2) it has
 | Ideas, scene specs, instructables, code | Written here, by you or by Claude. Original work only. |
 | Course material | Referenced by course, section and file name from the private `Course-materials` repo, never copied. |
 
+## TikZ geometry and private finishing
+
+Original reusable TikZ paths, basic colors and semantic fill roles may be authored here under a covered rights-register entry. They must compile with a public fallback and without private dependencies. The private look adapter, decoration packages, texture assets, uncleared palettes, course data and final uncleared slide renders remain private; neither the rendering process nor changing the style clears the output for publication. See [the workflow](animations/instructables/tikz-figures.md). Do not fetch private assets in public CI or copy them into the kit outside its existing rights gate.
+
 ## Courses and ideas
 
 `courses/<course>/ideas/` holds short text notes (template: `courses/_idea-template.md`). An idea note may name the course, the booklet or slide section it would fit, and the learning goal. It must not quote or paste course material. If an idea needs a reference figure, describe it in words.

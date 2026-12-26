@@ -93,6 +93,8 @@
         "animations/scenes/**/*.mjs",
         "animations/scenes/**/*.sh",
         "animations/scenes/**/*.tex",
+        "animations/instructables/tikz-figures/geometry.tex",
+        "animations/instructables/tikz-figures/preview.tex",
         "animations/scenes/**/.gitignore",
         "animations/scenes/**/*.js"
       ],

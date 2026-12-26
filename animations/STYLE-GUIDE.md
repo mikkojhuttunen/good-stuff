@@ -104,6 +104,10 @@ animations/engine/contact-sheet.sh DIR/<clip>-plain-bench sheet.png 2
 - A mode label ("mode n = 2") left on a clip where it means nothing (pluck); hide labels that do not apply.
 - `--strict` of `check-public` fails only because of the old pending `FYS_1400_Optics.pdf` (owner decision); everything else must pass.
 
+## 9a. Static TikZ figures and private finishing
+
+For static LaTeX illustrations, follow [the public geometry/private finishing guide](instructables/tikz-figures.md). Original closed paths, stable seeds, semantic fill roles and a plain TikZ fallback belong in the public figure; authorized private slide builds select a polished decoration adapter. Preserve outlines, axes, numbers and physical meaning. Do not copy private packages or texture motifs into public SVG animations; existing JavaScript helpers and plain scientific drawings remain the default.
+
 ## 10. Where the look comes from
 
 | Piece | Source |
