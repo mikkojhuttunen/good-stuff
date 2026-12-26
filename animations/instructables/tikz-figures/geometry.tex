@@ -1,0 +1,43 @@
+% Original good-stuff example: public geometry only. MIT.
+% Include inside a tikzpicture. No private dependencies.
+\providecolor{gs-sky}{HTML}{B9DCE8}
+\providecolor{gs-cloud}{HTML}{FAF5E7}
+\providecolor{gs-ground}{HTML}{A9BF72}
+\providecolor{gs-foliage}{HTML}{48704C}
+\providecolor{gs-neutral}{HTML}{F3E2B6}
+\providecolor{gs-painted}{HTML}{BE5246}
+\providecolor{gs-ink}{HTML}{273A43}
+% role, seed, width, height, closed local TikZ path
+\providecommand{\GSRegion}[5]{\fill[gs-#1] #5;}
+\GSRegion{sky}{11}{6}{3.5}{(0,0) rectangle (6,3.5)}
+\begin{scope}[shift={(.48,2.52)}]
+  \GSRegion{cloud}{12}{1.9}{.8}{(0,.15)..controls(.04,.48)and(.35,.52)..(.62,.42)
+    ..controls(.83,.78)and(1.24,.75)..(1.38,.49)
+    ..controls(1.74,.56)and(1.86,.31)..(1.75,.15)--cycle}
+\end{scope}
+\GSRegion{ground}{13}{6}{1.4}{(0,0)--(0,.95)..controls(1.6,1.4)and(3.2,.72)..(4.1,.98)
+  ..controls(5,1.16)and(5.7,1.17)..(6,1.05)--(6,0)--cycle}
+\begin{scope}[shift={(.75,.6)}]
+  \fill[gs-ink] (.39,0) rectangle (.48,.7);
+  \def\TreePath{(0,.45)--(.32,1.05)--(.18,1.05)--(.45,1.9)--(.72,1.05)--(.58,1.05)--(.9,.45)--cycle}
+  \GSRegion{foliage}{14}{.9}{1.9}{\TreePath}
+  \draw[gs-ink,line width=.4pt,line join=round] \TreePath;
+\end{scope}
+\begin{scope}[shift={(3.7,.58)}]
+  \def\TowerPath{(0,0)--(1.12,0)--(.93,1.57)--(.22,1.57)--cycle}
+  \GSRegion{neutral}{15}{1.12}{1.57}{\TowerPath}
+  \draw[gs-ink,line width=.45pt] \TowerPath;
+  \def\RoofPath{(.08,1.57)--(.57,2)--(1.07,1.57)--cycle}
+  \GSRegion{painted}{16}{1.12}{2}{\RoofPath}
+  \draw[gs-ink,line width=.45pt] \RoofPath;
+  \fill[gs-ink] (.46,0) rectangle (.71,.43);
+  \begin{scope}[shift={(.57,1.68)},rotate=15]
+    \foreach \a [count=\i from 21] in {0,90,180,270}{
+      \begin{scope}[rotate=\a]
+        \def\BladePath{(.04,0)--(.12,.98)--(.38,.98)--(.27,.18)--cycle}
+        \GSRegion{neutral}{\i}{.38}{.98}{\BladePath}
+        \draw[gs-ink,line width=.45pt] \BladePath;
+      \end{scope}}
+    \filldraw[fill=gs-neutral,draw=gs-ink] (0,0) circle (.085);
+  \end{scope}
+\end{scope}
