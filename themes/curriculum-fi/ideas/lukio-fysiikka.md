@@ -68,7 +68,7 @@ Rajaus: itseinduktio sek채 para- ja diamagnetismi eiv채t ole keskeisi채 sis채lt�
 | Radioaktiivinen hajoaminen, hajoamislaki | on | `decay`, `radon-chain`, `decay-chance` |
 | Sidosenergia, fissio ja fuusio | on | `nuclear-plant` (fissio, ketjureaktio, ydinvoimala), `fusion` (Aurinko, fuusiovoimala, tunneloituminen), sovellus binding-energy-curve |
 | S채teilyn lajit ja vaikutukset | on | `alpha-beta-gamma` |
-| Hiukkasfysiikan standardimalli | puuttuu | Beetahajoaminen kvarkkien tasolla |
+| Hiukkasfysiikan standardimalli | on | `quarks` (kvarkit, beetahajoaminen, antineutriino, standardimalli) |
 | Maailmankaikkeuden kehitys | on | `expanding-space` |
 
 Rajaus: de Broglien aaltoja ei tarvitse k채sitell채.
