@@ -106,6 +106,18 @@
       "note": "Animation engine, line styles and the string-modes, laser-threshold and laser-modes scenes. Original code written for the project owner (by Claude), imported from patches the owner supplied; the owner declares it original. Contains no third-party code."
     },
     {
+      "id": "character-placeholders",
+      "paths": [
+        "animations/placeholders/**"
+      ],
+      "origin": "original",
+      "rightsStatus": "cleared",
+      "license": "CC-BY-4.0",
+      "attribution": "good-stuff project (mikkojhuttunen), CC BY 4.0",
+      "decisionDate": "2026-12-27",
+      "note": "Plain stand-in stick figures drawn from scratch for this repository, requested by the owner. No animation engine code or artwork from the private repositories."
+    },
+    {
       "id": "kit",
       "paths": [
         "kit/MANIFEST.json",

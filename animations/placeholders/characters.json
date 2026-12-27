@@ -1,0 +1,9 @@
+{
+  "fps": 25,
+  "scenes": {
+    "intro": {"character": "stickman", "at": [13.2, 0.6], "unit": 1.5,
+      "cues": [{"kind": "walk_on", "side": "r", "duration": 3.2}, {"kind": "introduce"}]},
+    "show": {"character": "miniman", "at": [13.2, 0.6], "unit": 1.5,
+      "cues": [{"kind": "wonder"}, {"kind": "point", "side": "l", "target_cm": [4, 3]}]}
+  }
+}

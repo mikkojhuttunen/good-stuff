@@ -1,0 +1,22 @@
+% character-slot.sty: frozen placeholder characters for Beamer (public; no animation engine).
+% Write the deck with \SMScene{name}; run "node make-slots.mjs characters.json" to make slots.tex.
+% Guide: animations/instructables/stickman-characters.md
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{character-slot}[2026/12/27 placeholder lecture characters]
+\RequirePackage{tikz}
+\definecolor{smslotink}{HTML}{24232A}
+% Objects in page centimetres from the lower-left corner: the same numbers as target_cm.
+\newenvironment{smpage}[1][]{%
+  \begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},#1]%
+}{\end{tikzpicture}}
+\newcommand{\SMPut}[3]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,inner sep=0pt,outer sep=0pt]
+      at ([shift={(#1cm,#2cm)}]current page.south west) {#3};
+  \end{tikzpicture}}
+\AtBeginDocument{\InputIfFileExists{slots.tex}{}{\PackageError{character-slot}
+  {slots.tex is missing}{Run: node make-slots.mjs characters.json}}}
+\newcommand{\SMScene}[1]{%
+  \ifcsname smscene@#1\endcsname\csname smscene@#1\endcsname
+  \else\PackageError{character-slot}{Unknown scene '#1'}{Add it to characters.json.}\fi}
+\endinput

@@ -1,0 +1,20 @@
+% Example: cp this folder's files next to your deck, then
+%   node make-slots.mjs characters.json && pdflatex example.tex && pdflatex example.tex
+\documentclass[aspectratio=169,17pt]{beamer}
+\usepackage{character-slot}
+\setbeamertemplate{navigation symbols}{}
+\begin{document}
+\begin{frame}[plain]
+  \begin{smpage}
+    \node[anchor=west] at (1,5) {Where does the ball land?};
+  \end{smpage}
+  \SMScene{intro}
+\end{frame}
+\begin{frame}
+  \begin{smpage}
+    \fill (4,3) circle (.2);
+    \uncover<2->{\node at (4,2) {here};}
+  \end{smpage}
+  \SMScene{show}
+\end{frame}
+\end{document}

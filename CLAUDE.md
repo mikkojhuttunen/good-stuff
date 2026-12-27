@@ -27,6 +27,10 @@ Habits that keep the look consistent:
 - When you add a new look, record it in [`animations/README.md`](animations/README.md) so it can be found and reused.
 
 
+### Characters: Stickman and Miniman placeholders
+
+School-level slides and videos (primary school to high school) leave room for the two recurring characters; university course lectures do not. Here use only the frozen placeholders and follow [the character guide](animations/instructables/stickman-characters.md), so that a private build can swap in the real animations. Never add the animation engine or real character media.
+
 ### TikZ pictures: public geometry, private finishing
 
 For reusable TikZ illustrations, follow [the public geometry/private finishing guide](animations/instructables/tikz-figures.md). Write original paths and semantic fill roles here, with a working flat-color fallback. Authorized private slide builds may load a separate look adapter to apply HandColor (watercolor, wet-on-wet, point mosaics and other decorations) without changing geometry. Never copy private decoration implementations, texture assets or uncleared finished slides here. Existing SVG animation rules still apply.

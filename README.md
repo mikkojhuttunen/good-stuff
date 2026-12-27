@@ -47,6 +47,8 @@ Habits that keep the look consistent:
 
 For reusable TikZ illustrations, follow [the public geometry/private finishing guide](animations/instructables/tikz-figures.md). Write original paths and semantic fill roles here, with a working flat-color fallback. Authorized private slide builds may load a separate look adapter to apply HandColor (watercolor, wet-on-wet, point mosaics and other decorations) without changing geometry. Never copy private decoration implementations, texture assets or uncleared finished slides here. Existing SVG animation rules still apply.
 
+For school-level slides and videos, leave room for Stickman and Miniman with the [character placeholders](animations/instructables/stickman-characters.md).
+
 ## After you make a demo or animation: update the records
 
 A new scene or render is not finished until the repository's records match it. Do all of these in the same change:
