@@ -62,9 +62,9 @@ Rajaus: itseinduktio sek채 para- ja diamagnetismi eiv채t ole keskeisi채 sis채lt�
 |---|---|---|
 | Fotoni, energian kvantittuminen | on | `photoelectric`. Puuttuu: Comptonin sironta |
 | Atomin energiatilat ja spektrit | on | `hydrogen`, `aurora-atoms` |
-| Aaltomekaaninen atomimalli | sovellus | orbitals-hybrids-bonds. Puuttuu: orbitaali kertyy yksitt채isist채 havainnoista |
+| Aaltomekaaninen atomimalli | sovellus | `quantum-dot` (orbitaali kertyy havainnoista, 2s ja 2p), sovellus orbitals-hybrids-bonds |
 | Laser | on | `laser-threshold`, `laser-modes`, `gaussian-beam` |
-| Kvanttirakenteet, esimerkiksi aurinkokenno | on | `solar-cell`. Puuttuu: Kvanttipiste: pienempi hiukkanen, sinisempi valo |
+| Kvanttirakenteet, esimerkiksi aurinkokenno | on | `solar-cell`, `quantum-dot` (kvanttipiste, elektroni laatikossa) |
 | Radioaktiivinen hajoaminen, hajoamislaki | on | `decay`, `radon-chain`, `decay-chance` |
 | Sidosenergia, fissio ja fuusio | on | `nuclear-plant` (fissio, ketjureaktio, ydinvoimala), `fusion` (Aurinko, fuusiovoimala, tunneloituminen), sovellus binding-energy-curve |
 | S채teilyn lajit ja vaikutukset | on | `alpha-beta-gamma` |
