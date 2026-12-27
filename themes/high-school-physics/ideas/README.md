@@ -8,7 +8,7 @@ Each video opens with a comparison. Pause before the outcome, ask the question, 
 | 2 | [Throw straight up](throws.md) | Does acceleration vanish at the top? Follow velocity and gravity arrows through the turn. | drafted (`throws`, clip `up`) · EN/FI slides (`throws`) |
 | 3 | [Throw sideways](throws.md) | Which lands first? Release one ball and launch another horizontally from the same height without air resistance. | drafted (`throws`, clip `sideways`) · EN/FI slides (`throws`) |
 | 4 | [Launch at an angle](throws.md) | Can two angles give the same range? Overlay complementary launches on level ground in vacuum. | drafted (`throws`, clips `angle` and `maxrange`) · EN/FI slides (`throws`) |
-| 5 | Forces and motion | What happens when the push ends? Compare a frictionless track with a rough one. | seed |
+| 5 | [Forces and motion](forces-and-motion.md) | What happens when the push ends? Compare a frictionless track with a rough one. | drafted (`forces-and-motion`) · EN/FI slides, Finnish Beamer deck |
 | 6 | [Energy on a ramp](ramp.md) | Does path shape change the final speed? Slide identical blocks through the same vertical drop without friction. | drafted (`ramp`, clip `blocks`) · EN/FI slides (ramp) |
 | 7 | Charge and distance | What happens when separation doubles? Compare equal and opposite force arrows as charges move apart and change sign. | drafted · EN/FI slides (`electric-field`) |
 | 8 | Electric fields | Where does the field vanish? Add the field vectors of two equal positive charges at a movable probe. | drafted · EN/FI slides (`electric-field`, without the probe) |

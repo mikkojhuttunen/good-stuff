@@ -1,7 +1,7 @@
 # Animation to-do
 
 Focus areas, in this order of attention: **optics, laser physics, solid-state physics, statistical physics, nuclear physics, music.**
-The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; all 92 scenes have click-through slides in English and Finnish. Next up are forces and motion and the water-wave particle paths.
+The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; all 93 scenes have click-through slides in English and Finnish. Forces and motion (video 5) is built, with a Finnish Beamer deck.
 
 ## Gate: test the framework with a few demos first
 
@@ -28,6 +28,7 @@ Demo set (about nine clips, a day or two of work):
 | Music | `pipes` (open pipe 1, 2, 3 × f1; closed pipe 1, 3, 5 × f1) | built, clips `open`, `closed`, `pressure` in English and Finnish · EN/FI slides (pipes) |
 | High-school physics | `collisions` (elastic and perfectly inelastic, both mass orders) | built, clips `compare`, `mass2`, `mass10`, `mass100` in English and Finnish · EN/FI slides |
 | High-school physics | `throws` (straight up, dropped against sideways, 30° and 60° launches, 45° farthest) | built, clips `up`, `sideways`, `angle`, `maxrange` in English and Finnish · EN/FI slides |
+| High-school physics | `forces-and-motion` (push, forces, mass, friction, action and reaction, stopping distance, air drag) | built, seven clips in English and Finnish, character placeholders, Beamer deck · EN/FI slides |
 | High-school physics | `ramp` (blocks sliding down three paths with energy bars; cans with a thin and a thick liquid rolling down a slope) | built, clips `blocks`, `liquid` in English and Finnish · EN/FI slides (ramp) |
 | High-school physics | `water-waves` (gravity waves, long-wave limit and tsunami) | built, clips `speed`, `limit`, `tsunami`, `volume`, `runup`, `orbits`, `ellipses`, `drift` in English and Finnish. · EN/FI slides |
 | Solid state | `phonon-chain` (chain of N = 15 masses: modes, sequence, pluck, half-open, travelling transverse and longitudinal), `phonon-polarisations` (transverse and longitudinal modes, and both travelling in +k together), `phonon-diatomic` (acoustic and optical branches), `xray-diffraction` (Bragg, basis, structure factor), `ewald` (Ewald construction, powder patterns), `diamond` (diamond and zinc blende: the basis removes the 200 line), `laue` (Laue method and Laue pattern), `sparkle` (powder grains and snow glitter), `ice-halos` (halos and sundogs), `rainbow` (primary and secondary bow, Alexander's dark band, Airy supernumerary bows), `fogbow` (Mie scattering: rainbow to fogbow), `bow-polarisation` (Brewster angle and the polarised bow), `sky-polarisation` (polarised skylight), `multiple-scattering` (neutral points), `sky-colour` (blue sky, red sunset, blue hour), `earth-shadow` (Earth's shadow, Belt of Venus), `green-flash` (refraction, green flash), `phonon-2d` (2D square lattice: horizontal, vertical, oblique) | built, needs the checks above · EN/FI slides |

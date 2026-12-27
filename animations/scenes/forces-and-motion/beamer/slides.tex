@@ -1,0 +1,44 @@
+% Voimat ja liike: lukio (FY4). XeLaTeX, 16:9. Build with build.sh; pictures come from the scene forces-and-motion.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\usepackage{character-slot}
+\newcommand{\KitFonts}{build/fonts/}
+\setsansfont[Path=\KitFonts,RawFeature={-liga;-clig;-calt;-dlig},BoldFont=Kolumbus_bold_variable-Regular.otf]{Kolumbus_variable-Regular.otf}
+\setmainfont[Path=\KitFonts,RawFeature={-liga;-clig;-calt;-dlig},BoldFont=Kolumbus_bold_variable-Regular.otf]{Kolumbus_variable-Regular.otf}
+\definecolor{ink}{HTML}{1F2933}\definecolor{main}{HTML}{D62F2F}\definecolor{accent}{HTML}{1F5F99}\definecolor{extra}{HTML}{AC6800}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+% #1 clip, #2 title, #3 subtitle, #4-#8 captions: one overlay per key moment, one handout page with the last one.
+\newcommand{\Step}[3]{\only<#1|handout:0>{\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=16cm]{build/#2-#1.pdf}};\node[anchor=base west,inner sep=0pt,text width=11.6cm,font=\bfseries\fontsize{9.5}{12}\selectfont] at (1,.42) {#3};}}
+\newcommand{\Clip}[8]{%
+\begin{frame}[plain]
+  \begin{smpage}
+    \Step{1}{#1}{#4}\Step{2}{#1}{#5}\Step{3}{#1}{#6}\Step{4}{#1}{#7}\Step{5}{#1}{#8}
+    \only<beamer:0|handout:1>{\node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=16cm]{build/#1-5.pdf}};\node[anchor=base west,inner sep=0pt,text width=11.6cm,font=\bfseries\fontsize{9.5}{12}\selectfont] at (1,.42) {#8};}
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{15}{18}\selectfont] at (1,7.92) {#2};
+    \node[anchor=base west,inner sep=0pt,text=ink!80,font=\fontsize{9}{11}\selectfont] at (1,7.42) {#3};
+  \end{smpage}
+  \SMScene{#1}
+\end{frame}}
+\begin{document}
+\begin{frame}[plain]
+  \begin{smpage}
+    \node[anchor=base west,font=\bfseries\fontsize{27}{32}\selectfont] at (.9,6) {Voimat ja liike};
+    \node[anchor=base west,font=\fontsize{14}{18}\selectfont] at (.9,5.05) {Mitä tapahtuu, kun työntö loppuu?};
+    \node[anchor=base west,text=accent,font=\fontsize{11}{14}\selectfont] at (.9,3.9) {Lukion fysiikka, FY4};
+  \end{smpage}
+  \SMScene{start}
+\end{frame}
+\input{clips.tex}
+\begin{frame}[plain]
+  \begin{smpage}
+    \node[anchor=base west,font=\bfseries\fontsize{15}{18}\selectfont] at (.9,7.92) {Kolme lakia yhdellä sivulla};
+    \foreach \y/\c/\a/\b in {6.3/accent/Newton 1/{Ilman kokonaisvoimaa nopeus ei muutu.},4.9/main/Newton 2/{Kiihtyvyys on kokonaisvoima jaettuna massalla.},3.5/extra/Newton 3/{Voimat tulevat pareina, vastakkaisiin suuntiin.}}{%
+      \node[anchor=base west,text=\c,font=\bfseries\fontsize{13}{16}\selectfont] at (.9,\y) {\a};
+      \node[anchor=base west,font=\fontsize{11}{14}\selectfont] at (3.7,\y) {\b};}
+    \node[anchor=base west,font=\fontsize{11}{14}\selectfont] at (.9,1.6) {Pohdi: miksi tasaista vauhtia ajava pyöräilijä polkee?};
+  \end{smpage}
+  \SMScene{end}
+\end{frame}
+\end{document}

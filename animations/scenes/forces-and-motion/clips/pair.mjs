@@ -1,0 +1,12 @@
+// Two skaters push each other: equal forces, unequal speeds.
+import { plot, curve } from '../../../engine/plot.mjs';
+import { block, blockDefs } from '../../../engine/bodies.mjs';
+import { glowDot, seg } from '../../../engine/core.mjs';
+import { shove } from '../../../engine/physics/forces.mjs';
+import { say, faded, arrow, lane, choices, clock, DASH } from '../draw.mjs';
+export const spec = { dur: 24, t0: 0.5, slow: 1 };
+export const keys = [2.6, 6.2, 10.8, 16, 20.6]; const Y = 520, F = 60, M = [60, 30], U = 140;
+export function draw(e) {
+  const { o, P, st, k, T, s, add, fmt, dark } = e, t = clock(s, [[5, 6.2, 0, 0.5], [7.6, 8.8, 0.5, 1], [8.8, 10.4, 1, 2.2]]), v = M.map(m => shove(F, 1, m)), c = [P.accent, P.main], z = M.map(m => 34 * Math.cbrt(m)), dist = v.map(u => (t < 1 ? (u * t * t) / 2 : u / 2 + u * (t - 1))), x = [715 - z[0] / 2 - 8 - dist[0] * U, 715 + z[1] / 2 + 8 + dist[1] * U]; add(blockDefs(c)); lane(e, Y); x.forEach((q, i) => { const d = i ? 1 : -1; add(block(q * k, (Y - 2) * k, z[i], c[i], { k })); say(e, q, Y - z[i] / 2 + 10, M[i] + ' kg', 32, P.ink); if (t > 0 && t < 1) { arrow(e, q + d * 6, Y - z[i] - 34, q + d * 156, Y - z[i] - 34, dark(P.extra), 12); say(e, q + d * 80, Y - z[i] - 62, '60 N', 34, dark(P.extra)); } const u = Math.min(1, t) * v[i]; if (t >= 1) { arrow(e, q + d * (z[i] / 2 + 6), Y - 40, q + d * (z[i] / 2 + 6 + u * 62), Y - 40, P.accent); say(e, q + d * (z[i] / 2 + 20 + u * 30), Y - 66, fmt(u, 0) + ' m/s', 32, P.accent); } });
+  choices(e, seg(s, 0.6, 1.1) * (1 - seg(s, 3.8, 4.2)), T.answers.pair, 420, 700); faded(e, seg(s, 11.8, 12.4), () => { const g = plot(P, o, { x: 640 * k, y: 660 * k, w: 640 * k, h: 220 * k, xlim: [0, 2.3], ylim: [0, 2.5], xlabel: T.time, ylabel: T.speed, k, ticks: { x: [0, 1, 2].map(q => [q, String(q)]), y: [0, 1, 2].map(q => [q, String(q)]) } }); add(g.axes, curve([[0, 0], [1, 2], [2.2, 2]], g.tf, P.main, 6, k, DASH(k)), curve([[0, 0], [1, 1], [2.2, 1]], g.tf, P.accent, 6, k)); say(e, 1300, g.tf([0, 2])[1] / k + 10, '30 kg', 30, P.main, 'start'); say(e, 1300, g.tf([0, 1])[1] / k + 10, '60 kg', 30, P.accent, 'start'); }); faded(e, seg(s, 13.6, 14.2), () => { say(e, 120, 710, '60 N / 60 kg = 1 m/s²', 32, P.accent, 'start'); say(e, 120, 762, '60 N / 30 kg = 2 m/s²', 32, P.main, 'start'); }); faded(e, seg(s, 18, 18.6), () => { say(e, 120, 850, '60 kg × 1 m/s', 34, P.accent, 'start'); say(e, 120, 902, '= 30 kg × 2 m/s', 34, P.main, 'start'); }); return { t, v };
+}

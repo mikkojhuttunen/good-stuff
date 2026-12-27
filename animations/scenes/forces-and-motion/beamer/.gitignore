@@ -1,0 +1,13 @@
+build/
+character-slot.sty
+slots.tex
+clips.tex
+handout.tex
+*.pdf
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
