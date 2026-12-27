@@ -102,7 +102,6 @@ animations/engine/contact-sheet.sh DIR/<clip>-plain-bench sheet.png 2
 - Labels at the left of a row collided with the wall; move the chain right (x0 = 410) and the label to x = 60.
 - Subscript digits do not exist in the fonts; use plain letters.
 - A mode label ("mode n = 2") left on a clip where it means nothing (pluck); hide labels that do not apply.
-- `--strict` of `check-public` fails only because of the old pending `FYS_1400_Optics.pdf` (owner decision); everything else must pass.
 
 ## 9a. Static TikZ figures and private finishing
 

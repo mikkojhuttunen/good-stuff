@@ -1,0 +1,16 @@
+// physics/solar: what a solar cell can take from sunlight. Photon energies in eV, wavelengths in micrometres, power in W/m^2. The Sun is a black body of 5778 K scaled to 1000 W/m^2 on the ground.
+import { spectral, total, photon, KB } from './thermal.mjs';
+export const SUN = 5778, FULL = 1000, GAP = { silicon: 1.12, perovskite: 1.68 }, edge = E => 1.239842 / E;           // edge: longest wavelength that frees an electron, micrometres
+const Q = 1.602176634e-19, HJ = 6.62607015e-34, C = 299792458, SCALE = FULL / total(SUN);
+export const light = l => spectral(l, SUN) * SCALE;                                                                    // W/m^2 for each micrometre
+const integral = (f, a, b, n = 1500) => { const h = (b - a) / n; let s = 0; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h); return s * h; }, LOW = 0.12;
+export const above = (E, top = Infinity) => integral(light, top === Infinity ? LOW : edge(top), edge(E));              // power of the photons between the energies E and top
+export const current = (E, top = Infinity) => integral(l => light(l) / photon(l), top === Infinity ? LOW : edge(top), edge(E));   // A/m^2 when each photon frees one electron
+export function split(E = GAP.silicon) { const used = (current(E) * E) / FULL, over = above(E) / FULL - used; return { through: 1 - above(E) / FULL, over, used }; }   // shares: passes through, turns into heat at once, stays with the electron
+export const dark = (E, T = 300) => { const a = E / (KB * T); return ((2 * Math.PI * Q) / (HJ ** 3 * C ** 2)) * (KB * T * Q) ** 3 * Math.exp(-a) * (a * a + 2 * a + 2); };   // A/m^2: light that a warm cell itself sends out (detailed balance, one side)
+export function best(J, J0, n = 1, T = 300) { const Vt = n * KB * T, I = V => J - J0 * Math.expm1(V / Vt), Voc = Vt * Math.log1p(J / J0); let lo = 0, hi = Voc; for (let i = 0; i < 80; i++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (a * I(a) < b * I(b)) lo = a; else hi = b; } const V = (lo + hi) / 2; return { V, I: I(V), P: V * I(V), Voc, at: I }; }
+export const limit = (E, top = Infinity) => best(current(E, top), dark(E)).P / FULL;                                  // Shockley and Queisser for this sunlight
+export const tandem = (E1, E2) => limit(E1) + limit(E2, E1);                                                           // two layers with wires of their own; the upper one takes the photons above E1
+export const CELL = (() => { const A = 0.033, J = 400, Voc = 0.72, n = 1.05, Vt = n * KB * 298; return { area: A, cells: 60, ...best(J * A, (J * A) / Math.expm1(Voc / Vt), n, 298) }; })();   // a good silicon cell of today, 18 cm x 18 cm
+export const MONTHS = [16, 35, 89, 119, 147, 143, 145, 121, 84, 48, 16, 11], ROOF = { peak: 6, area: 27, year: MONTHS.reduce((a, b) => a + b, 0) };   // kWh for each kW, Helsinki, facing south at 44 degrees (PVGIS, mean of 2005 to 2023); kW; m^2
+export function pwm(t, f = 50, slots = 20, depth = 0.9) { const x = (((t * f) % 1) + 1) % 1, i = Math.floor(x * slots), mid = (i + 0.5) / slots, want = depth * Math.sin(2 * Math.PI * mid), u = x * slots - i; return Math.abs(u - 0.5) < Math.abs(want) / 2 ? Math.sign(want) : 0; }   // switches on for a share of each slot: +1, 0 or -1

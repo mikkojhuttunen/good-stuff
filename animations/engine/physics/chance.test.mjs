@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as c from './chance.mjs';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, a + ' vs ' + b);
+test('paths: the triangle, the sum and the spread', () => { assert.deepEqual([0, 1, 2, 3, 4].map(k => c.ways(4, k)), [1, 4, 6, 4, 1]); for (const n of [4, 10, 64]) { let s = 0, v = 0; for (let k = 0; k <= n; k++) { const p = c.binomial(n, k); s += p; v += p * (k - n / 2) ** 2; near(p, c.ways(n, k) / 2 ** n, 1e-9); } near(s, 1, 1e-9); near(Math.sqrt(v), c.deviation(n), 1e-9); } near(c.binomial(64, 32), c.gaussianPdf(32, 32, 16), 5e-4); });
+test('simulated balls, polls and pulses follow the laws', () => { const f = c.fallen(10, 20000, 3), m = f.reduce((a, b) => a + b) / f.length, v = f.reduce((a, b) => a + (b - m) ** 2, 0) / f.length; near(m, 5, 0.04); near(Math.sqrt(v), c.deviation(10), 0.03); const r = c.rng(5), P = Array.from({ length: 400 }, () => c.poll(1000, 0.55, r)), inside = P.filter(x => Math.abs(x - 0.55) < c.margin(1000, 0.55)).length / 400; near(inside, 0.95, 0.03); near(c.margin(1000), 0.0316, 1e-4); const q = c.pulses(25, 4000, 2), a = q.reduce((x, y) => x + y) / q.length; near(a, 25, 0.3); near(Math.sqrt(q.reduce((x, y) => x + (y - a) ** 2, 0) / q.length), 5, 0.2); let s = 0; for (let k = 0; k < 80; k++) s += c.poissonP(25, k); near(s, 1, 1e-9); });
+test('carbon dating', () => { near(c.age(0.25), 11460, 1e-6); near(c.ageError(10000), 82.7, 0.1); near(c.age(0.25) - c.age(c.dirty(0.25, 0.01)), 244, 1); });

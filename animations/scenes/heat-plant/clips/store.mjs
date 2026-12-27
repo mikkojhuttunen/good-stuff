@@ -1,0 +1,18 @@
+// Heat from summer to winter: a store of hot water in rock, and why it has to be big.
+import { cavern } from '../../../engine/boiler.mjs';
+import { house } from '../../../engine/plants.mjs';
+import { plot, curve } from '../../../engine/plot.mjs';
+import { say, faded } from '../../../engine/pair.mjs';
+import { mix } from '../../../engine/atoms.mjs';
+import { seg, eio } from '../../../engine/core.mjs';
+import { STORE, drop, filling, coolingDays } from '../../../engine/physics/engines.mjs';
+
+export const spec = { dur: 14, t0: 0.5, slow: 1 };
+export const keys = [0, 3, 5.6, 9, 12.6]; const D = drop(STORE), SIDES = [1, 10, 100], after = (a, d) => Math.exp(-d / coolingDays(a)), HALF = SIDES.map(a => after(a, 180));
+
+export function draw(e) {
+  const { o, P, k, T, s, add, fmt, dark } = e, full = 0.12 + 0.88 * eio(seg(s, 0.8, 2.6)) - 0.8 * eio(seg(s, 10, 12.2)), winter = seg(s, 9.8, 10.4), rock = mix(P.ink, P.ground, 0.16); add('<rect x="' + 110 * k + '" y="' + 470 * k + '" width="' + 900 * k + '" height="' + 400 * k + '" fill="' + rock + '"/><path d="M' + 110 * k + ' ' + 470 * k + 'H' + 1010 * k + '" stroke="' + P.ink + '" stroke-width="' + 5 * k + '"/>'); for (let i = 0; i < 6; i++) add(house(P, { x: 420 + 105 * i, y: 468, w: 80, k, warm: winter })); if (winter < 1) faded(e, 1 - winter, () => { add('<circle cx="' + 200 * k + '" cy="' + 340 * k + '" r="' + 46 * k + '" fill="' + P.extra + '"/>'); say(e, 200, 440, T.summer, 34, dark(P.extra)); }); faded(e, winter, () => { let d = ''; for (let i = 0; i < 14; i++) { const x = 130 + ((i * 83) % 860), y = 290 + ((i * 47 + s * 40) % 160); d += '<circle cx="' + x * k + '" cy="' + (y * k).toFixed(1) + '" r="' + 5 * k + '"/>'; } add('<g fill="' + P.accent + '">' + d + '</g>'); say(e, 200, 440, T.winter, 34, P.accent); });
+  const pipeC = winter > 0.5 ? P.main : dark(P.extra), dir = winter > 0.5 ? -1 : 1; for (let i = 0; i < 3; i++) { const x = 320 + 240 * i; add('<path d="M' + x * k + ' ' + 470 * k + 'V' + 600 * k + '" stroke="' + pipeC + '" stroke-width="' + 10 * k + '" stroke-dasharray="' + 18 * k + ' ' + 10 * k + '" stroke-dashoffset="' + -(dir * ((s * 60) % 28)) * k + '"/>'); cavern(e, { x, y: 600, w: 170, h: 220, full }); } faded(e, seg(s, 1.4, 1.8), () => { say(e, 440, 560, STORE.top + ' °C', 38, P.main); say(e, 560, 852, T.pressure, 30, P.ink); });
+  const row = (y, t, a, b, c) => faded(e, seg(s, t, t + 0.4) * (1 - seg(s, 6.2, 6.6)), () => { say(e, 1100, y, a, 34, P.ink, 'start'); say(e, 1100, y + 60, b, 46, c, 'start'); }); row(360, 1.4, T.rockStore, fmt(STORE.volume / 1e6, 1) + ' ' + T.million, P.accent); row(510, 3.6, T.gives, T.about + ' ' + Math.round(D / 10) * 10 + ' °C', P.main); row(660, 4.4, 'E = c m ΔT', '90 GWh', P.main);
+  faded(e, seg(s, 6.6, 7), () => { const g = plot(P, o, { x: 1200 * k, y: 330 * k, w: 540 * k, h: 440 * k, xlim: [0, 190], ylim: [0, 105], xlabel: T.days, ylabel: T.left, k, ticks: { x: [0, 60, 120, 180].map(v => [v, String(v)]), y: [0, 50, 100].map(v => [v, String(v)]) } }); add(g.axes); const u = seg(s, 7, 8.4), C = [P.accent, dark(P.extra), P.main], dash = ['stroke-dasharray="' + 3 * k + ' ' + 11 * k + '"', 'stroke-dasharray="' + 16 * k + ' ' + 9 * k + '"', '']; SIDES.forEach((a, i) => { if (u > 0) add(curve(Array.from({ length: 81 }, (_, j) => (180 * u * j) / 80).map(d => [d, 100 * after(a, d)]), g.tf, C[i], 6, k, dash[i])); const [x, y] = g.tf([[62, 118, 118][i], 100 * after(a, [62, 118, 118][i])]); faded(e, seg(s, 8.2, 8.5), () => say(e, x / k, y / k + [-22, -24, 50][i], a + ' m', 36, C[i])); }); say(e, 1470, 915, T.sizes, 32, P.ink); }); return { D, HALF, days: filling(STORE) };
+}

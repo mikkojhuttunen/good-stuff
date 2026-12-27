@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as t from './turbines.mjs';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, a + ' vs ' + b);
+test('water: one tonne falling 24 m gives 235 kJ; two plants of one river need the same flow', () => { near(t.water({ Q: 1, h: 24, eta: 1 }), 235440, 1); near(t.flowFor(t.IMATRA.P, 24), 900, 1); near(t.flowFor(t.TAINIONKOSKI.P, 7.8), 894, 1); near(t.water({ Q: 600, h: 24 }) / 1e6, 128, 0.5); });
+test('wind: twice the speed, eight times the power; the energy is that of the moving mass', () => { near(t.wind(10, 1) / t.wind(5, 1), 8, 1e-12); near(t.wind(8, 100), 0.5 * t.mass(8, 100) * 64, 1e-9); });
+test('turbine: starts at 3 m/s, full at about 11 m/s as in the data sheet, stops at 25 m/s', () => { assert.equal(t.turbine(2.9), 0); assert.equal(t.turbine(25.1), 0); assert.equal(t.turbine(12), 5.6e6); near(t.ratedSpeed(), 11, 0.35); assert.ok(t.turbine(7) < 1.7e6); });
+test('Betz: the best share is 16/27 at one third of the speed', () => { near(t.betz(1 / 3), 16 / 27, 1e-12); for (let x = 0; x <= 1; x += 0.01) assert.ok(t.betz(x) <= 16 / 27 + 1e-12); near(t.betz(1), 0, 1e-12); near(t.betz(0), 0.5, 1e-12); });
+test('sand store: 50 kWh in a tonne, warmed by about 180 degrees on average', () => { near(t.perTonne(t.SAND), 50, 1e-9); near(t.warming(t.SAND), 184, 1); near((1000 * t.SAND.c * 180) / 3.6e6, 49, 0.1); });
+test('the invented week has the load factor of the real farm within a few per cent', () => { let s = 0; for (let h = 0; h < 168; h += 0.5) s += t.turbine(t.week(h)); near(s / 336 / 5.6e6, t.PIIPARINMAKI.year / 8760 / t.PIIPARINMAKI.P, 0.06); });

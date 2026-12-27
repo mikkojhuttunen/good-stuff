@@ -1,0 +1,18 @@
+// Beyond the core course: how far can a pile of books reach over the edge? As far as you like, but slowly.
+import { plot } from '../../../engine/plot.mjs';
+import { dot, dotted } from '../../../engine/board.mjs';
+import { say, faded } from '../../../engine/pair.mjs';
+import { seg, eio } from '../../../engine/core.mjs';
+import { mix } from '../../../engine/atoms.mjs';
+import { overhang, booksFor } from '../../../engine/physics/statics.mjs';
+import { mass, line } from '../draw.mjs';
+
+export const spec = { dur: 14, t0: 0.5, slow: 1 };
+export const keys = [0.6, 2.8, 5.2, 8.4, 12.6]; const L = 330, H = 46, EDGE = 560, TOP = 760, MAX = 4;
+
+export function draw(e) {
+  const { o, P, k, T, s, add, fmt, dark } = e, n = s < 3.4 ? 1 : s < 5.8 ? 2 : s < 7 ? 3 : MAX, last = [0, 1.2, 3.4, 5.8, 7][n], u = eio(seg(s, last + 0.1, last + 1.2)), reach = overhang(n - 1) + (overhang(n) - overhang(n - 1)) * u; add('<path d="M' + 110 * k + ' ' + TOP * k + 'H' + EDGE * k + 'V' + (TOP + 34) * k + 'H' + 110 * k + 'Z" fill="' + mix(P.extra, P.ground, 0.35) + '" stroke="' + P.ink + '" stroke-width="' + 5 * k + '" stroke-linejoin="round"/>', line(k, [[170, TOP + 34], [170, 900]], P.ink, 16), line(k, [[EDGE - 60, TOP + 34], [EDGE - 60, 900]], P.ink, 16));
+  const col = [P.main, P.accent, P.extra, P.accent]; let front = EDGE + reach * L; for (let i = 0; i < n; i++) { const right = front - overhang(i) * L, y = TOP - (n - i) * H; add('<rect x="' + ((right - L) * k).toFixed(1) + '" y="' + y * k + '" width="' + L * k + '" height="' + H * k + '" rx="' + 5 * k + '" fill="' + mix(col[i], P.ground, i ? 0.4 : 0.65) + '" stroke="' + P.ink + '" stroke-width="' + 4 * k + '"/>'); }
+  add(dotted([[EDGE * k, 380 * k], [EDGE * k, 900 * k]], P.ink, k, 4)); faded(e, seg(s, 1.2, 1.6), () => { const y = 830; add(line(k, [[EDGE, y], [front, y]], P.main, 6), line(k, [[front, y - 14], [front, y + 14]], P.main, 6), dotted([[front * k, (TOP - n * H) * k], [front * k, y * k]], P.main, k, 4)); say(e, EDGE + 14, y + 52, T.over + ' ' + fmt(reach, 2) + ' ' + T.lengths, 36, P.main, 'start'); }); let cm = 0; for (let i = 0; i < n; i++) cm += (front - overhang(i) * L - L / 2) / n; faded(e, u >= 1 ? 1 : 0.35, () => mass(e, cm, TOP - (n * H) / 2, 16)); say(e, 330, 330, T.books + ' ' + n, 40, P.ink);
+  const g = plot(P, o, { x: 1200 * k, y: 330 * k, w: 560 * k, h: 440 * k, xlim: [0, 41], ylim: [0, 2.4], xlabel: T.count, ylabel: T.reachAxis, k, ticks: { x: [0, 10, 20, 31, 40].map(v => [v, String(v)]), y: [0, 1, 2].map(v => [v, String(v)]) } }), all = Math.round(40 * seg(s, 9.4, 11.4)); add(g.axes); for (let i = 1; i <= Math.max(n - (u < 1 ? 1 : 0), all); i++) add(dot(g.tf([i, overhang(i)]), i <= MAX ? P.main : P.accent, k, 9)); add(dotted([g.tf([0, 1]), g.tf([41, 1])], P.ink, k, 3)); faded(e, seg(s, 11.2, 11.7), () => { const N = booksFor(2); add(dotted([g.tf([N, 0]), g.tf([N, 2]), g.tf([0, 2])], P.ink, k, 4)); const l = 84, h = 5, x0 = 800, y0 = 505, far = x0 + overhang(N) * l; add('<path d="M' + 620 * k + ' ' + y0 * k + 'H' + x0 * k + 'v' + 12 * k + 'H' + 620 * k + 'z" fill="' + mix(P.extra, P.ground, 0.35) + '" stroke="' + P.ink + '" stroke-width="' + 3 * k + '"/>'); for (let i = 0; i < N; i++) add('<rect x="' + ((far - overhang(i) * l - l) * k).toFixed(1) + '" y="' + (y0 - (N - i) * h) * k + '" width="' + l * k + '" height="' + h * k + '" fill="' + mix(i ? P.accent : P.main, P.ground, 0.5) + '" stroke="' + P.ink + '" stroke-width="' + 1.2 * k + '"/>'); say(e, 700, 430, N + ' ' + T.many, 32, P.ink, 'end'); say(e, 1480, 915, '1/2 + 1/4 + 1/6 + 1/8 + …', 38, P.accent); }); return { n, reach, need: booksFor(2), three: booksFor(3), cm: cm - EDGE };
+}

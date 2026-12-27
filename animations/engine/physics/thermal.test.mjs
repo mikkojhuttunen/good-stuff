@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spectral, classical, total, wien, visible, photon, colour, exchange, seen, KB } from './thermal.mjs';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, a + ' vs ' + b);
+test('the area under the curve is the law of Stefan and Boltzmann, the top is the law of Wien', () => { for (const T of [300, 2700, 5772]) { let s = 0, top = [0, 0]; const n = 20000, a = Math.log(200 / T), b = Math.log(4e5 / T); for (let i = 0; i < n; i++) { const l = Math.exp(a + ((b - a) * (i + 0.5)) / n), v = spectral(l, T); s += (v * l * (b - a)) / n; if (v > top[1]) top = [l, v]; } near(s / total(T), 1, 2e-3); near(top[0] / wien(T), 1, 2e-3); } });
+test('known figures', () => { near(total(300), 459, 1); near(total(600) / total(300), 16, 1e-9); near(visible(2780), 0.057, 0.001); near(photon(0.5), 2.48, 0.01); near(classical(500, 5772) / spectral(500, 5772), 1, 0.01); assert.ok(classical(0.2, 5772) / spectral(0.2, 5772) > 1e3); near(KB * 5772, 0.497, 0.001); const q = exchange({ T: 306, Tw: 293, A: 1.7 }); near(q.out, 845, 2); near(q.net, 135, 2); near(seen({ T: 363, Tw: 293, e: 1 }), 363, 1e-9); assert.ok(seen({ T: 363, Tw: 293, e: 0.05 }) < 298); });
+test('cool is red, hot is blue', () => { const c = T => [1, 3, 5].map(i => parseInt(colour(T).slice(i, i + 2), 16)), a = c(1500), b = c(12100); assert.ok(a[0] === 255 && a[2] < a[1] && a[1] < 190); assert.ok(b[2] === 255 && b[0] < b[1]); assert.ok(Math.min(...c(5778)) > 235); });

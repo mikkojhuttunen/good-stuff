@@ -1,0 +1,17 @@
+// Beyond the core course: the same kind of equation for a magnet in a pipe and for a parachute, with another law of braking.
+import { arrow } from '../../../engine/plane.mjs';
+import { plot, curve } from '../../../engine/plot.mjs';
+import { dotted } from '../../../engine/board.mjs';
+import { say, faded, rich } from '../../../engine/pair.mjs';
+import { seg } from '../../../engine/core.mjs';
+import { tau, G, airSpeed, pipeSpeed } from '../../../engine/physics/eddy.mjs';
+import { pipe, falling } from '../draw.mjs';
+
+export const spec = { dur: 14, t0: 0.5, slow: 1 };
+export const keys = [0.6, 3.4, 6.6, 9.6, 12.6]; const VP = 5, TP = VP / G;
+
+export function draw(e) {
+  const { o, P, k, T, s, add, fmt, dark } = e, c = dark(P.extra), X = 780, Y = 420; pipe(e, { x: 290, y0: 310, y1: 640, r: 62, w: 15 }); falling(e, 290, 480, 100, 96); add('<path d="M' + (X - 150) * k + ' ' + Y * k + 'A' + 150 * k + ' ' + 105 * k + ' 0 0 1 ' + (X + 150) * k + ' ' + Y * k + 'Q' + (X + 112) * k + ' ' + (Y - 26) * k + ' ' + (X + 75) * k + ' ' + Y * k + 'Q' + X * k + ' ' + (Y - 30) * k + ' ' + (X - 75) * k + ' ' + Y * k + 'Q' + (X - 112) * k + ' ' + (Y - 26) * k + ' ' + (X - 150) * k + ' ' + Y * k + 'Z" fill="' + P.extra + '" fill-opacity=".55" stroke="' + P.ink + '" stroke-width="' + 5 * k + '" stroke-linejoin="round"/><path d="' + [-150, -75, 75, 150].map(u => 'M' + (X + u) * k + ' ' + Y * k + 'L' + (X + Math.sign(u) * 14) * k + ' ' + (Y + 128) * k).join('') + '" stroke="' + P.ink + '" stroke-width="' + 3 * k + '"/><circle cx="' + X * k + '" cy="' + (Y + 116) * k + '" r="' + 18 * k + '" fill="' + P.ground + '" stroke="' + P.ink + '" stroke-width="' + 5 * k + '"/><path d="M' + X * k + ' ' + (Y + 134) * k + 'v' + 52 * k + 'm0 0l' + -20 * k + ' ' + 44 * k + 'm' + 20 * k + ' ' + -44 * k + 'l' + 20 * k + ' ' + 44 * k + 'M' + (X - 14) * k + ' ' + (Y + 128) * k + 'L' + X * k + ' ' + (Y + 152) * k + 'L' + (X + 14) * k + ' ' + (Y + 128) * k + '" fill="none" stroke="' + P.ink + '" stroke-width="' + 7 * k + '" stroke-linecap="round"/>');
+  faded(e, seg(s, 1.4, 1.9), () => { say(e, 290, 735, 'm a = m g − k v', 38, P.main); rich(e, X, 735, ['m a = m g − c v', ['2']], 38, c, 'middle'); }); faded(e, seg(s, 2.4, 2.9), () => { say(e, 290, 795, T.linear, 32, P.ink); say(e, X, 795, T.square, 32, P.ink); }); faded(e, seg(s, 8, 8.5), () => { say(e, 290, 865, T.ends[0] + ' ' + fmt(tau() * 1000, 0) + ' ms', 34, P.main); say(e, X, 865, T.ends[1] + ' ' + fmt(TP, 1) + ' s', 34, c); }); faded(e, seg(s, 10.6, 11.1), () => { say(e, 290, 930, T.double[0], 32, P.main); say(e, X, 930, T.double[1], 32, c); });
+  const g = plot(P, o, { x: 1200 * k, y: 330 * k, w: 560 * k, h: 440 * k, xlim: [0, 4.3], ylim: [0, 1.12], xlabel: T.scaled, ylabel: T.shareV, k, ticks: { x: [0, 1, 2, 3, 4].map(v => [v, String(v)]), y: [[0, '0'], [0.5, '50'], [1, '100']] } }), u = 4.2 * seg(s, 4.2, 6.2), run = f => Array.from({ length: 81 }, (_, i) => (u * i) / 80).map(x => [x, f(x)]); add(g.axes, dotted([g.tf([0, 1]), g.tf([4.3, 1])], P.ink, k, 4)); if (u > 0) add(curve(run(airSpeed), g.tf, c, 6, k, 'stroke-dasharray="' + 16 * k + ' ' + 10 * k + '"'), curve(run(pipeSpeed), g.tf, P.main, 6, k)); faded(e, seg(s, 6, 6.4), () => { say(e, g.tf([1.35, 0])[0] / k, g.tf([0, 0.62])[1] / k, T.pipeName, 32, P.main, 'start'); say(e, 1480, 915, T.like, 32, P.main); say(e, g.tf([0.85, 0])[0] / k, g.tf([0, 1.05])[1] / k, T.airName, 32, c, 'start'); }); return { tauMs: tau() * 1000, TP, pipe1: pipeSpeed(1), air1: airSpeed(1) };
+}

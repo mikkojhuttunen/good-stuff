@@ -1,0 +1,28 @@
+// nuclei: nuclei, free neutrons and the inside of a reactor. Pure drawing; numbers come from physics/nuclear.mjs. Page units.
+//   nucleus(P, { x, y, Z, A, k, r0, seed, stretch, turn })   ball of nucleons seen from outside: radius r0 A^(1/3), share Z/A of the balls are protons (red with a cross);
+//       stretch 0..1 pulls it into two lobes along `turn` (radians)
+//   neutron(P, { x, y, k, r, color, op })                     a free neutron;  caught(P, ...): a cross over it
+//   burst(P, { x, y, r, k, op })                              short rays: energy set free
+//   vessel(P, { x, y, k, z, rods, hot })                      reactor vessel cut open, foot in the middle; rods 0..1: how deep the control rods are; hot 0..1
+//   pipe(P, pts, { k, color, w }), marks(P, pts, { k, phase, gap, color })   a pipe and dots that move along it
+import { r1, rng } from './core.mjs';
+import { mix } from './atoms.mjs';
+const c = v => r1(v), M = (pts, k) => 'M' + pts.map(q => c(q[0] * k) + ' ' + c(q[1] * k)).join('L');
+export function nucleus(P, { x, y, Z, A, k = 1, r0 = 17, seed = 'nucleus', stretch = 0, turn = 0 }) {
+  const R = r0 * Math.cbrt(A), b = r0 * 0.86, n = A < 6 ? A : Math.round(1.75 * A ** (2 / 3)), g = rng(seed), out = [], prot = Math.round((n * Z) / A), kind = Array.from({ length: n }, (_, i) => i < prot); for (let i = n - 1; i > 0; i--) { const j = Math.floor(g() * (i + 1)); [kind[i], kind[j]] = [kind[j], kind[i]]; }
+  for (let i = n - 1; i >= 0; i--) { const q = A < 6 ? 0.62 * R : (R - b * 0.6) * Math.sqrt((i + 0.35) / n), a = i * 2.39996; let u = q * Math.cos(a), v = q * Math.sin(a); if (stretch) { const w = u / R; u += stretch * R * 0.62 * Math.tanh(3 * w); v *= 1 - 0.2 * stretch - 0.38 * stretch * Math.exp(-((u / (0.5 * R)) ** 2)); } const X = x + u * Math.cos(turn) - v * Math.sin(turn), Y = y + u * Math.sin(turn) + v * Math.cos(turn);
+    out.push('<circle cx="' + c(X * k) + '" cy="' + c(Y * k) + '" r="' + c(b * k) + '" fill="' + (kind[i] ? mix(P.main, P.ground, 0.8) : mix(P.accent, P.ground, 0.35)) + '" stroke="' + P.ink + '" stroke-width="' + c(2 * k) + '"/>'); if (kind[i]) out.push('<path d="M' + c((X - b * 0.42) * k) + ' ' + c(Y * k) + 'h' + c(b * 0.84 * k) + 'M' + c(X * k) + ' ' + c((Y - b * 0.42) * k) + 'v' + c(b * 0.84 * k) + '" stroke="' + P.ground + '" stroke-width="' + c(2.6 * k) + '"/>'); }
+  return { svg: out.join(''), R, drawn: n, protons: prot };
+}
+export const neutron = (P, { x, y, k = 1, r = 14, color = null, op = 1 }) => '<circle cx="' + c(x * k) + '" cy="' + c(y * k) + '" r="' + c(r * k) + '" fill="' + (color || mix(P.accent, P.ground, 0.35)) + '" stroke="' + P.ink + '" stroke-width="' + c(3 * k) + '" opacity="' + op + '"/>';
+export const caught = (P, { x, y, k = 1, r = 14, op = 1 }) => neutron(P, { x, y, k, r, op, color: P.ground }) + '<path d="M' + c((x - r * 1.5) * k) + ' ' + c((y - r * 1.5) * k) + 'l' + c(3 * r * k) + ' ' + c(3 * r * k) + 'm0 ' + c(-3 * r * k) + 'l' + c(-3 * r * k) + ' ' + c(3 * r * k) + '" stroke="' + P.main + '" stroke-width="' + c(5 * k) + '" stroke-linecap="round" opacity="' + op + '"/>';
+export const burst = (P, { x, y, r = 60, k = 1, op = 1, n = 14, from = 0.55 }) => '<path d="' + Array.from({ length: n }, (_, i) => { const a = (i * 2 * Math.PI) / n, q = r * (i % 2 ? 1 : 0.82); return 'M' + c((x + from * r * Math.cos(a)) * k) + ' ' + c((y + from * r * Math.sin(a)) * k) + 'L' + c((x + q * Math.cos(a)) * k) + ' ' + c((y + q * Math.sin(a)) * k); }).join('') + '" stroke="' + P.extra + '" stroke-width="' + c(6 * k) + '" stroke-linecap="round" opacity="' + c(op * 100) / 100 + '"/>';
+export function vessel(P, { x, y, k = 1, z = 1, rods = 0.2, hot = 1, n = 5 }) {
+  const X = u => c((x + u * z) * k), Y = v => c((y + v * z) * k), L = v => c(v * z * k), ink = ' stroke="' + P.ink + '" stroke-width="' + L(5) + '" stroke-linejoin="round" stroke-linecap="round"', out = [];
+  out.push('<path d="M' + X(-95) + ' ' + Y(-300) + 'A' + L(95) + ' ' + L(70) + ' 0 0 1 ' + X(95) + ' ' + Y(-300) + 'V' + Y(-70) + 'A' + L(95) + ' ' + L(70) + ' 0 0 1 ' + X(-95) + ' ' + Y(-70) + 'Z" fill="' + (P.lens || mix(P.accent, P.ground, 0.3)) + '"' + ink + '/>');
+  for (let i = 0; i < n; i++) { const u = -62 + (124 * i) / (n - 1); out.push('<rect x="' + X(u - 9) + '" y="' + Y(-215) + '" width="' + L(18) + '" height="' + L(145) + '" fill="' + mix(P.extra, mix(P.ink, P.ground, 0.35), hot) + '" stroke="' + P.ink + '" stroke-width="' + L(3) + '"/>'); }
+  for (let i = 0; i < n - 1; i++) { const u = -62 + (124 * (i + 0.5)) / (n - 1), tip = -215 + 145 * rods; out.push('<path d="M' + X(u) + ' ' + Y(tip - 200) + 'V' + Y(tip) + '" stroke="' + P.ink + '" stroke-width="' + L(8) + '" stroke-linecap="butt"/>'); }
+  return out.join('');
+}
+export const pipe = (P, pts, { k = 1, color = P.ground, w = 22 } = {}) => ['<path d="' + M(pts, k) + '" fill="none" stroke="' + P.ink + '" stroke-width="' + c((w + 8) * k) + '" stroke-linejoin="round"/>', '<path d="' + M(pts, k) + '" fill="none" stroke="' + color + '" stroke-width="' + c(w * k) + '" stroke-linejoin="round" stroke-linecap="square"/>'].join('');
+export function marks(P, pts, { k = 1, phase = 0, gap = 45, color = P.ink, r = 5 } = {}) { const S = [0]; for (let i = 1; i < pts.length; i++) S.push(S[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const T = S.at(-1), out = []; for (let s = ((phase % gap) + gap) % gap; s < T; s += gap) { const j = Math.max(1, S.findIndex(v => v >= s)), u = (s - S[j - 1]) / (S[j] - S[j - 1] || 1); out.push('<circle cx="' + c((pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * u) * k) + '" cy="' + c((pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * u) * k) + '" r="' + c(r * k) + '" fill="' + color + '"/>'); } return out.join(''); }

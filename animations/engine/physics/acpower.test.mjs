@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as a from './acpower.mjs';
+const near = (x, y, e) => assert.ok(Math.abs(x - y) <= e, x + ' vs ' + y), mean = f => { let s = 0; for (let i = 0; i < 720; i++) s += f((2 * Math.PI * i) / 720) / 720; return s; };
+test('elements: a coil and a capacitor take no power on average, and their powers cancel', () => { near(mean(a.wave(a.LAG.resistor).p), 0.5, 1e-9); for (const n of ['coil', 'capacitor']) near(mean(a.wave(a.LAG[n]).p), 0, 1e-9); for (const x of [0.3, 1, 2.2]) near(a.wave(a.LAG.coil).p(x) + a.wave(a.LAG.capacitor).p(x), 0, 1e-12); });
+test('triangle: 80 and 60 give 100 and cos phi 0.8', () => { const t = a.triangle(80, 60); near(t.S, 100, 1e-12); near(t.cos, 0.8, 1e-12); near(t.I, 1.25, 1e-12); });
+test('line: the exact voltage agrees with a complex check, coils lower it and capacitors raise it', () => { const U = q => a.lineEnd({ U1: 115e3, R: 4, X: 20, P: 1e8, Q: q * 1e6 }), u = U(60), dU = (4 * 1e8 + 20 * 6e7) / u, dq = (20 * 1e8 - 4 * 6e7) / u; near(Math.hypot(u + dU, dq), 115e3, 1e-3); assert.ok(U(60) < U(0) && U(0) < U(-60)); });
+test('three phases: the voltages add up to zero and the power stays level', () => { for (const x of [0, 0.7, 2, 4.4]) { near([0, 1, 2].reduce((s, i) => s + a.three(x, i), 0), 0, 1e-12); near(a.threePower(x), 1.5, 1e-12); } });
+test('balance: too much consumption lowers the frequency, the reserve catches it, and it returns', () => { const b = a.balance({ steps: [[30, 300]] }); near((50 - b.at(30.4).f) / 0.4, (300 * 50) / (2 * 200e3), 0.012); assert.ok(b.low > 49.9 && b.low < 49.97); near(b.at(400).f, 50, 0.002); near(b.at(400).slow + b.at(400).fast, 300, 3); });
+test('line loss: what goes in is what comes out plus the heat', () => { const o = { U1: 115e3, R: 4, X: 20, P: 1e8, Q: 6e7 }, U = a.lineEnd(o), { I, loss } = a.lineLoss(o), S1 = Math.sqrt(3) * o.U1 * I, P1 = o.P + loss, Q1 = o.Q + 3 * I * I * o.X; near(Math.hypot(P1, Q1) / S1, 1, 1e-9); near(loss / 1e6, 5.77, 0.01); near(a.lineLoss({ ...o, Q: 0 }).loss / 1e6, 3.31, 0.01); assert.ok(U < o.U1); });

@@ -10,13 +10,13 @@ Each video opens with a comparison. Pause before the outcome, ask the question, 
 | 4 | [Launch at an angle](throws.md) | Can two angles give the same range? Overlay complementary launches on level ground in vacuum. | drafted (`throws`, clips `angle` and `maxrange`) · EN/FI slides (`throws`) |
 | 5 | Forces and motion | What happens when the push ends? Compare a frictionless track with a rough one. | seed |
 | 6 | [Energy on a ramp](ramp.md) | Does path shape change the final speed? Slide identical blocks through the same vertical drop without friction. | drafted (`ramp`, clip `blocks`) · EN/FI slides (ramp) |
-| 7 | Charge and distance | What happens when separation doubles? Compare equal and opposite force arrows as charges move apart and change sign. | seed |
-| 8 | Electric fields | Where does the field vanish? Add the field vectors of two equal positive charges at a movable probe. | seed |
+| 7 | Charge and distance | What happens when separation doubles? Compare equal and opposite force arrows as charges move apart and change sign. | drafted · EN/FI slides (`electric-field`) |
+| 8 | Electric fields | Where does the field vanish? Add the field vectors of two equal positive charges at a movable probe. | drafted · EN/FI slides (`electric-field`, without the probe) |
 | 9 | Current in a circuit | Is charge used up in a lamp? Count crossings on both sides in steady state. | seed |
 | 10 | Series and parallel | What changes when a second resistor is added? Compare branch currents at fixed supply voltage. | seed |
 | 11 | A compass near a magnet | Which way does north point? Move a compass around a bar magnet and flip the poles. | seed |
 | 12 | Current makes a magnetic field | What reverses when the battery flips? Watch compasses around a straight wire. | seed |
-| 13 | Electromagnetic induction | Can a stationary magnet sustain current? Move it into a closed coil, hold it still and withdraw it beside a galvanometer. | seed |
+| 13 | Electromagnetic induction | Can a stationary magnet sustain current? Move it into a closed coil, hold it still and withdraw it beside a galvanometer. | drafted (`induction`) · EN/FI slides |
 | 14 | Waves on a rope | Does the rope travel with the pulse? Track one marked point as the pulse passes. | seed |
 | 15 | Refraction | Which way does light bend? Reverse a ray at an air–glass boundary and compare angles to the normal. | seed |
 | 16 | [How fast do water waves travel?](wave-speed.md) | Change wavelength at fixed depth, then test the long-wave approximation at three depths. | drafted (`water-waves`) · EN/FI slides (`water-waves`) |

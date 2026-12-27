@@ -12,6 +12,42 @@ Small pure modules that scenes call for the physics, so a scene only draws. Depe
 | `fourier.mjs` | Real Fourier series (numeric and closed-form square, triangle, sawtooth), partial sums and single terms, DFT and FFT, windows, amplitude spectrum, epicycles for closed curves |
 | `music.mjs` | Physics of music: harmonic amplitudes of tone colours (sawtooth, square, triangle, flute, pluck) and a tone from them, cents, just intonation against equal temperament and the beat rate of the difference, beats of two tones, resonances, displacement and pressure shapes of open and closed pipes (with end correction) |
 | `optics/` | See below |
+| `circuits.mjs` | Direct-current circuits: node voltages, currents and powers (batteries with internal resistance, resistors, lamps, switches, fuses, meters, diodes, LEDs), capacitors charging in time, currents in the wires, resistor colour code |
+| `electrostatics.mjs` | Point charges: Coulomb force, field, potential, traced field lines, the place where the field vanishes; two evenly charged strips (closed formula) |
+| `lorentz.mjs` | Vector products in space; a charged particle in electric and magnetic fields: circle, spiral, step-by-step flight, velocity selector, cyclotron, relativistic factor |
+| `battery.mjs` | Lithium-ion cell: emf against charge level, inner resistance, charging with constant current and then constant voltage, packs in series and parallel |
+| `driving.mjs` | Electric car: range, charging time, kilometres per hour of charging, rolling resistance, air drag and consumption at a steady speed |
+| `heat.mjs` | Heat capacities joined by conductances, with losses; a pot of water on a hot plate or an induction hob; skin depth and surface resistance |
+| `photons.mjs` | Photon energy and wavelength; levels and jumps of hydrogen and ionised helium; which photons an atom takes; measured helium lines |
+| `climate.mjs` | Energy balance of a planet, one layer of air, black-body spectra and their overlap, forcing of carbon dioxide and the warming that follows |
+| `tipping.mjs` | Feedback sums, two climates from the reflection of ice, tipping points and hysteresis, the radiation limit of moist air, Venus |
+| `orbits.mjs` | Gravity from any number of bodies solved step by step, exact ellipse and Kepler's laws to check it, satellites, planets |
+| `galaxies.mjs` | Mass inside an orbit from the speed, uniform ball, thin disc, dark halo with a core, measured speeds and model of NGC 3198 |
+| `grid.mjs` | Swing equation of a generator on a strong grid, frequency after a loss of power, power with a phase shift, public figures of the Finnish system |
+| `turbines.mjs` | Power of falling water and of the wind, power curve of a wind turbine, Betz limit, heat in a sand store, figures of Imatra, Tainionkoski, Piiparinmäki and Pornainen |
+| `acpower.mjs` | Phase shift and power of resistor, coil and capacitor, power triangle, voltage at the end of a line, three phases, balance of production and consumption |
+| `nuclear.mjs` | Masses and binding energies, energy of fission, chain reaction, slowing down of neutrons, heat after shutdown, delayed neutrons |
+| `photoelectric.mjs` | Photoelectric effect: work functions, largest kinetic energy, stopping voltage, least-squares line for the constant of Planck |
+| `capenergy.mjs` | Energy of a capacitor: portions of charge, heat in the resistor, bent charge-voltage curve, plates pulled apart |
+| `oscillation.mjs` | mass on a spring: period, state, energies; drag solved in small steps with the heat; exact period of a pendulum with a large swing | scene `spring-energy` |
+| `sound.mjs` | sound level and intensity, several sources, distance, two tones with a phase difference, safe listening time | scene `decibels` |
+| `work.mjs` | dot product, angle between lists, work along a line and along a path, flux through a flat loop | scenes `dot-product`, `work-and-flux` |
+| `transmission.mjs` | transformer core with alternating voltage and with a battery, losses of a line (one and three phases), sliced core, best voltage | scene `transformer` |
+| `optics/snell.mjs` | refraction, critical angle, reflected share, fibre as rays (cone, bounces, spread), loss in dB/km, fastest path | scene `fibre-optics` |
+| `thermal.mjs` | spectrum of a black body, total power, visible share, colour, exchange with the surroundings, reading of a thermal camera | scene `hot-light` |
+| `chance.mjs` | ball board, binomial and Poisson distributions, polls, pulse counts, carbon-14 dating with its errors | scenes `ball-board`, `decay-chance` |
+| `shields.mjs` | range of alpha and beta particles, attenuation of photons in lead, aluminium, bone and tissue, yearly dose | scene `alpha-beta-gamma` |
+| `engines.mjs` | Carnot limit, most power of an engine, heat pumps, plants with district heat, heat stores, discs that lose their common motion | scene `heat-plant` |
+| `solar.mjs` | sunlight on a solar cell, limit of one and two layers, current and voltage, pulses of an inverter, months in Helsinki | scene `solar-cell` |
+| `cosmos.mjs` | size and age of the universe, distances, the way of light, background radiation | scene `expanding-space` |
+| `elsewhere.mjs` | everyday examples of the mathematics scenes: halving, guessing, ticket price, rain, length of the day, area of a field | clips in `exponential`, `logarithm`, `calculus`, `cross-product` |
+| `magnetism.mjs` | fields of straight wires and coils with the field of the Earth, domains, a motor with a commutator, saturation of iron | scene `magnetism` |
+| `eddy.mjs` | a magnet falling in a metal pipe: currents, braking force, final speed, heat; brakes at high speed | scene `copper-pipe` |
+| `statics.mjs` | moments, support forces, tipping angle, the forearm as a lever, overhang of a pile | scene `levers` |
+| `superposition.mjs` | pulses that meet, reflection at an end, two sources, late opposite sound, quarter-wave coating | scene `superposition` |
+| `safety.mjs` | electricity at home: overload, cord heat, short circuit, current through a person, LED resistor, rectifier | scene `home-circuits` |
+| `magnetics.mjs` | Exact field and vector potential of a current loop, bar magnet as a magnetised cylinder with field lines, flux through a coil, voltage and current induced by a moving magnet, braking force on it, evenly wound coils of any length, turning loop at any speed between flat or curved poles, straight wires, ideal transformer |
+| `calculus.mjs` | Slopes, secants, Riemann sums with their strips, Simpson integral, partial derivatives, effective value |
 | `ode.mjs` | RK4 and velocity-Verlet steps, `integrate` + `at` (precompute once, read any `t`), damped and driven oscillator with closed forms, pendulum, chain of coupled masses with normal modes |
 | `stochastic.mjs` | seeded rng (mulberry32), normal, exponential and Poisson samples, 1D and 2D random walkers, histogram, Gaussian pdf |
 | `decay.mjs` | decay law, half-life, seeded decay times, Bateman chains and rate equations for `ode.integrate`; the Rn-222 chain (`RADON_CHAIN`, `radonLambdas`), activities and single-atom jump times (`jumpTimes`, `stageAt`), tested against Runge-Kutta in `decay-chain.test.mjs` |

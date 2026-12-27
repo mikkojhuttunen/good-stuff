@@ -1,0 +1,18 @@
+// The spectrum of sunlight cut into what passes through, what turns into heat and what can be used.
+import { plot, curve, poly } from '../../../engine/plot.mjs';
+import { dotted } from '../../../engine/board.mjs';
+import { stack } from '../../../engine/bars.mjs';
+import { say, faded } from '../../../engine/pair.mjs';
+import { mix } from '../../../engine/atoms.mjs';
+import { seg } from '../../../engine/core.mjs';
+import { light, edge, split, limit, GAP, CELL, FULL } from '../../../engine/physics/solar.mjs';
+
+export const spec = { dur: 14, t0: 0.5, slow: 1 };
+export const keys = [0.8, 3.4, 6.2, 9, 12.6]; const L = edge(GAP.silicon), Q = split(), LIM = limit(GAP.silicon), REAL = CELL.P / (CELL.area * FULL), N = 120, xs = (a, b) => Array.from({ length: N + 1 }, (_, i) => a + ((b - a) * i) / N), use = l => (light(l) * l) / L;
+
+export function draw(e) {
+  const { o, P, k, T, s, add, fmt, dark } = e, g = plot(P, o, { x: 200 * k, y: 330 * k, w: 800 * k, h: 440 * k, xlim: [0.2, 2.6], ylim: [0, 1400], xlabel: T.length, ylabel: T.density, k, ticks: { x: [0.5, 1, 1.5, 2, 2.5].map(v => [v, fmt(v, 1)]), y: [0, 500, 1000].map(v => [v, String(v)]) } }), fill = (top, low, a, b, c, op) => add('<path d="' + poly([...xs(a, b).map(l => [l, top(l)]), ...xs(a, b).reverse().map(l => [l, low(l)])].map(g.tf)) + 'Z" fill="' + c + '" fill-opacity="' + op + '"/>'), z = () => 0, gray = mix(P.ink, P.ground, 0.35), on = [seg(s, 2, 2.6), seg(s, 4.6, 5.2), seg(s, 7.2, 7.8)];
+  fill(light, z, 0.2, 2.6, P.lens || P.accent, 0.3 * (1 - on[0])); if (on[0] > 0) { fill(light, z, L, 2.6, gray, 0.8 * on[0]); fill(light, z, 0.2, L, P.lens || P.accent, 0.3 * (1 - on[1])); add(dotted([g.tf([L, 0]), g.tf([L, 1250])], P.ink, k, 4)); } if (on[1] > 0) { fill(light, use, 0.2, L, P.main, 0.5 * on[1]); fill(use, z, 0.2, L, P.extra, 0.35 * on[1] + 0.4 * on[2]); } add(g.axes, curve(xs(0.2, 2.6).map(l => [l, light(l)]), g.tf, P.ink, 5, k));
+  faded(e, on[0], () => { const [x, y] = g.tf([L, 1250]); say(e, x / k + 14, y / k + 10, T.edge + ' ' + Math.round(L * 1000) + ' nm', 32, P.ink, 'start'); say(e, 815, 620, T.weak, 34, P.ink); }); faded(e, on[1], () => { say(e, 525, 445, T.extra, 34, P.main, 'start'); add('<path d="M' + 520 * k + ' ' + 442 * k + 'L' + 408 * k + ' ' + 535 * k + '" stroke="' + P.main + '" stroke-width="' + 4 * k + '"/>'); }); faded(e, on[2], () => say(e, 360, 735, T.left, 29, P.ink)); say(e, 600, 915, T.sun, 34, P.ink);
+  const X = 1250, B = 830, U = 5, parts = [[Q.used, P.extra, on[2], T.names[0]], [Q.over, P.main, on[1], T.names[1]], [Q.through, gray, on[0], T.names[2]]]; add('<rect x="' + X * k + '" y="' + (B - 100 * U) * k + '" width="' + 130 * k + '" height="' + 100 * U * k + '" fill="none" stroke="' + P.ink + '" stroke-width="' + 3 * k + '" stroke-dasharray="' + 10 * k + ' ' + 8 * k + '"/>'); say(e, X + 65, B - 100 * U - 20, T.light + ' 100', 34, P.ink); let y = 0; parts.forEach(([v, c, q, n], i) => { const h = 100 * v; faded(e, q, () => { add(stack(X * k, (B - y * U) * k, 130 * k, [{ v: h, fill: c, edge: P.ink, op: i === 1 ? 0.6 : 0.8 }], U, k)); if (i || s < 9.8) say(e, X + 155, B - (y + h / 2) * U + 12, n + ' ' + Math.round(h), 34, [dark(P.extra), P.main, P.ink][i], 'start'); }); y += h; }); const line = (v, t, n, c, d) => faded(e, seg(s, t, t + 0.4), () => { const yy = B - 100 * v * U; add('<path d="M' + (X - 20) * k + ' ' + yy * k + 'H' + (X + 148) * k + '" stroke="' + c + '" stroke-width="' + 7 * k + '"/>'); say(e, X + 160, yy + d, n + ' ' + Math.round(100 * v), 34, c, 'start'); }); faded(e, seg(s, 8, 8.4), () => { say(e, X - 20, 890, T.why[0], 30, P.ink, 'start'); say(e, X - 20, 932, T.why[1], 30, P.ink, 'start'); }); line(LIM, 9.8, T.limit, P.ink, -4); line(REAL, 11, T.real, P.accent, 30); return { Q, LIM, REAL, L };
+}

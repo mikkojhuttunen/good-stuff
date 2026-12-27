@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as a from './photoelectric.mjs';
+const near = (x, y, e) => assert.ok(Math.abs(x - y) <= e, x + ' vs ' + y), K = a.METALS.potassium;
+test('potassium: red light frees nothing, violet does, and the edge is at 541 nm', () => { assert.ok(a.kinetic(650, K) < 0); near(a.kinetic(400, K), 0.81, 0.005); near(a.edge(K).nm, 541.4, 0.2); near(a.edge(K).THz, 553.7, 0.2); near(a.kinetic(a.edge(K).nm, K), 0, 1e-9); });
+test('energy from the frequency and from the wavelength agree', () => { for (const nm of [300, 450, 650]) near(a.energy(a.freq(nm)), 1239.84198 / nm, 1e-6); });
+test('speed: 1 eV is 593 km/s', () => near(a.speed(1) / 1e3, 593.1, 0.1));
+test('current: zero at the stopping voltage, smooth through zero volts, levels off', () => { assert.equal(a.share(-0.5, 0.5), 0); near(a.share(-1e-9, 0.5), a.share(1e-9, 0.5), 1e-6); near((a.share(0, 0.5) - a.share(-1e-5, 0.5)) / 1e-5, (a.share(1e-5, 0.5) - a.share(0, 0.5)) / 1e-5, 0.01); assert.ok(a.share(3, 0.5) > 0.999); });
+test('fit: exact points give the constant of Planck; the invented measurements come within 5 %', () => { const e = a.fit(a.measured(2.1, 0)); near(e.slope, a.H, 1e-9); near(e.cut, -2.1, 1e-6); const m = a.measured(), q = a.fit(m); near(q.slope / a.H, 1, 0.05); for (const d of [1e-5, -1e-5]) assert.ok(a.sum(m, q.slope + d, q.cut) > q.sum && a.sum(m, q.slope, q.cut + 100 * d) > q.sum); });
+test('two photons of red light are enough together', () => near(a.kinetic(650, K, 2), 1.525, 0.005));
+test('error of the slope: many invented series spread as much as the formula says', () => { const v = Array.from({ length: 400 }, (_, i) => a.fit(a.measured(1.9, a.NOISE, 'series' + i)).slope), m = v.reduce((s, x) => s + x, 0) / v.length, sd = Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length); near(sd / a.slopeError(a.measured()), 1, 0.12); near(m / a.H, 1, 0.01); });

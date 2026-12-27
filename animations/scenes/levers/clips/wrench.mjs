@@ -1,0 +1,20 @@
+// A wheel nut: the distance and the direction of the force both count.
+import { arrow, angleArc } from '../../../engine/plane.mjs';
+import { plot, curve } from '../../../engine/plot.mjs';
+import { dot, dotted } from '../../../engine/board.mjs';
+import { say, faded } from '../../../engine/pair.mjs';
+import { seg, eio } from '../../../engine/core.mjs';
+import { mix } from '../../../engine/atoms.mjs';
+import { moment, RAD } from '../../../engine/physics/statics.mjs';
+import { line } from '../draw.mjs';
+
+export const spec = { dur: 14, t0: 0.5, slow: 1 };
+export const keys = [0.6, 3, 5.8, 9.2, 12.6]; const N = [860, 640], F = 300, NEED = 110, U = 1550, hex = (x, y, r, a) => Array.from({ length: 6 }, (_, i) => [x + r * Math.cos(a + (i * Math.PI) / 3), y + r * Math.sin(a + (i * Math.PI) / 3)]);
+
+export function draw(e) {
+  const { o, P, k, T, s, add, fmt, dark } = e, r = 0.2 + 0.2 * eio(seg(s, 3.8, 5)), angle = 90 - 60 * eio(seg(s, 7, 8.6)), M = moment(F, r, angle), loose = 0.16 * eio(seg(s, 5, 5.6)) * (1 - seg(s, 6.6, 7)), at = d => [N[0] - d * U * Math.cos(loose), N[1] + d * U * Math.sin(loose)], poly = (q, f, w) => '<path d="M' + q.map(p => (p[0] * k).toFixed(1) + ' ' + (p[1] * k).toFixed(1)).join('L') + 'Z" fill="' + f + '" stroke="' + P.ink + '" stroke-width="' + w * k + '" stroke-linejoin="round"/>', metal = mix(P.ink, P.ground, 0.32);
+  add('<circle cx="' + N[0] * k + '" cy="' + N[1] * k + '" r="' + 112 * k + '" fill="' + mix(P.ink, P.ground, 0.1) + '" stroke="' + P.ink + '" stroke-width="' + 4 * k + '"/>', line(k, [N, at(0.44)], P.ink, 42), line(k, [N, at(0.44)], metal, 34), '<circle cx="' + N[0] * k + '" cy="' + N[1] * k + '" r="' + 66 * k + '" fill="' + metal + '" stroke="' + P.ink + '" stroke-width="' + 4 * k + '"/>', poly(hex(...N, 42, -loose), P.extra, 4)); const q = at(r), dir = [-Math.cos(loose + angle * RAD), Math.sin(loose + angle * RAD)], tail = [q[0] - dir[0] * 190, q[1] - dir[1] * 190]; arrow(e, tail, [q[0] - dir[0] * 14, q[1] - dir[1] * 14], P.accent, 14); const lean = (90 - angle) / 60; say(e, tail[0] - 130 * lean, tail[1] - 18 - 22 * lean, 'F = 300 N', 38, P.accent); add(dot([q[0] * k, q[1] * k], P.accent, k, 13));
+  const y = 800; add(line(k, [[N[0], y], [q[0], y]], P.ink, 4), line(k, [[N[0], y - 12], [N[0], y + 12]], P.ink, 4), line(k, [[q[0], y - 12], [q[0], y + 12]], P.ink, 4)); say(e, (N[0] + q[0]) / 2, y + 46, 'r = ' + fmt(r * 100, 0) + ' cm', 36, P.ink); faded(e, seg(s, 7, 7.4), () => { angleArc(e, { x: q[0], y: q[1], r: 120, from: 0, to: angle, color: dark(P.extra), width: 6 }); say(e, q[0] + 144, q[1] - 28, fmt(angle, 0) + '°', 36, dark(P.extra), 'start'); });
+  faded(e, seg(s, 10.2, 10.7), () => { const L = r * U, h = L * Math.sin(angle * RAD), f = [N[0] - h * dir[1], N[1] + h * dir[0]], c = 24, u = [(N[0] - f[0]) / h, (N[1] - f[1]) / h]; add(dotted([[(f[0] - dir[0] * 50) * k, (f[1] - dir[1] * 50) * k], [(q[0] + dir[0] * 40) * k, (q[1] + dir[1] * 40) * k]], P.accent, k, 5), line(k, [N, f], P.main, 9), line(k, [[f[0] + u[0] * c, f[1] + u[1] * c], [f[0] + (u[0] + dir[0]) * c, f[1] + (u[1] + dir[1]) * c], [f[0] + dir[0] * c, f[1] + dir[1] * c]], P.main, 4)); say(e, (N[0] + f[0]) / 2 + 10, (N[1] + f[1]) / 2 - 30, fmt(r * Math.sin(angle * RAD) * 100, 0) + ' cm', 36, P.main, 'start'); say(e, 560, 920, T.shortest, 34, P.main); });
+  const g = plot(P, o, { x: 1200 * k, y: 330 * k, w: 560 * k, h: 440 * k, xlim: [0, 184], ylim: [0, 140], xlabel: T.angle, ylabel: T.moment + ' (Nm)', k, ticks: { x: [0, 30, 90, 150, 180].map(v => [v, v + '°']), y: [0, 60, 120].map(v => [v, String(v)]) } }), run = R => Array.from({ length: 61 }, (_, i) => 3 * i).map(d => [d, moment(F, R, d)]); add(g.axes, dotted([g.tf([0, NEED]), g.tf([184, NEED])], P.main, k, 5)); say(e, 1755, g.tf([0, 129])[1] / k, T.need, 28, P.main, 'end'); faded(e, seg(s, 6.4, 6.9), () => { add(curve(run(0.4), g.tf, P.accent, 6, k)); }); faded(e, seg(s, 1.6, 2.1), () => { add(dot(g.tf([angle, M]), P.accent, k, 15)); say(e, 1480, 915, 'M = F r sin α = ' + fmt(M, 0) + ' Nm', 42, M >= NEED ? P.accent : P.ink); }); return { M, r, angle, arm: r * Math.sin(angle * RAD) };
+}

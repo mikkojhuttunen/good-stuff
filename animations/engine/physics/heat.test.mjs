@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { network, hob, waterEnergy, skinDepth, surfaceResistance, KITCHEN } from './heat.mjs';
+const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, a + ' vs ' + b);
+test('1.5 litres from 20 to 100 °C takes half a megajoule', () => near(waterEnergy(1.5, 80), 502320, 1e-6));
+test('one capacity with a loss: the exponential solution', () => { const r = network({ C: [1000], loss: [10], room: 20, power: () => [500] }).run({ T0: [20], tEnd: 200, dt: 0.5 }); near(r.at(100).T[0], 20 + 50 * (1 - Math.exp(-1)), 1e-3); });
+test('energy is conserved in the hob model', () => { for (const [kind, P] of [['plate', 2000], ['induction', 2000], ['induction', 3500]]) { const h = hob({ kind, P }), q = h.at(h.tEnd); near(q.given / (P * h.tEnd), 1, 1e-6); assert.ok(q.T[2] >= 100 && q.lost > 0); } });
+test('same power: induction is a little ahead; efficiencies in the measured range', () => { const e = kind => { const h = hob({ kind, P: 2000 }), q = h.at(h.tEnd); return [q.stored[2] / q.given, h.tEnd]; }, a = e('plate'), b = e('induction'); assert.ok(a[0] > 0.7 && a[0] < 0.8 && b[0] > 0.75 && b[0] < 0.9 && b[1] < a[1]); assert.ok(KITCHEN.coil > 0); });
+test('switching off: the hot plate goes on heating, the induction pot does not', () => { const rise = kind => { const w = hob({ kind, P: 2000 }); let t = 0; while (w.at(t).T[2] < 80) t++; const h = hob({ kind, P: 2000, off: t, tEnd: 900, boil: false }); return Math.max(...Array.from({ length: 180 }, (_, i) => h.at(5 * i).T[2])) - 80; }; assert.ok(rise('plate') > 6 && rise('induction') < 1.5); });
+test('skin depth: thinner with a higher frequency and in magnetic steel', () => { const s = { rho: 6e-7, mu: 200 }, al = { rho: 2.8e-8 }; near(skinDepth({ ...s, f: 50 }) / skinDepth({ ...s, f: 25000 }), Math.sqrt(500), 1e-9); near(skinDepth({ rho: 1.7e-8, f: 50 }) * 1000, 9.3, 0.05); near(surfaceResistance({ ...s, f: 25000 }), s.rho / skinDepth({ ...s, f: 25000 }), 1e-12); assert.ok(surfaceResistance({ ...s, f: 25000 }) / surfaceResistance({ ...al, f: 25000 }) > 60); });

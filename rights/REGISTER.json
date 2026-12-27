@@ -134,18 +134,6 @@
       "attribution": "See kit/MANIFEST.json",
       "decisionDate": "2026-12-11",
       "note": "Written only by tools/sync-kit.mjs after graphics-styles' reuse gate passes. Empty until a source record is current."
-    },
-    {
-      "id": "legacy:FYS_1400_Optics.pdf",
-      "paths": [
-        "FYS_1400_Optics.pdf"
-      ],
-      "origin": "unknown",
-      "rightsStatus": "review-required",
-      "license": null,
-      "attribution": null,
-      "decisionDate": "2026-12-11",
-      "note": "2021 upload from before this register. Old version; owner decision 2026-12-11: leave for now, delete later."
     }
   ]
 }

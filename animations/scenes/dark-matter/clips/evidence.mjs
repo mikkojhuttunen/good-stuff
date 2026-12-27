@@ -1,0 +1,18 @@
+// The other evidence: moving galaxies in clusters, bent light, colliding clusters, the oldest light. And what is not known.
+import { haze, small, arc } from '../../../engine/galaxies.mjs';
+import { body } from '../../../engine/orbits.mjs';
+import { say, faded } from '../../../engine/pair.mjs';
+import { vector } from '../../../engine/vectors.mjs';
+import { seg, rng, eio } from '../../../engine/core.mjs';
+
+export const spec = { dur: 12, t0: 0.5, slow: 1 };
+export const keys = [1.4, 3.9, 6.7, 8.9, 11]; const X = 500, Y = 575, AT = [0, 2.4, 4.9, 7.4, 9.8];
+
+export function draw(e) {
+  const { P, k, T, s, add, dark } = e, on = i => seg(s, AT[i] - 0.25, AT[i] + 0.25) * (i < 3 ? 1 - seg(s, AT[i + 1] - 0.3, AT[i + 1]) : 1);
+  if (s < 2.4) faded(e, s < 0.25 ? 1 : on(0), () => { const q = rng('cluster'); for (let i = 0; i < 26; i++) { const r = 60 + 230 * q(), g = 2 * Math.PI * q(), f = 2 * Math.PI * q(), a = 40 + 30 * q(), w = Math.sin(1.5 * s + f), tx = Math.cos(g + 1.4), ty = Math.sin(g + 1.4), px = X + r * Math.cos(g) + a * w * tx, py = Y + r * Math.sin(g) + a * w * ty, z = 60 * Math.cos(1.5 * s + f); add(vector(px * k, py * k, (px + z * tx) * k, (py + z * ty) * k, { color: P.accent, k, width: 4, o: e.o }), small(P, { x: X + r * Math.cos(g) + a * w * tx, y: Y + r * Math.sin(g) + a * w * ty, r: 13 + 8 * q(), k, turn: 180 * q() })); } say(e, X, 945, T.moving, 30, P.accent); });
+  if (s > 2 && s < 4.95) faded(e, on(1), () => { const d = seg(s, 2.6, 3.6); add(haze(P, { x: X, y: Y, r: 190, k, op: 0.45 })); for (const [i, g] of [0, 1.3, 2.6, 3.9, 5.2].entries()) add(small(P, { x: X + 75 * Math.cos(g), y: Y + 60 * Math.sin(g), r: 18, k, turn: 40 * i })); for (const [r, a, b] of [[215, 0.5, 1.15], [215, 3.7, 4.2], [255, 2.1, 2.5], [255, 5.4, 5.85]]) add(arc(P, { x: X, y: Y, r, from: (a + b) / 2 - ((b - a) / 2) * d - 0.02, to: (a + b) / 2 + ((b - a) / 2) * d + 0.02, k, width: 11 })); say(e, X, 885, T.arcs, 30, P.accent); say(e, X, 930, T.greyMass, 30, P.ink); });
+  if (s > 4.6 && s < 7.45) faded(e, on(2), () => { const u = seg(s, 5, 6.6), d = -210 + 420 * u, gas = d < 0 ? d * 0.9 : 85 * eio(seg(d, 0, 210)); for (const m of [1, -1]) add(haze(P, { x: X + m * d, y: Y, r: 125, k, op: 0.5 })); for (const m of [1, -1]) { add('<ellipse cx="' + ((X + m * gas) * k).toFixed(1) + '" cy="' + (Y * k).toFixed(1) + '" rx="' + (62 * k).toFixed(1) + '" ry="' + (78 * k).toFixed(1) + '" fill="' + P.main + '" fill-opacity=".45" stroke="' + P.main + '" stroke-width="' + (4 * k).toFixed(1) + '"/>'); for (const [x, y] of [[-40, -50], [35, -20], [-10, 40], [45, 60], [-60, 15]]) add(small(P, { x: X + m * d + x, y: Y + y, r: 13, k, turn: x })); } say(e, X, 800, T.gasStays, 30, P.main); say(e, X, 845, T.massGoes, 30, P.ink); });
+  if (s > 7.1) faded(e, on(3) * (s > 9.5 ? 1 - 0.75 * seg(s, 9.5, 10) : 1), () => { const q = rng('oldest'); add(body(P, { x: X, y: Y, r: 265, k, color: P.lens || P.accent })); for (let i = 0; i < 150; i++) { const r = 245 * Math.sqrt(q()), g = 2 * Math.PI * q(), w = 7 + 13 * q(), z = q(); add('<circle cx="' + ((X + r * Math.cos(g)) * k).toFixed(1) + '" cy="' + ((Y + r * Math.sin(g)) * k).toFixed(1) + '" r="' + (w * k).toFixed(1) + '" fill="' + (z < 0.5 ? P.accent : P.extra) + '" fill-opacity=".55"/>'); } say(e, X, 895, T.spots, 30, P.ink); }); if (s > 9.6) faded(e, seg(s, 9.6, 10.1), () => say(e, X, Y + 90, '?', 260, P.main));
+  T.list.forEach((q, i) => faded(e, i ? seg(s, AT[i] - 0.1, AT[i] + 0.4) : 1, () => { const y = 330 + 130 * i; say(e, 1080, y, q[0], 38, i === 4 ? P.main : P.ink, 'start'); say(e, 1080, y + 42, q[1], 29, P.ink, 'start'); })); return { list: T.list.length };
+}

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as a from './nuclear.mjs';
+const near = (x, y, e) => assert.ok(Math.abs(x - y) <= e, x + ' vs ' + y);
+test('binding energies agree with the tables', () => { near(a.per('He-4'), 7.074, 0.002); near(a.per('Fe-56'), 8.79, 0.002); near(a.per('U-235'), 7.591, 0.002); near(a.per('Pb-208'), 7.867, 0.002); });
+test('fission: masses and binding energies give the same 173 MeV', () => { const q = a.released(a.FISSION.before, a.FISSION.after); near(q, 173.3, 0.1); near(a.bound('Ba-141') + a.bound('Kr-92') - a.bound('U-235'), q, 1e-6); });
+test('nucleons and charge are the same before and after', () => { const M = a.MASS; assert.equal(M['Ba-141'][0] + M['Kr-92'][0], 92); assert.equal(M['Ba-141'][1] + M['Kr-92'][1] + 3, 236); });
+test('neutrons: 2 MeV is 20 000 km/s, thermal 2.2 km/s, 18 collisions between', () => { near(a.speed(a.FAST) / 1e3, 19560, 20); near(a.speed(a.SLOW), 2187, 5); near(a.collisions(a.FAST, a.SLOW), 18.2, 0.05); });
+test('a large reactor splits a few kilograms in a day', () => { const b = a.burnt(a.OL3.thermal); near(b.kgPerDay, 4.5, 0.1); near(b.coalPerDay / 1e6, 14.9, 0.1); near(b.gramsLost, 4.1, 0.1); near(b.perSecond / 1e20, 1.34, 0.01); });
+test('heat after shutdown: 6 %, about 1 % after an hour, under half a per cent after a day', () => { near(a.afterheat(1), 0.06, 0.001); near(a.afterheat(3600), 0.0101, 0.0003); near(a.afterheat(86400), 0.0044, 0.0002); });
+test('kinetics: steady without a change, and the slow growth follows the inhour equation', () => { near(a.kinetics({ rho: 0 }).end, 1, 1e-6); near(a.BETA, 0.0065, 1e-4); const k = a.kinetics({ rho: 0.001, tEnd: 300 }), T = 40 / Math.log(k.at(290) / k.at(250)); near(a.inhour(T), 0.001, 1e-5); near(k.when(2), 19.8, 0.3); near(a.prompt(0.001, 0.0693), 2, 0.01); });
+test('kinetics: warming that lowers k stops the growth', () => { const k = a.kinetics({ rho: 0.001, feedback: 0.001, tEnd: 600 }); near(k.end, 2, 0.01); });

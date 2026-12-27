@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as m from './statics.mjs';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, a + ' vs ' + b);
+test('moments, lever and supports', () => { near(m.moment(300, 0.4), 120, 1e-9); near(m.moment(300, 0.4, 30), 60, 1e-9); near(m.balanceAt(30, 2, 75), 0.8, 1e-12); near(m.handForce(), 350, 1e-9); for (const x of [0, 1, 2.7, 4]) { const [a, b] = m.plankForces(x); near(a + b, 90 * m.G, 1e-9); near(a * m.PLANK.L, m.PLANK.mass * m.G * (4 - 2.5) + m.PLANK.person * m.G * (4 - x), 1e-9); } near(m.plankForces(m.plankLimit())[0], 0, 1e-9); });
+test('tipping: at the limit the centre of mass is above the lower wheel', () => { for (const [w, h] of [[2, 1], [2, 2.2]]) { const a = m.tipAngle(w, h) * m.RAD; near((-w / 2) * Math.cos(a) + h * Math.sin(a), 0, 1e-12); } });
+test('arm: moments about the shoulder side of the elbow cancel', () => { const a = m.ARM, F = m.muscle(), J = m.joint(); near(F * a.tendon - a.load * m.G * a.reach - a.forearm * m.G * a.middle, 0, 1e-9); near(F - J - (a.load + a.forearm) * m.G, 0, 1e-9); const p = 0.1; near(F * (a.tendon - p) + J * p - a.load * m.G * (a.reach - p) - a.forearm * m.G * (a.middle - p), 0, 1e-9); });
+test('books: the centre of mass of the books above is exactly over the edge below', () => { const x = n => m.overhang(n), N = 6; for (let j = 1; j <= N; j++) { const edge = x(N) - x(j); let s = 0; for (let i = 1; i <= j; i++) s += x(N) - x(i - 1) - 0.5; near(s / j, edge, 1e-12); } near(m.overhang(4), 25 / 24, 1e-12); assert.equal(m.booksFor(1), 4); assert.equal(m.booksFor(2), 31); });

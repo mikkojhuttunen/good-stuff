@@ -1,0 +1,15 @@
+// The circuits: a 6 V battery and lamps of 12 ohms (one of 24 ohms in the later clips). No drawing here.
+import { circuit } from '../../engine/circuit.mjs';
+export const E0 = 6, R = 12, R2 = 24, FULL = 3, GONE = 1e9;
+const lamp = (id, from, to, o = {}) => ({ id, type: 'lamp', from, to, R, full: FULL, ...o }), Y = 3.4;
+export const one = (closed = true) => circuit({ parts: [{ id: 'B', type: 'battery', from: [4, Y], to: [2, Y], emf: E0 }, { id: 'S', type: 'switch', from: [2, Y], to: [0, Y], closed }, { id: 'A1', type: 'ammeter', from: [0, 0], to: [2, 0] }, lamp('L', [2, 0], [4, 0]), { id: 'A2', type: 'ammeter', from: [4, 0], to: [6, 0] }], wires: [[[0, Y], [0, 0]], [[6, 0], [6, Y], [4, Y]]] });
+export const single = () => circuit({ parts: [{ id: 'B', type: 'battery', from: [4, Y], to: [2, Y], emf: E0 }, lamp('L1', [0, 0], [2, 0]), { id: 'A', type: 'ammeter', from: [2, 0], to: [4, 0] }], wires: [[[2, Y], [0, Y], [0, 0]], [[4, 0], [6, 0], [6, Y], [4, Y]]] });
+export const series = (gone = false) => circuit({ parts: [{ id: 'B', type: 'battery', from: [4, Y], to: [2, Y], emf: E0 }, lamp('L1', [0, 0], [2, 0]), { id: 'A', type: 'ammeter', from: [2, 0], to: [4, 0] }, lamp('L2', [4, 0], [6, 0], gone ? { R: GONE } : {})], wires: [[[2, Y], [0, Y], [0, 0]], [[6, 0], [6, Y], [4, Y]]] });
+export const parallel = (gone = false, n = 2) => circuit({ parts: [{ id: 'B', type: 'battery', from: [5, Y + 0.4], to: [3, Y + 0.4], emf: E0 }, { id: 'A', type: 'ammeter', from: [3, Y + 0.4], to: [1, Y + 0.4] }, lamp('L1', [2, 0], [4, 0]), ...(n > 1 ? [lamp('L2', [2, 1.9], [4, 1.9], gone ? { R: GONE } : {})] : [])], wires: [[[1, Y + 0.4], [1, 0], [2, 0]], [[4, 0], [5, 0], [5, Y + 0.4]], ...(n > 1 ? [[[1, 1.9], [2, 1.9]], [[4, 1.9], [5, 1.9]]] : [])] });
+export const LOOP = circuit({ parts: [{ id: 'B', type: 'battery', from: [0, 4], to: [0, 0], emf: E0, label: '6 V', side: -1 }, lamp('L1', [0, 0], [4.6, 0], { label: '12 Ω', side: -1 }), lamp('L2', [4.6, 0], [4.6, 4], { R: R2, label: '24 Ω' })], wires: [[[4.6, 4], [0, 4]]] });
+export const RI = 1, loaded = n => circuit({ parts: [{ id: 'B', type: 'battery', from: [0, 4], to: [0, 2], emf: E0 }, { id: 'r', type: 'resistor', from: [0, 2], to: [0, 0], R: RI }, ...Array.from({ length: n }, (_, i) => lamp('L' + i, [2 + 1.4 * i, 0], [2 + 1.4 * i, 4]))], wires: [[[0, 0], [2 + 1.4 * (n - 1), 0]], [[0, 4], [2 + 1.4 * (n - 1), 4]]] });
+export const both = (a, b) => (a * b) / (a + b);
+// Voltage along the loop of LOOP: u from 0 to 6, one unit a side of the picture (battery, half wire + lamp ..., wire back).
+export const STOPS = [[0, 0], [0.4, 0], [0.6, 6], [1.85, 6], [2.15, 4], [3.85, 4], [4.15, 0], [6, 0]];
+export const along = u => { for (let i = 1; i < STOPS.length; i++) if (u <= STOPS[i][0]) { const [a, b] = [STOPS[i - 1], STOPS[i]]; return a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]); } return 0; };
+export const spot = u => (u < 1 ? [0, 4 - 4 * u] : u < 3 ? [(4.6 * (u - 1)) / 2, 0] : u < 5 ? [4.6, 2 * (u - 3)] : [4.6 * (6 - u), 4]);

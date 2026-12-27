@@ -1,0 +1,16 @@
+// Paper, aluminium and lead: which of them stops what?
+import { say, faded } from '../../../engine/pair.mjs';
+import { seg } from '../../../engine/core.mjs';
+import { alpha, beta, gamma, plate, source } from '../../../engine/shields.mjs';
+import { through, stops, betaRange, DENSITY, CAESIUM } from '../../../engine/physics/shields.mjs';
+import { LEAD, AL } from '../setup.mjs';
+
+export const spec = { dur: 14, t0: 0.5, slow: 1 };
+export const keys = [1.6, 4, 6.4, 9, 12.4]; const Y = [370, 560, 750], X0 = 235, PX = [410, 650, 885], END = 1130, V = 420, GAP = 0.42, ON = [2, 4.4, 6.8, 9.4], PXCM = 34, DEEP = stops(40, 'lead', CAESIUM, 7), ALU = through([['aluminium', AL]], CAESIUM), SHARE = LEAD.map(x => through([['aluminium', AL], ['lead', x]], CAESIUM));
+
+export function draw(e) {
+  const { P, k, T, s, add, fmt, dark } = e, on = ON.map(t => seg(s, t, t + 0.3)), w = PXCM * (LEAD[0] + (LEAD[1] - LEAD[0]) * seg(s, 9.4, 9.9)), shown = i => (s >= ON[i] ? 1 : 0); Y.forEach((y, j) => { source(e, { x: 180, y }); say(e, 180, y + 76, T.names[j], 30, P.ink); });
+  if (on[0] > 0) faded(e, on[0], () => { plate(e, { x: PX[0], y: 560, w: 9, h: 540, kind: 'paper' }); say(e, PX[0], 275, T.paper, 32, P.ink); }); if (on[1] > 0) faded(e, on[1], () => { plate(e, { x: PX[1], y: 560, w: 20, h: 540, kind: 'aluminium' }); say(e, PX[1], 275, T.aluminium, 32, P.ink); }); if (on[2] > 0) faded(e, on[2], () => { plate(e, { x: PX[2] + w / 2, y: 560, w, h: 540, kind: 'lead' }); say(e, PX[2] + w / 2, 275, T.lead + ' ' + (s < 9.4 ? LEAD[0] : LEAD[1]) + ' cm', 32, P.ink); });
+  for (let j = 0; j < 3; j++) for (let n = 0; n < 40; n++) { const t0 = n * GAP - 1.8 + 0.1 * j, x = X0 + (s - t0) * V; if (x < X0 || x > END) continue; let stop = END; const reach = i => t0 + (PX[i] - X0) / V; if (j === 0 && reach(0) >= ON[0]) stop = PX[0] - 16; else if (j < 2 && reach(1) >= ON[1]) stop = PX[1] - 20; else if (j === 2 && n % 10 === 4 && reach(1) >= ON[1]) stop = PX[1]; else if (reach(2) >= ON[2]) stop = j < 2 ? PX[2] - 14 : Math.min(END, DEEP[n] * PXCM < (reach(2) < ON[3] ? LEAD[0] * PXCM : w) ? PX[2] + DEEP[n] * PXCM : END); if (x > stop) { const f = 1 - (x - stop) / 60; if (f > 0) add('<circle cx="' + stop * k + '" cy="' + Y[j] * k + '" r="' + 18 * k + '" fill="none" stroke="' + P.main + '" stroke-opacity="' + f.toFixed(2) + '" stroke-width="' + 5 * k + '"/>'); continue; } if (j === 0) alpha(e, x, Y[j], 12); else if (j === 1) beta(e, x, Y[j], 11); else gamma(e, x, Y[j]); }
+  add('<path d="M' + 1160 * k + ' ' + 290 * k + 'V' + 830 * k + '" stroke="' + P.ink + '" stroke-width="' + 6 * k + '"/>'); say(e, 1200, 275, T.arrives, 34, P.ink, 'start'); const g = s < ON[1] ? 1 : s < ON[2] ? ALU : s < ON[3] ? SHARE[0] : SHARE[1], pc = v => (v === 0 ? '0 %' : v === 1 ? '100 %' : v > 0.01 ? fmt(100 * v, 0) + ' %' : fmt(100 * v, 1) + ' %'); [[shown(0) ? 0 : 1, T.stopA, shown(0)], [shown(1) ? 0 : 1, T.stopB, shown(1)], [g, T.stopC, shown(2)]].forEach(([v, a, q], j) => { say(e, 1200, Y[j] + 10, pc(v), 56, v ? P.main : P.accent, 'start'); if (q) say(e, 1400, Y[j] + 6, a, 34, P.ink, 'start'); }); return { share: SHARE, alu: ALU, beta: (10 * betaRange(1)) / DENSITY.aluminium, betaHard: (10 * betaRange(2.28)) / DENSITY.aluminium };
+}

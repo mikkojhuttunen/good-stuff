@@ -29,3 +29,4 @@ One note per idea, from [`../../_idea-template.md`](../../_idea-template.md), na
 | [The green flash with a mirage](mirage-flash.md) | refraction and mirages (section to be named) | to be checked | built (scene `mirage-flash`) · EN/FI slides (`mirage-flash`) |
 | [Twilight sky colours and white nights](twilight-sky.md) | scattering in the atmosphere (section to be named) | to be checked | built (scene `twilight-sky`) · EN/FI slides (`twilight-sky`) |
 | [Noctilucent clouds](noctilucent.md) | scattering in the atmosphere (section to be named) | to be checked | built (scene `noctilucent`) · EN/FI slides (`noctilucent`) |
+| [From the drawing to the lab: an optical table](optical-table.md) | interferometers, law of reflection (section to be named) | to be checked | drafted (scene `optical-table`) · EN/FI slides (`optical-table`) |

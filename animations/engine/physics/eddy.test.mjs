@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as m from './eddy.mjs';
+import { magnet } from './magnetics.mjs';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, a + ' vs ' + b);
+test('the energy that the currents turn into heat is the work of the weight', () => { const s = m.SET, v = m.finalSpeed(), b = s.inner + s.wall / 2, n = 2000, d = 0.16 / n; let P = 0; for (let i = 0; i < n; i++) { const j = m.ring(s, -0.08 + (i + 0.5) * d, v); P += (j * j * 2 * Math.PI * b * d) / (s.sigma * s.wall); } near(P / (m.massOf() * m.G * v), 1, 1e-3); });
+test('motion: a small step solution agrees', () => { const s = m.SET, k = m.dragK(), M = m.massOf(); let v = 0, z = 0; const dt = 2e-5; for (let i = 0; i < 5000; i++) { const w = v + (dt / 2) * (m.G - (k * v) / M); z += dt * w; v += dt * (m.G - (k * w) / M); } near(v / m.speed(0.1), 1, 1e-4); near(z / m.fallen(0.1), 1, 1e-3); near(m.fallen(m.fallTime()), s.h, 1e-9); near(m.freeTime(0.5), 0.319, 0.001); });
+test('far from a small magnet the radial field is that of a dipole; the currents above and below run opposite ways', () => { const B = magnet({ Br: 1.3, a: 0.002, L: 0.002 }), z = 0.05, r = 0.02, R = Math.hypot(z, r); near(B.B(r, z)[0] / ((3e-7 * B.moment * z * r) / R ** 5), 1, 0.01); assert.ok(m.ring(m.SET, 0.01, 1) > 0 && m.ring(m.SET, -0.01, 1) < 0); near(m.ring(m.SET, 0.01, 1), -m.ring(m.SET, -0.01, 1), 1e-6 * m.ring(m.SET, 0.01, 1)); });
+test('brake: grows with speed, has a top at the critical speed, falls after it', () => { near(m.hump(1, 1), 1, 1e-12); assert.ok(m.hump(0.5, 1) < 1 && m.hump(2, 1) < 1); near(m.hump(0.01, 1), 0.02, 1e-5); near(m.critical(5.8e7, 0.0015), 18.3, 0.1); near(m.airSpeed(1), 0.762, 0.001); near(m.pipeSpeed(1), 0.632, 0.001); });
+test('a measured fall: Levin, da Silveira and Rizzato (2006), magnets of 6 g in a copper pipe', () => { for (const [n, cms] of [[1, 7.4], [2, 6.4], [3, 7.2]]) { const s = { a: 0.00635, L: n * 0.00635, Br: 1.1, rho: 7459, inner: 0.00785, wall: 0.0019, h: 1.7, sigma: 1 / 1.75e-8 }; near((m.finalSpeed(s) * 100) / cms, 1, 0.15); } });

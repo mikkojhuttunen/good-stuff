@@ -44,7 +44,3 @@ Git is the wrong store for video. Rendered files go to **GitHub Releases** (or P
 ## If something leaked
 
 Stop pushing. Tell the owner. Removing a file from the latest commit does not remove it from history; the history must be rewritten and any forks or caches considered. Rotate any secret.
-
-## Existing item awaiting a decision
-
-`FYS_1400_Optics.pdf` predates these rules (2021 upload). Its rights are unrecorded, so the register marks it `review-required`. By owner decision (2026-12-11) it stays for now as an old version and will be deleted later; `check-public --strict` fails until then.

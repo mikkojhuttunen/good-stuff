@@ -1,7 +1,7 @@
 # Animation to-do
 
 Focus areas, in this order of attention: **optics, laser physics, solid-state physics, statistical physics, nuclear physics, music.**
-The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; all 49 scenes have click-through slides in English and Finnish. Next up are forces and motion and the water-wave particle paths.
+The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; all 92 scenes have click-through slides in English and Finnish. Next up are forces and motion and the water-wave particle paths.
 
 ## Gate: test the framework with a few demos first
 
@@ -36,6 +36,12 @@ Demo set (about nine clips, a day or two of work):
 
 Exit criteria for the gate: the owner has seen each demo rendered, has used at least one in a real talk or test deck, and has said in one sentence what to change in the look. Changes to the engine, the palettes or the layout go in first (`DECISIONS.md`), then scale up. Record the decision in `DECISIONS.md` under "Fixed".
 
+## Finnish school curriculum
+
+The map of topics and gaps is in [`../themes/curriculum-fi/`](../themes/curriculum-fi/). Biggest gaps: electricity (FY6; so far `capacitor`), magnetism (FY7; induction is drafted in `induction`, alternating voltage in `generator`), photons and spectra (FY8), and all of mathematics.
+
+The drawing tools come first; their rules, status and order are in [`engine/demos/README.md`](engine/demos/README.md). Circuits, magnets, coils and the first mathematics pictures (`calculus`) are done.
+
 ## After the gate: topics by area
 
 Each item is a scene (clips + tests + README) and, where needed, a physics module in `engine/physics/` with an analytic test. Ordered roughly by cost and by how often a course needs it.
@@ -44,6 +50,7 @@ Each item is a scene (clips + tests + README) and, where needed, a physics modul
 - Done: ray tracing 1D/2D/3D, lenses, mirrors, beamsplitters, prisms, Gaussian beams, phase and interference, HG/LG rays.
 - Done: diffraction by single and double slits (`diffraction` scene, `diffraction.mjs`).
 - Done: N-slit grating with envelope × interference (`grating`), rectangular aperture in 2D (`rect-aperture`, image through `engine/png.mjs`).
+- Done: semi-3D optical table with a Michelson interferometer and a tilting mirror (`optical-table`, `engine/table3d.mjs`). Next on the table: lens telescope, grating spectrometer, prism.
 - Done: circular aperture, Airy pattern and the Rayleigh limit (`airy`, `besselJ1` in `diffraction.mjs`).
 - Next: 2D arrays of apertures, grating resolving power and blaze, angular spectrum propagation, Fresnel diffraction, thin films and etalons, polarisation with Jones matrices (waveplates, polarisers), imaging with two lenses (4f, microscope), fibre modes and total internal reflection, dispersion and chromatic aberration scenes.
 - Modules: `diffraction.mjs` (exists), `jones.mjs`, aspheric and GRIN surfaces for the tracer.

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as m from './safety.mjs';
+import { solve } from './circuits.mjs';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, a + ' vs ' + b);
+test('devices: two fit under the fuse, three do not', () => { assert.ok(m.total(2) < m.FUSE && m.total(3) > m.FUSE); near(m.total(3) * m.U, 4500, 1e-9); });
+test('cord: twice the current, four times the heat; short circuit: energy in the copper', () => { near(m.cordHeat(16) / m.cordHeat(8), 4, 1e-12); const I = m.shortCurrent(), C = m.COPPER.density * m.CORD.area * m.COPPER.c; let T = 20, t = 0; while (T < 160) { T += ((I * I * m.COPPER.rho * (1 + m.COPPER.alpha * (T - 20))) / m.CORD.area / C) * 1e-5; t += 1e-5; } near(t, m.timeTo(160, I), 1e-3); near(m.wireTemp(t, I), 160, 0.5); const over = m.total(3) / m.FUSE; assert.ok(over > m.HOLD && over < m.TRIPS); });
+test('body: a fuse does not notice what kills, a residual-current device does', () => { const I = m.bodyCurrent(m.BODY.wet); assert.ok(I < m.FUSE / 50 && I > 5 * m.RCD.trip); assert.ok(m.bodyCurrent(m.BODY.dry) > 3 * m.RCD.trip); });
+test('LED: resistor, and the same current from the circuit solver', () => { near(m.ledResistor(), 350, 1e-9); const c = solve([{ id: 'B', type: 'battery', a: '0', b: '1', emf: 9 }, { id: 'R', type: 'resistor', a: '1', b: '2', R: 345 }, { id: 'D', type: 'led', a: '2', b: '0', Vf: 2, r: 5 }]); near(c.I.D, 0.02, 1e-6); const back = solve([{ id: 'B', type: 'battery', a: '1', b: '0', emf: 9 }, { id: 'R', type: 'resistor', a: '1', b: '2', R: 345 }, { id: 'D', type: 'led', a: '2', b: '0', Vf: 2, r: 5 }]); near(back.I.D, 0, 1e-6); });
+test('rectifier: never negative, capacitor keeps the voltage up; ripple below I T / C', () => { let lo = 99, hi = 0; for (let i = 0; i < 2000; i++) { const t = 0.02 + i * 1e-5; for (const k of ['one', 'four', 'smooth']) assert.ok(m.rectified(t, k) >= 0); const u = m.rectified(t, 'smooth'); lo = Math.min(lo, u); hi = Math.max(hi, u); } near(hi, 8.6, 1e-3); assert.ok(hi - lo < (m.CHARGER.I * 0.01) / m.CHARGER.C && hi - lo > 1); });

@@ -7,6 +7,7 @@ my-scene/
   my-scene.mjs      the scene: lists the clips and the words, calls makeScene (engine/scene-kit.mjs)
   text.mjs          English and Finnish words, one object per language
   clips/demo.mjs    one module per clip: spec { dur, t0, slow }, params, draw(e) that draws one moment
+  clips/elsewhere.mjs  template for "the same mathematics elsewhere", five slides; delete it if you do not need it
   my-scene.test.mjs the minimum tests every scene passes
 ```
 
