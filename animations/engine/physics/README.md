@@ -47,6 +47,7 @@ Small pure modules that scenes call for the physics, so a scene only draws. Depe
 | `statics.mjs` | moments, support forces, tipping angle, the forearm as a lever, overhang of a pile | scene `levers` |
 | `superposition.mjs` | pulses that meet, reflection at an end, two sources, late opposite sound, quarter-wave coating | scene `superposition` |
 | `safety.mjs` | electricity at home: overload, cord heat, short circuit, current through a person, LED resistor, rectifier | scene `home-circuits` |
+| `fusion.mjs` | mass and energy of light nuclei, the Sun, the electric hill between protons, tunnelling | scene `fusion` |
 | `magnetics.mjs` | Exact field and vector potential of a current loop, bar magnet as a magnetised cylinder with field lines, flux through a coil, voltage and current induced by a moving magnet, braking force on it, evenly wound coils of any length, turning loop at any speed between flat or curved poles, straight wires, ideal transformer |
 | `calculus.mjs` | Slopes, secants, Riemann sums with their strips, Simpson integral, partial derivatives, effective value |
 | `ode.mjs` | RK4 and velocity-Verlet steps, `integrate` + `at` (precompute once, read any `t`), damped and driven oscillator with closed forms, pendulum, chain of coupled masses with normal modes |

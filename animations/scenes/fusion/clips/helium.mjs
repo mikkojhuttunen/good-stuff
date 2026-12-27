@@ -1,0 +1,14 @@
+// Four hydrogen nuclei weigh more than the helium nucleus they make.
+import { say, faded } from '../../../engine/pair.mjs';
+import { seg, eio } from '../../../engine/core.mjs';
+import { light, burst } from '../../../engine/nuclei.mjs';
+import { mix } from '../../../engine/atoms.mjs';
+import { choices } from '../../../engine/story.mjs';
+import { HELIUM, sunRates } from '../../../engine/physics/fusion.mjs';
+export const spec = { dur: 22, t0: 0.5, slow: 1 };
+export const keys = [2.6, 6.8, 11.2, 15.4, 19.2];
+export function draw(e) {
+  const { P, k, T, s, add, fmt, dark } = e, u = eio(seg(s, 4.4, 6)), t = 0.13 * eio(seg(s, 4.8, 6.2)), C = [640, 470], L = 330, end = d => [C[0] + d * L * Math.cos(t), C[1] - d * L * Math.sin(t)], pan = ([x, y]) => add('<path d="M' + x * k + ' ' + y * k + 'l' + -105 * k + ' ' + 105 * k + 'h' + 210 * k + 'z" fill="none" stroke="' + P.ink + '" stroke-width="' + 4 * k + '" stroke-linejoin="round"/><path d="M' + (x - 125) * k + ' ' + (y + 105) * k + 'h' + 250 * k + 'q' + -20 * k + ' ' + 40 * k + ' ' + -125 * k + ' ' + 40 * k + 't' + -125 * k + ' ' + -40 * k + 'z" fill="' + mix(P.ink, P.ground, 0.15) + '" stroke="' + P.ink + '" stroke-width="' + 4 * k + '"/>'), a = end(-1), b = end(1);
+  add('<path d="M' + a[0] * k + ' ' + a[1] * k + 'L' + b[0] * k + ' ' + b[1] * k + '" stroke="' + P.ink + '" stroke-width="' + 10 * k + '" stroke-linecap="round"/><path d="M' + C[0] * k + ' ' + (C[1] - 14) * k + 'V' + 700 * k + 'M' + 540 * k + ' ' + 700 * k + 'H' + 740 * k + '" stroke="' + P.ink + '" stroke-width="' + 10 * k + '" stroke-linecap="round"/>'); pan(a); pan(b); [-66, -22, 22, 66].forEach((d, i) => add(light(P, { x: a[0] + d, y: a[1] + 78, Z: 1, A: 1, k, r: 20 }))); add(light(P, { x: b[0], y: b[1] + 60, Z: 2, A: 4, k, r: 22 }));
+  say(e, a[0], 716, '4 H', 38, P.ink); say(e, b[0], 716, 'He', 38, P.ink); choices(e, seg(s, 0.5, 1) * (1 - seg(s, 3.4, 3.8)), T.answers.helium, 420, 800); faded(e, seg(s, 6, 6.5), () => { say(e, a[0], 762, fmt(HELIUM.before, 4) + ' u', 34, P.accent); say(e, b[0], 762, fmt(HELIUM.after, 4) + ' u', 34, P.accent); }); faded(e, seg(s, 6, 6.5), () => say(e, C[0], 330, T.change, 32, P.ink)); faded(e, seg(s, 9, 9.5), () => say(e, 120, 840, T.missing + ' ' + fmt(HELIUM.lost, 4) + ' u = ' + fmt(HELIUM.share * 100, 1) + ' %', 38, P.main, 'start')); faded(e, seg(s, 13, 13.5), () => { say(e, 120, 896, 'E = m c²: ' + fmt(HELIUM.MeV, 1) + ' MeV', 38, dark(P.extra), 'start'); add(burst(P, { x: b[0], y: b[1] + 58, r: 150, k, op: 0.9, from: 0.75 })); }); const r = sunRates(); faded(e, seg(s, 17, 17.5), () => { say(e, 800, 830, T.perSecond, 32, P.ink, 'start'); say(e, 800, 882, fmt(r.hydrogen / 1e9, 0) + ' ' + T.used, 32, P.accent, 'start'); say(e, 800, 930, fmt(r.lost / 1e9, 1) + ' ' + T.vanish, 32, P.main, 'start'); }); return { ...HELIUM, hydrogen: r.hydrogen / 1e9, gone: r.lost / 1e9 };
+}

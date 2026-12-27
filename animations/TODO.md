@@ -1,7 +1,7 @@
 # Animation to-do
 
 Focus areas, in this order of attention: **optics, laser physics, solid-state physics, statistical physics, nuclear physics, music.**
-The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; all 93 scenes have click-through slides in English and Finnish. Forces and motion (video 5) is built, with a Finnish Beamer deck.
+The [high-school series](../themes/high-school-physics/ideas/) runs alongside these topics. Throws (videos 2 to 4) and the ramp (video 6 and the rolling can with a liquid) are built; all 94 scenes have click-through slides in English and Finnish. Forces and motion (video 5) is built, with a Finnish Beamer deck.
 
 ## Gate: test the framework with a few demos first
 

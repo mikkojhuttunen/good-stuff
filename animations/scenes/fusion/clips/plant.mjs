@@ -1,0 +1,16 @@
+// A fusion power plant: deuterium and tritium in a ring of plasma held by magnets.
+import { say, faded } from '../../../engine/pair.mjs';
+import { seg, eio } from '../../../engine/core.mjs';
+import { mix } from '../../../engine/atoms.mjs';
+import { arrow } from '../../../engine/plane.mjs';
+import { light, neutron, burst } from '../../../engine/nuclei.mjs';
+import { choices } from '../../../engine/story.mjs';
+import { DT, perKg } from '../../../engine/physics/fusion.mjs';
+export const spec = { dur: 22, t0: 0.5, slow: 1 };
+export const keys = [2.6, 6.8, 11.2, 15.4, 19.2]; const C = [360, 440];
+export function draw(e) {
+  const { P, k, T, s, add, fmt, dark } = e, on = seg(s, 8.4, 9.6), ring = (rx, ry, w, col, op = 1) => add('<ellipse cx="' + C[0] * k + '" cy="' + C[1] * k + '" rx="' + rx * k + '" ry="' + ry * k + '" fill="none" stroke="' + col + '" stroke-width="' + w * k + '" stroke-opacity="' + op + '"/>');
+  const coils = front => { for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6 + 0.26, y = Math.sin(a); if ((y > 0) !== front) continue; add('<ellipse cx="' + (C[0] + 185 * Math.cos(a)) * k + '" cy="' + (C[1] + 82 * y) * k + '" rx="' + (16 + 16 * Math.abs(Math.cos(a))) * k + '" ry="' + 62 * k + '" fill="none" stroke="' + mix(P.accent, P.ground, 0.8) + '" stroke-width="' + 10 * k + '"/>'); } }; const shown = seg(s, 7.4, 8.2); faded(e, shown, () => coils(false)); ring(185, 82, 66, P.ink); ring(185, 82, 58, mix(P.ink, P.ground, 0.12)); if (on > 0) { ring(185, 82, 40, P.main, 0.35 * on); ring(185, 82, 20, P.extra, on); for (let i = 0; i < 9; i++) { const a = (i * 2 * Math.PI) / 9 + s * 0.9; add('<circle cx="' + (C[0] + 185 * Math.cos(a)) * k + '" cy="' + (C[1] + 82 * Math.sin(a)) * k + '" r="' + 6 * k + '" fill="' + P.ground + '" fill-opacity="' + on + '"/>'); } } faded(e, shown, () => coils(true));
+  faded(e, shown, () => say(e, C[0], 620, T.magnets, 32, P.accent)); choices(e, seg(s, 0.5, 1) * (1 - seg(s, 3.4, 3.8)), T.answers.plant, 330, 720); const m = eio(seg(s, 4.4, 5.8)), go = eio(seg(s, 5.9, 6.7)), X = 1010, Y = 400; faded(e, seg(s, 3.9, 4.3), () => { if (go < 0.01) { add(light(P, { x: X - 170 * (1 - m) - 24, y: Y, Z: 1, A: 2, k, r: 20 }), light(P, { x: X + 170 * (1 - m) + 24, y: Y, Z: 1, A: 3, k, r: 20 })); if (m < 0.9) { say(e, X - 170 * (1 - m) - 24, Y + 86, 'H-2', 32, P.ink); say(e, X + 170 * (1 - m) + 24, Y + 86, 'H-3', 32, P.ink); } } else { if (go < 1) add(burst(P, { x: X, y: Y, r: 60 + 80 * go, k, op: 1 - 0.7 * go })); add(light(P, { x: X - 90 * go, y: Y, Z: 2, A: 4, k, r: 20 }), neutron(P, { x: X + 250 * go, y: Y, k, r: 20 })); faded(e, go, () => { say(e, X - 90, Y + 86, 'He-4', 32, P.main); say(e, X - 90, Y + 126, fmt(DT / 5, 1) + ' MeV', 30, P.main); say(e, X + 250, Y + 86, T.neutron, 32, P.accent); say(e, X + 250, Y + 126, fmt((DT * 4) / 5, 1) + ' MeV', 30, P.accent); }); } });
+  faded(e, seg(s, 6, 6.5), () => say(e, 1070, 620, T.reaction, 32, P.ink)); faded(e, seg(s, 9, 9.5), () => { say(e, 120, 700, T.hot, 38, P.main, 'start'); say(e, 120, 750, T.wall, 32, P.ink, 'start'); }); faded(e, seg(s, 13, 13.5), () => say(e, 120, 816, T.goal, 34, dark(P.extra), 'start')); faded(e, seg(s, 17, 17.5), () => say(e, 120, 880, T.fuel, 34, P.accent, 'start')); return { MeV: DT, tonnes: (perKg() * 1e-3) / 2.9e7 / 1000 };
+}

@@ -14,6 +14,7 @@
 | [Voimalaitos ja kantaverkko: miksi vaihe ratkaisee](sahkoverkko-ja-vaihe.md) | drafted (`power-grid`) · EN/FI slides |
 | [Loisteho, vaihesiirto ja 50 hertsiä](loisteho-ja-taajuus.md) | drafted (`reactive-power`) · EN/FI slides |
 | [Valosähköinen ilmiö: ratkaiseeko kirkkaus vai väri?](valosahkoinen-ilmio.md) | drafted (`photoelectric`) · EN/FI slides |
+| [Miksi Aurinko paistaa? Fuusio](miksi-aurinko-paistaa.md) | drafted (`fusion`) · EN/FI slides |
 | [Kestääkö sulake? Sähköturvallisuus ja diodi](sulake-ja-diodi.md) | drafted (`home-circuits`) · EN/FI slides |
 | [Kun aallot kohtaavat](kun-aallot-kohtaavat.md) | drafted (`superposition`) · EN/FI slides |
 | [Kuka jaksaa nostaa auton? Momentti ja vipu](momentti-ja-vipu.md) | drafted (`levers`) · EN/FI slides |

@@ -66,7 +66,7 @@ Rajaus: itseinduktio sek채 para- ja diamagnetismi eiv채t ole keskeisi채 sis채lt�
 | Laser | on | `laser-threshold`, `laser-modes`, `gaussian-beam` |
 | Kvanttirakenteet, esimerkiksi aurinkokenno | on | `solar-cell`. Puuttuu: Kvanttipiste: pienempi hiukkanen, sinisempi valo |
 | Radioaktiivinen hajoaminen, hajoamislaki | on | `decay`, `radon-chain`, `decay-chance` |
-| Sidosenergia, fissio ja fuusio | on | `nuclear-plant` (fissio, ketjureaktio, ydinvoimala), sovellus binding-energy-curve. Puuttuu: fuusio |
+| Sidosenergia, fissio ja fuusio | on | `nuclear-plant` (fissio, ketjureaktio, ydinvoimala), `fusion` (Aurinko, fuusiovoimala, tunneloituminen), sovellus binding-energy-curve |
 | S채teilyn lajit ja vaikutukset | on | `alpha-beta-gamma` |
 | Hiukkasfysiikan standardimalli | puuttuu | Beetahajoaminen kvarkkien tasolla |
 | Maailmankaikkeuden kehitys | on | `expanding-space` |
